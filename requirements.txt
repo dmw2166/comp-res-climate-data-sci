@@ -1,2 +1,2 @@
-jupyter-book>=0.15.0
+jupyter-book<2  # v1 (Sphinx) — uses src/_config.yml and src/_toc.yml and emits _build/html; v2 is the MyST rewrite and cannot build this book
 sphinxext-opengraph
