@@ -1,20 +1,19 @@
 
-
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="" >
+<html lang="en" data-content_root="../../" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta property="og:title" content="Numpy and Matplotlib" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://dmw2166.github.io/lectures/basic_scipy/numpy_and_matplotlib.html" />
-<meta property="og:site_name" content="Python" />
+<meta property="og:site_name" content="Project name not set" />
 <meta property="og:description" content="This lecture will introduce NumPy and Matplotlib. These are two of the most fundamental parts of the scientific python “ecosystem”. Most everything else is built on top of them. Numpy: The fundamen..." />
 <meta property="og:image" content="https://dmw2166.github.io/_images/e436de9cfe5dc3bb84a1adf1453f030b7b5e04ba770b3914e033a727ae7f012c.png" />
-<meta property="og:image:alt" content="Python" />
+<meta property="og:image:alt" content="Project name not set" />
 <meta name="description" content="This lecture will introduce NumPy and Matplotlib. These are two of the most fundamental parts of the scientific python “ecosystem”. Most everything else is built on top of them. Numpy: The fundamen..." />
 
     <title>Numpy and Matplotlib &#8212; Computing and Research Methods for Climate Data Science</title>
@@ -25,52 +24,52 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
   
-  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
-
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" href="../../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
-  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
-    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/clipboard.min.js"></script>
-    <script src="../../_static/copybutton.js"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../_static/togglebutton.js"></script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../../_static/design-tabs.js"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
-const thebe_selector = ".thebe,.cell"
-const thebe_selector_input = "pre"
-const thebe_selector_output = ".output, .cell_output"
-</script>
-    <script async="async" src="../../_static/sphinx-thebe.js"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'lectures/basic_scipy/numpy_and_matplotlib';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="canonical" href="https://dmw2166.github.io/comp-res-climate-data-sci/lectures/basic_scipy/numpy_and_matplotlib.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -78,34 +77,30 @@ const thebe_selector_output = ".output, .cell_output"
     <link rel="prev" title="Assignment: Basic Python" href="../../assignments/python_basics_and_functions.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../../search.html"
       method="get">
@@ -113,7 +108,6 @@ const thebe_selector_output = ".output, .cell_output"
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -121,15 +115,59 @@ const thebe_selector_output = ".output, .cell_output"
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
     </header>
   
 
@@ -138,7 +176,8 @@ const thebe_selector_output = ".output, .cell_output"
       
       
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -168,11 +207,18 @@ const thebe_selector_output = ".output, .cell_output"
     
     
     <img src="../../_static/eeds-logo.png" class="logo__image only-light" alt="Computing and Research Methods for Climate Data Science - Home"/>
-    <script>document.write(`<img src="../../_static/eeds-logo.png" class="logo__image only-dark" alt="Computing and Research Methods for Climate Data Science - Home"/>`);</script>
+    <img src="../../_static/eeds-logo.png" class="logo__image only-dark pst-js-only" alt="Computing and Research Methods for Climate Data Science - Home"/>
   
   
 </a></div>
-        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
         <ul class="nav bd-sidenav bd-sidenav__home-link">
@@ -184,16 +230,17 @@ const thebe_selector_output = ".output, .cell_output"
         </ul>
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">About this Book</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">License for this book</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../schedule.html">Course Schedule</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../projects.html">Final Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">License for this book</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The Interactive Computing Environment</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../environment/intro_to_jupyterlab.html">Intro to JupyterLab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../environment/intro_to_unix.html">Intro to Unix</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../assignments/intro_unix.html">Assignment: Intro to Unix</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../environment/intro_to_git.html">Intro to Git for Version Control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assignments/files_markdown_git.html">Assignment: Files, Git, and Github</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../environment/intro_to_unix.html">Intro to Unix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../assignments/intro_unix.html">Assignment: Intro to Unix</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data.html">All About Data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assignments/data_problems.html">Homework Assignment: Data Formats and Access</a></li>
 </ul>
@@ -229,7 +276,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 </details></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Geoscience Package</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Maps</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../mapping_cartopy.html">Maps in Scientific Python</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assignments/cartopy.html">Assignment: Making Maps with Cartopy</a></li>
@@ -237,13 +284,21 @@ const thebe_selector_output = ".output, .cell_output"
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Climate Model Data</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../models/intro_models.html">Working With Earth Science Model Output</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../models/cmip.html">Working with output from many different CMIP6 climate models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../models/cmip.html">Analyzing CMIP6 Climate Model Data with xMIP</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assignments/cmip.html">Assignment: Calculate wet bulb temperature for CMIP6 models</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Climate Libraries, Geospatial Data, and Timeseries</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../climate_libraries.html">Climate-Specific Python Libraries: xclim, xesmf, and MetPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../geopandas_timeseries.html">GeoPandas and Climate Timeseries Analysis</a></li>
+
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Additional Topics (Not Covered in Class)</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../models/regridding.html">Model validation: Comparing a state estimate to observations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../models/xgcm.html">Calculating properties in the native model grid using xgcm</a></li>
-</ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Big Data</span></p>
-<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../dask/intro.html">Dask for Parallel Computing in Python</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../dask/dask_arrays.html">Computing with Dask</a></li>
 </ul>
@@ -254,9 +309,14 @@ const thebe_selector_output = ".output, .cell_output"
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -275,9 +335,9 @@ const thebe_selector_output = ".output, .cell_output"
   
     <div class="header-article-items__start">
       
-        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
   <span class="fa-solid fa-bars"></span>
-</label></div>
+</button></div>
       
     </div>
   
@@ -403,7 +463,7 @@ const thebe_selector_output = ".output, .cell_output"
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -417,27 +477,19 @@ const thebe_selector_output = ".output, .cell_output"
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
-  </button>
-`);
-</script>
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
-<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
-</label>
+</button>
 </div></div>
       
     </div>
@@ -457,7 +509,7 @@ document.write(`
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importing-and-examining-a-new-package">Importing and Examining a New Package</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ndarrays">NDArrays</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#array-creation">Array Creation</a></li>
@@ -483,7 +535,7 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="numpy-and-matplotlib">
-<h1>Numpy and Matplotlib<a class="headerlink" href="#numpy-and-matplotlib" title="Permalink to this heading">#</a></h1>
+<h1>Numpy and Matplotlib<a class="headerlink" href="#numpy-and-matplotlib" title="Link to this heading">#</a></h1>
 <p>This lecture will introduce NumPy and Matplotlib.
 These are two of the most fundamental parts of the scientific python “ecosystem”.
 Most everything else is built on top of them.</p>
@@ -500,7 +552,7 @@ Most everything else is built on top of them.</p>
 <li><p>GitHub: <a class="github reference external" href="https://github.com/matplotlib/matplotlib">matplotlib/matplotlib</a></p></li>
 </ul>
 <section id="importing-and-examining-a-new-package">
-<h2>Importing and Examining a New Package<a class="headerlink" href="#importing-and-examining-a-new-package" title="Permalink to this heading">#</a></h2>
+<h2>Importing and Examining a New Package<a class="headerlink" href="#importing-and-examining-a-new-package" title="Link to this heading">#</a></h2>
 <p>This will be our first experience with <em>importing</em> a package which is not part of the Python <a class="reference external" href="https://docs.python.org/3/library/">standard library</a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -518,651 +570,651 @@ Most everything else is built on top of them.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;In&#39;,
- &#39;Out&#39;,
- &#39;_&#39;,
- &#39;__&#39;,
- &#39;___&#39;,
- &#39;__builtin__&#39;,
- &#39;__builtins__&#39;,
- &#39;__doc__&#39;,
- &#39;__loader__&#39;,
- &#39;__name__&#39;,
- &#39;__package__&#39;,
- &#39;__spec__&#39;,
- &#39;_dh&#39;,
- &#39;_i&#39;,
- &#39;_i1&#39;,
- &#39;_i2&#39;,
- &#39;_ih&#39;,
- &#39;_ii&#39;,
- &#39;_iii&#39;,
- &#39;_oh&#39;,
- &#39;exit&#39;,
- &#39;get_ipython&#39;,
- &#39;np&#39;,
- &#39;quit&#39;]
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['In',
+ 'Out',
+ '_',
+ '__',
+ '___',
+ '__builtin__',
+ '__builtins__',
+ '__doc__',
+ '__loader__',
+ '__name__',
+ '__package__',
+ '__spec__',
+ '_dh',
+ '_i',
+ '_i1',
+ '_i2',
+ '_ih',
+ '_ii',
+ '_iii',
+ '_oh',
+ 'exit',
+ 'get_ipython',
+ 'np',
+ 'quit']
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># find out what&#39;s in numpy</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># find out what's in numpy</span>
 <span class="nb">dir</span><span class="p">(</span><span class="n">np</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;ALLOW_THREADS&#39;,
- &#39;AxisError&#39;,
- &#39;BUFSIZE&#39;,
- &#39;Bytes0&#39;,
- &#39;CLIP&#39;,
- &#39;ComplexWarning&#39;,
- &#39;DataSource&#39;,
- &#39;Datetime64&#39;,
- &#39;ERR_CALL&#39;,
- &#39;ERR_DEFAULT&#39;,
- &#39;ERR_IGNORE&#39;,
- &#39;ERR_LOG&#39;,
- &#39;ERR_PRINT&#39;,
- &#39;ERR_RAISE&#39;,
- &#39;ERR_WARN&#39;,
- &#39;FLOATING_POINT_SUPPORT&#39;,
- &#39;FPE_DIVIDEBYZERO&#39;,
- &#39;FPE_INVALID&#39;,
- &#39;FPE_OVERFLOW&#39;,
- &#39;FPE_UNDERFLOW&#39;,
- &#39;False_&#39;,
- &#39;Inf&#39;,
- &#39;Infinity&#39;,
- &#39;MAXDIMS&#39;,
- &#39;MAY_SHARE_BOUNDS&#39;,
- &#39;MAY_SHARE_EXACT&#39;,
- &#39;MachAr&#39;,
- &#39;ModuleDeprecationWarning&#39;,
- &#39;NAN&#39;,
- &#39;NINF&#39;,
- &#39;NZERO&#39;,
- &#39;NaN&#39;,
- &#39;PINF&#39;,
- &#39;PZERO&#39;,
- &#39;RAISE&#39;,
- &#39;RankWarning&#39;,
- &#39;SHIFT_DIVIDEBYZERO&#39;,
- &#39;SHIFT_INVALID&#39;,
- &#39;SHIFT_OVERFLOW&#39;,
- &#39;SHIFT_UNDERFLOW&#39;,
- &#39;ScalarType&#39;,
- &#39;Str0&#39;,
- &#39;Tester&#39;,
- &#39;TooHardError&#39;,
- &#39;True_&#39;,
- &#39;UFUNC_BUFSIZE_DEFAULT&#39;,
- &#39;UFUNC_PYVALS_NAME&#39;,
- &#39;Uint64&#39;,
- &#39;VisibleDeprecationWarning&#39;,
- &#39;WRAP&#39;,
- &#39;_NoValue&#39;,
- &#39;_UFUNC_API&#39;,
- &#39;__NUMPY_SETUP__&#39;,
- &#39;__all__&#39;,
- &#39;__builtins__&#39;,
- &#39;__cached__&#39;,
- &#39;__config__&#39;,
- &#39;__deprecated_attrs__&#39;,
- &#39;__dir__&#39;,
- &#39;__doc__&#39;,
- &#39;__expired_functions__&#39;,
- &#39;__file__&#39;,
- &#39;__getattr__&#39;,
- &#39;__git_version__&#39;,
- &#39;__loader__&#39;,
- &#39;__name__&#39;,
- &#39;__package__&#39;,
- &#39;__path__&#39;,
- &#39;__spec__&#39;,
- &#39;__version__&#39;,
- &#39;_add_newdoc_ufunc&#39;,
- &#39;_distributor_init&#39;,
- &#39;_financial_names&#39;,
- &#39;_globals&#39;,
- &#39;_mat&#39;,
- &#39;_pytesttester&#39;,
- &#39;_version&#39;,
- &#39;abs&#39;,
- &#39;absolute&#39;,
- &#39;add&#39;,
- &#39;add_docstring&#39;,
- &#39;add_newdoc&#39;,
- &#39;add_newdoc_ufunc&#39;,
- &#39;alen&#39;,
- &#39;all&#39;,
- &#39;allclose&#39;,
- &#39;alltrue&#39;,
- &#39;amax&#39;,
- &#39;amin&#39;,
- &#39;angle&#39;,
- &#39;any&#39;,
- &#39;append&#39;,
- &#39;apply_along_axis&#39;,
- &#39;apply_over_axes&#39;,
- &#39;arange&#39;,
- &#39;arccos&#39;,
- &#39;arccosh&#39;,
- &#39;arcsin&#39;,
- &#39;arcsinh&#39;,
- &#39;arctan&#39;,
- &#39;arctan2&#39;,
- &#39;arctanh&#39;,
- &#39;argmax&#39;,
- &#39;argmin&#39;,
- &#39;argpartition&#39;,
- &#39;argsort&#39;,
- &#39;argwhere&#39;,
- &#39;around&#39;,
- &#39;array&#39;,
- &#39;array2string&#39;,
- &#39;array_equal&#39;,
- &#39;array_equiv&#39;,
- &#39;array_repr&#39;,
- &#39;array_split&#39;,
- &#39;array_str&#39;,
- &#39;asanyarray&#39;,
- &#39;asarray&#39;,
- &#39;asarray_chkfinite&#39;,
- &#39;ascontiguousarray&#39;,
- &#39;asfarray&#39;,
- &#39;asfortranarray&#39;,
- &#39;asmatrix&#39;,
- &#39;asscalar&#39;,
- &#39;atleast_1d&#39;,
- &#39;atleast_2d&#39;,
- &#39;atleast_3d&#39;,
- &#39;average&#39;,
- &#39;bartlett&#39;,
- &#39;base_repr&#39;,
- &#39;binary_repr&#39;,
- &#39;bincount&#39;,
- &#39;bitwise_and&#39;,
- &#39;bitwise_not&#39;,
- &#39;bitwise_or&#39;,
- &#39;bitwise_xor&#39;,
- &#39;blackman&#39;,
- &#39;block&#39;,
- &#39;bmat&#39;,
- &#39;bool8&#39;,
- &#39;bool_&#39;,
- &#39;broadcast&#39;,
- &#39;broadcast_arrays&#39;,
- &#39;broadcast_shapes&#39;,
- &#39;broadcast_to&#39;,
- &#39;busday_count&#39;,
- &#39;busday_offset&#39;,
- &#39;busdaycalendar&#39;,
- &#39;byte&#39;,
- &#39;byte_bounds&#39;,
- &#39;bytes0&#39;,
- &#39;bytes_&#39;,
- &#39;c_&#39;,
- &#39;can_cast&#39;,
- &#39;cast&#39;,
- &#39;cbrt&#39;,
- &#39;cdouble&#39;,
- &#39;ceil&#39;,
- &#39;cfloat&#39;,
- &#39;char&#39;,
- &#39;character&#39;,
- &#39;chararray&#39;,
- &#39;choose&#39;,
- &#39;clip&#39;,
- &#39;clongdouble&#39;,
- &#39;clongfloat&#39;,
- &#39;column_stack&#39;,
- &#39;common_type&#39;,
- &#39;compare_chararrays&#39;,
- &#39;compat&#39;,
- &#39;complex128&#39;,
- &#39;complex256&#39;,
- &#39;complex64&#39;,
- &#39;complex_&#39;,
- &#39;complexfloating&#39;,
- &#39;compress&#39;,
- &#39;concatenate&#39;,
- &#39;conj&#39;,
- &#39;conjugate&#39;,
- &#39;convolve&#39;,
- &#39;copy&#39;,
- &#39;copysign&#39;,
- &#39;copyto&#39;,
- &#39;core&#39;,
- &#39;corrcoef&#39;,
- &#39;correlate&#39;,
- &#39;cos&#39;,
- &#39;cosh&#39;,
- &#39;count_nonzero&#39;,
- &#39;cov&#39;,
- &#39;cross&#39;,
- &#39;csingle&#39;,
- &#39;ctypeslib&#39;,
- &#39;cumprod&#39;,
- &#39;cumproduct&#39;,
- &#39;cumsum&#39;,
- &#39;datetime64&#39;,
- &#39;datetime_as_string&#39;,
- &#39;datetime_data&#39;,
- &#39;deg2rad&#39;,
- &#39;degrees&#39;,
- &#39;delete&#39;,
- &#39;deprecate&#39;,
- &#39;deprecate_with_doc&#39;,
- &#39;diag&#39;,
- &#39;diag_indices&#39;,
- &#39;diag_indices_from&#39;,
- &#39;diagflat&#39;,
- &#39;diagonal&#39;,
- &#39;diff&#39;,
- &#39;digitize&#39;,
- &#39;disp&#39;,
- &#39;divide&#39;,
- &#39;divmod&#39;,
- &#39;dot&#39;,
- &#39;double&#39;,
- &#39;dsplit&#39;,
- &#39;dstack&#39;,
- &#39;dtype&#39;,
- &#39;e&#39;,
- &#39;ediff1d&#39;,
- &#39;einsum&#39;,
- &#39;einsum_path&#39;,
- &#39;emath&#39;,
- &#39;empty&#39;,
- &#39;empty_like&#39;,
- &#39;equal&#39;,
- &#39;errstate&#39;,
- &#39;euler_gamma&#39;,
- &#39;exp&#39;,
- &#39;exp2&#39;,
- &#39;expand_dims&#39;,
- &#39;expm1&#39;,
- &#39;extract&#39;,
- &#39;eye&#39;,
- &#39;fabs&#39;,
- &#39;fastCopyAndTranspose&#39;,
- &#39;fft&#39;,
- &#39;fill_diagonal&#39;,
- &#39;find_common_type&#39;,
- &#39;finfo&#39;,
- &#39;fix&#39;,
- &#39;flatiter&#39;,
- &#39;flatnonzero&#39;,
- &#39;flexible&#39;,
- &#39;flip&#39;,
- &#39;fliplr&#39;,
- &#39;flipud&#39;,
- &#39;float128&#39;,
- &#39;float16&#39;,
- &#39;float32&#39;,
- &#39;float64&#39;,
- &#39;float_&#39;,
- &#39;float_power&#39;,
- &#39;floating&#39;,
- &#39;floor&#39;,
- &#39;floor_divide&#39;,
- &#39;fmax&#39;,
- &#39;fmin&#39;,
- &#39;fmod&#39;,
- &#39;format_float_positional&#39;,
- &#39;format_float_scientific&#39;,
- &#39;format_parser&#39;,
- &#39;frexp&#39;,
- &#39;frombuffer&#39;,
- &#39;fromfile&#39;,
- &#39;fromfunction&#39;,
- &#39;fromiter&#39;,
- &#39;frompyfunc&#39;,
- &#39;fromregex&#39;,
- &#39;fromstring&#39;,
- &#39;full&#39;,
- &#39;full_like&#39;,
- &#39;gcd&#39;,
- &#39;generic&#39;,
- &#39;genfromtxt&#39;,
- &#39;geomspace&#39;,
- &#39;get_array_wrap&#39;,
- &#39;get_include&#39;,
- &#39;get_printoptions&#39;,
- &#39;getbufsize&#39;,
- &#39;geterr&#39;,
- &#39;geterrcall&#39;,
- &#39;geterrobj&#39;,
- &#39;gradient&#39;,
- &#39;greater&#39;,
- &#39;greater_equal&#39;,
- &#39;half&#39;,
- &#39;hamming&#39;,
- &#39;hanning&#39;,
- &#39;heaviside&#39;,
- &#39;histogram&#39;,
- &#39;histogram2d&#39;,
- &#39;histogram_bin_edges&#39;,
- &#39;histogramdd&#39;,
- &#39;hsplit&#39;,
- &#39;hstack&#39;,
- &#39;hypot&#39;,
- &#39;i0&#39;,
- &#39;identity&#39;,
- &#39;iinfo&#39;,
- &#39;imag&#39;,
- &#39;in1d&#39;,
- &#39;index_exp&#39;,
- &#39;indices&#39;,
- &#39;inexact&#39;,
- &#39;inf&#39;,
- &#39;info&#39;,
- &#39;infty&#39;,
- &#39;inner&#39;,
- &#39;insert&#39;,
- &#39;int0&#39;,
- &#39;int16&#39;,
- &#39;int32&#39;,
- &#39;int64&#39;,
- &#39;int8&#39;,
- &#39;int_&#39;,
- &#39;intc&#39;,
- &#39;integer&#39;,
- &#39;interp&#39;,
- &#39;intersect1d&#39;,
- &#39;intp&#39;,
- &#39;invert&#39;,
- &#39;is_busday&#39;,
- &#39;isclose&#39;,
- &#39;iscomplex&#39;,
- &#39;iscomplexobj&#39;,
- &#39;isfinite&#39;,
- &#39;isfortran&#39;,
- &#39;isin&#39;,
- &#39;isinf&#39;,
- &#39;isnan&#39;,
- &#39;isnat&#39;,
- &#39;isneginf&#39;,
- &#39;isposinf&#39;,
- &#39;isreal&#39;,
- &#39;isrealobj&#39;,
- &#39;isscalar&#39;,
- &#39;issctype&#39;,
- &#39;issubclass_&#39;,
- &#39;issubdtype&#39;,
- &#39;issubsctype&#39;,
- &#39;iterable&#39;,
- &#39;ix_&#39;,
- &#39;kaiser&#39;,
- &#39;kernel_version&#39;,
- &#39;kron&#39;,
- &#39;lcm&#39;,
- &#39;ldexp&#39;,
- &#39;left_shift&#39;,
- &#39;less&#39;,
- &#39;less_equal&#39;,
- &#39;lexsort&#39;,
- &#39;lib&#39;,
- &#39;linalg&#39;,
- &#39;linspace&#39;,
- &#39;little_endian&#39;,
- &#39;load&#39;,
- &#39;loads&#39;,
- &#39;loadtxt&#39;,
- &#39;log&#39;,
- &#39;log10&#39;,
- &#39;log1p&#39;,
- &#39;log2&#39;,
- &#39;logaddexp&#39;,
- &#39;logaddexp2&#39;,
- &#39;logical_and&#39;,
- &#39;logical_not&#39;,
- &#39;logical_or&#39;,
- &#39;logical_xor&#39;,
- &#39;logspace&#39;,
- &#39;longcomplex&#39;,
- &#39;longdouble&#39;,
- &#39;longfloat&#39;,
- &#39;longlong&#39;,
- &#39;lookfor&#39;,
- &#39;ma&#39;,
- &#39;mafromtxt&#39;,
- &#39;mask_indices&#39;,
- &#39;mat&#39;,
- &#39;math&#39;,
- &#39;matmul&#39;,
- &#39;matrix&#39;,
- &#39;matrixlib&#39;,
- &#39;max&#39;,
- &#39;maximum&#39;,
- &#39;maximum_sctype&#39;,
- &#39;may_share_memory&#39;,
- &#39;mean&#39;,
- &#39;median&#39;,
- &#39;memmap&#39;,
- &#39;meshgrid&#39;,
- &#39;mgrid&#39;,
- &#39;min&#39;,
- &#39;min_scalar_type&#39;,
- &#39;minimum&#39;,
- &#39;mintypecode&#39;,
- &#39;mod&#39;,
- &#39;modf&#39;,
- &#39;moveaxis&#39;,
- &#39;msort&#39;,
- &#39;multiply&#39;,
- &#39;nan&#39;,
- &#39;nan_to_num&#39;,
- &#39;nanargmax&#39;,
- &#39;nanargmin&#39;,
- &#39;nancumprod&#39;,
- &#39;nancumsum&#39;,
- &#39;nanmax&#39;,
- &#39;nanmean&#39;,
- &#39;nanmedian&#39;,
- &#39;nanmin&#39;,
- &#39;nanpercentile&#39;,
- &#39;nanprod&#39;,
- &#39;nanquantile&#39;,
- &#39;nanstd&#39;,
- &#39;nansum&#39;,
- &#39;nanvar&#39;,
- &#39;nbytes&#39;,
- &#39;ndarray&#39;,
- &#39;ndenumerate&#39;,
- &#39;ndfromtxt&#39;,
- &#39;ndim&#39;,
- &#39;ndindex&#39;,
- &#39;nditer&#39;,
- &#39;negative&#39;,
- &#39;nested_iters&#39;,
- &#39;newaxis&#39;,
- &#39;nextafter&#39;,
- &#39;nonzero&#39;,
- &#39;not_equal&#39;,
- &#39;numarray&#39;,
- &#39;number&#39;,
- &#39;obj2sctype&#39;,
- &#39;object0&#39;,
- &#39;object_&#39;,
- &#39;ogrid&#39;,
- &#39;oldnumeric&#39;,
- &#39;ones&#39;,
- &#39;ones_like&#39;,
- &#39;os&#39;,
- &#39;outer&#39;,
- &#39;packbits&#39;,
- &#39;pad&#39;,
- &#39;partition&#39;,
- &#39;percentile&#39;,
- &#39;pi&#39;,
- &#39;piecewise&#39;,
- &#39;place&#39;,
- &#39;poly&#39;,
- &#39;poly1d&#39;,
- &#39;polyadd&#39;,
- &#39;polyder&#39;,
- &#39;polydiv&#39;,
- &#39;polyfit&#39;,
- &#39;polyint&#39;,
- &#39;polymul&#39;,
- &#39;polynomial&#39;,
- &#39;polysub&#39;,
- &#39;polyval&#39;,
- &#39;positive&#39;,
- &#39;power&#39;,
- &#39;printoptions&#39;,
- &#39;prod&#39;,
- &#39;product&#39;,
- &#39;promote_types&#39;,
- &#39;ptp&#39;,
- &#39;put&#39;,
- &#39;put_along_axis&#39;,
- &#39;putmask&#39;,
- &#39;quantile&#39;,
- &#39;r_&#39;,
- &#39;rad2deg&#39;,
- &#39;radians&#39;,
- &#39;random&#39;,
- &#39;ravel&#39;,
- &#39;ravel_multi_index&#39;,
- &#39;real&#39;,
- &#39;real_if_close&#39;,
- &#39;rec&#39;,
- &#39;recarray&#39;,
- &#39;recfromcsv&#39;,
- &#39;recfromtxt&#39;,
- &#39;reciprocal&#39;,
- &#39;record&#39;,
- &#39;remainder&#39;,
- &#39;repeat&#39;,
- &#39;require&#39;,
- &#39;reshape&#39;,
- &#39;resize&#39;,
- &#39;result_type&#39;,
- &#39;right_shift&#39;,
- &#39;rint&#39;,
- &#39;roll&#39;,
- &#39;rollaxis&#39;,
- &#39;roots&#39;,
- &#39;rot90&#39;,
- &#39;round&#39;,
- &#39;round_&#39;,
- &#39;row_stack&#39;,
- &#39;s_&#39;,
- &#39;safe_eval&#39;,
- &#39;save&#39;,
- &#39;savetxt&#39;,
- &#39;savez&#39;,
- &#39;savez_compressed&#39;,
- &#39;sctype2char&#39;,
- &#39;sctypeDict&#39;,
- &#39;sctypes&#39;,
- &#39;searchsorted&#39;,
- &#39;select&#39;,
- &#39;set_numeric_ops&#39;,
- &#39;set_printoptions&#39;,
- &#39;set_string_function&#39;,
- &#39;setbufsize&#39;,
- &#39;setdiff1d&#39;,
- &#39;seterr&#39;,
- &#39;seterrcall&#39;,
- &#39;seterrobj&#39;,
- &#39;setxor1d&#39;,
- &#39;shape&#39;,
- &#39;shares_memory&#39;,
- &#39;short&#39;,
- &#39;show_config&#39;,
- &#39;sign&#39;,
- &#39;signbit&#39;,
- &#39;signedinteger&#39;,
- &#39;sin&#39;,
- &#39;sinc&#39;,
- &#39;single&#39;,
- &#39;singlecomplex&#39;,
- &#39;sinh&#39;,
- &#39;size&#39;,
- &#39;sometrue&#39;,
- &#39;sort&#39;,
- &#39;sort_complex&#39;,
- &#39;source&#39;,
- &#39;spacing&#39;,
- &#39;split&#39;,
- &#39;sqrt&#39;,
- &#39;square&#39;,
- &#39;squeeze&#39;,
- &#39;stack&#39;,
- &#39;std&#39;,
- &#39;str0&#39;,
- &#39;str_&#39;,
- &#39;string_&#39;,
- &#39;subtract&#39;,
- &#39;sum&#39;,
- &#39;swapaxes&#39;,
- &#39;sys&#39;,
- &#39;take&#39;,
- &#39;take_along_axis&#39;,
- &#39;tan&#39;,
- &#39;tanh&#39;,
- &#39;tensordot&#39;,
- &#39;test&#39;,
- &#39;testing&#39;,
- &#39;tile&#39;,
- &#39;timedelta64&#39;,
- &#39;trace&#39;,
- &#39;tracemalloc_domain&#39;,
- &#39;transpose&#39;,
- &#39;trapz&#39;,
- &#39;tri&#39;,
- &#39;tril&#39;,
- &#39;tril_indices&#39;,
- &#39;tril_indices_from&#39;,
- &#39;trim_zeros&#39;,
- &#39;triu&#39;,
- &#39;triu_indices&#39;,
- &#39;triu_indices_from&#39;,
- &#39;true_divide&#39;,
- &#39;trunc&#39;,
- &#39;typecodes&#39;,
- &#39;typename&#39;,
- &#39;ubyte&#39;,
- &#39;ufunc&#39;,
- &#39;uint&#39;,
- &#39;uint0&#39;,
- &#39;uint16&#39;,
- &#39;uint32&#39;,
- &#39;uint64&#39;,
- &#39;uint8&#39;,
- &#39;uintc&#39;,
- &#39;uintp&#39;,
- &#39;ulonglong&#39;,
- &#39;unicode_&#39;,
- &#39;union1d&#39;,
- &#39;unique&#39;,
- &#39;unpackbits&#39;,
- &#39;unravel_index&#39;,
- &#39;unsignedinteger&#39;,
- &#39;unwrap&#39;,
- &#39;use_hugepage&#39;,
- &#39;ushort&#39;,
- &#39;vander&#39;,
- &#39;var&#39;,
- &#39;vdot&#39;,
- &#39;vectorize&#39;,
- &#39;version&#39;,
- &#39;void&#39;,
- &#39;void0&#39;,
- &#39;vsplit&#39;,
- &#39;vstack&#39;,
- &#39;warnings&#39;,
- &#39;where&#39;,
- &#39;who&#39;,
- &#39;zeros&#39;,
- &#39;zeros_like&#39;]
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['ALLOW_THREADS',
+ 'AxisError',
+ 'BUFSIZE',
+ 'Bytes0',
+ 'CLIP',
+ 'ComplexWarning',
+ 'DataSource',
+ 'Datetime64',
+ 'ERR_CALL',
+ 'ERR_DEFAULT',
+ 'ERR_IGNORE',
+ 'ERR_LOG',
+ 'ERR_PRINT',
+ 'ERR_RAISE',
+ 'ERR_WARN',
+ 'FLOATING_POINT_SUPPORT',
+ 'FPE_DIVIDEBYZERO',
+ 'FPE_INVALID',
+ 'FPE_OVERFLOW',
+ 'FPE_UNDERFLOW',
+ 'False_',
+ 'Inf',
+ 'Infinity',
+ 'MAXDIMS',
+ 'MAY_SHARE_BOUNDS',
+ 'MAY_SHARE_EXACT',
+ 'MachAr',
+ 'ModuleDeprecationWarning',
+ 'NAN',
+ 'NINF',
+ 'NZERO',
+ 'NaN',
+ 'PINF',
+ 'PZERO',
+ 'RAISE',
+ 'RankWarning',
+ 'SHIFT_DIVIDEBYZERO',
+ 'SHIFT_INVALID',
+ 'SHIFT_OVERFLOW',
+ 'SHIFT_UNDERFLOW',
+ 'ScalarType',
+ 'Str0',
+ 'Tester',
+ 'TooHardError',
+ 'True_',
+ 'UFUNC_BUFSIZE_DEFAULT',
+ 'UFUNC_PYVALS_NAME',
+ 'Uint64',
+ 'VisibleDeprecationWarning',
+ 'WRAP',
+ '_NoValue',
+ '_UFUNC_API',
+ '__NUMPY_SETUP__',
+ '__all__',
+ '__builtins__',
+ '__cached__',
+ '__config__',
+ '__deprecated_attrs__',
+ '__dir__',
+ '__doc__',
+ '__expired_functions__',
+ '__file__',
+ '__getattr__',
+ '__git_version__',
+ '__loader__',
+ '__name__',
+ '__package__',
+ '__path__',
+ '__spec__',
+ '__version__',
+ '_add_newdoc_ufunc',
+ '_distributor_init',
+ '_financial_names',
+ '_globals',
+ '_mat',
+ '_pytesttester',
+ '_version',
+ 'abs',
+ 'absolute',
+ 'add',
+ 'add_docstring',
+ 'add_newdoc',
+ 'add_newdoc_ufunc',
+ 'alen',
+ 'all',
+ 'allclose',
+ 'alltrue',
+ 'amax',
+ 'amin',
+ 'angle',
+ 'any',
+ 'append',
+ 'apply_along_axis',
+ 'apply_over_axes',
+ 'arange',
+ 'arccos',
+ 'arccosh',
+ 'arcsin',
+ 'arcsinh',
+ 'arctan',
+ 'arctan2',
+ 'arctanh',
+ 'argmax',
+ 'argmin',
+ 'argpartition',
+ 'argsort',
+ 'argwhere',
+ 'around',
+ 'array',
+ 'array2string',
+ 'array_equal',
+ 'array_equiv',
+ 'array_repr',
+ 'array_split',
+ 'array_str',
+ 'asanyarray',
+ 'asarray',
+ 'asarray_chkfinite',
+ 'ascontiguousarray',
+ 'asfarray',
+ 'asfortranarray',
+ 'asmatrix',
+ 'asscalar',
+ 'atleast_1d',
+ 'atleast_2d',
+ 'atleast_3d',
+ 'average',
+ 'bartlett',
+ 'base_repr',
+ 'binary_repr',
+ 'bincount',
+ 'bitwise_and',
+ 'bitwise_not',
+ 'bitwise_or',
+ 'bitwise_xor',
+ 'blackman',
+ 'block',
+ 'bmat',
+ 'bool8',
+ 'bool_',
+ 'broadcast',
+ 'broadcast_arrays',
+ 'broadcast_shapes',
+ 'broadcast_to',
+ 'busday_count',
+ 'busday_offset',
+ 'busdaycalendar',
+ 'byte',
+ 'byte_bounds',
+ 'bytes0',
+ 'bytes_',
+ 'c_',
+ 'can_cast',
+ 'cast',
+ 'cbrt',
+ 'cdouble',
+ 'ceil',
+ 'cfloat',
+ 'char',
+ 'character',
+ 'chararray',
+ 'choose',
+ 'clip',
+ 'clongdouble',
+ 'clongfloat',
+ 'column_stack',
+ 'common_type',
+ 'compare_chararrays',
+ 'compat',
+ 'complex128',
+ 'complex256',
+ 'complex64',
+ 'complex_',
+ 'complexfloating',
+ 'compress',
+ 'concatenate',
+ 'conj',
+ 'conjugate',
+ 'convolve',
+ 'copy',
+ 'copysign',
+ 'copyto',
+ 'core',
+ 'corrcoef',
+ 'correlate',
+ 'cos',
+ 'cosh',
+ 'count_nonzero',
+ 'cov',
+ 'cross',
+ 'csingle',
+ 'ctypeslib',
+ 'cumprod',
+ 'cumproduct',
+ 'cumsum',
+ 'datetime64',
+ 'datetime_as_string',
+ 'datetime_data',
+ 'deg2rad',
+ 'degrees',
+ 'delete',
+ 'deprecate',
+ 'deprecate_with_doc',
+ 'diag',
+ 'diag_indices',
+ 'diag_indices_from',
+ 'diagflat',
+ 'diagonal',
+ 'diff',
+ 'digitize',
+ 'disp',
+ 'divide',
+ 'divmod',
+ 'dot',
+ 'double',
+ 'dsplit',
+ 'dstack',
+ 'dtype',
+ 'e',
+ 'ediff1d',
+ 'einsum',
+ 'einsum_path',
+ 'emath',
+ 'empty',
+ 'empty_like',
+ 'equal',
+ 'errstate',
+ 'euler_gamma',
+ 'exp',
+ 'exp2',
+ 'expand_dims',
+ 'expm1',
+ 'extract',
+ 'eye',
+ 'fabs',
+ 'fastCopyAndTranspose',
+ 'fft',
+ 'fill_diagonal',
+ 'find_common_type',
+ 'finfo',
+ 'fix',
+ 'flatiter',
+ 'flatnonzero',
+ 'flexible',
+ 'flip',
+ 'fliplr',
+ 'flipud',
+ 'float128',
+ 'float16',
+ 'float32',
+ 'float64',
+ 'float_',
+ 'float_power',
+ 'floating',
+ 'floor',
+ 'floor_divide',
+ 'fmax',
+ 'fmin',
+ 'fmod',
+ 'format_float_positional',
+ 'format_float_scientific',
+ 'format_parser',
+ 'frexp',
+ 'frombuffer',
+ 'fromfile',
+ 'fromfunction',
+ 'fromiter',
+ 'frompyfunc',
+ 'fromregex',
+ 'fromstring',
+ 'full',
+ 'full_like',
+ 'gcd',
+ 'generic',
+ 'genfromtxt',
+ 'geomspace',
+ 'get_array_wrap',
+ 'get_include',
+ 'get_printoptions',
+ 'getbufsize',
+ 'geterr',
+ 'geterrcall',
+ 'geterrobj',
+ 'gradient',
+ 'greater',
+ 'greater_equal',
+ 'half',
+ 'hamming',
+ 'hanning',
+ 'heaviside',
+ 'histogram',
+ 'histogram2d',
+ 'histogram_bin_edges',
+ 'histogramdd',
+ 'hsplit',
+ 'hstack',
+ 'hypot',
+ 'i0',
+ 'identity',
+ 'iinfo',
+ 'imag',
+ 'in1d',
+ 'index_exp',
+ 'indices',
+ 'inexact',
+ 'inf',
+ 'info',
+ 'infty',
+ 'inner',
+ 'insert',
+ 'int0',
+ 'int16',
+ 'int32',
+ 'int64',
+ 'int8',
+ 'int_',
+ 'intc',
+ 'integer',
+ 'interp',
+ 'intersect1d',
+ 'intp',
+ 'invert',
+ 'is_busday',
+ 'isclose',
+ 'iscomplex',
+ 'iscomplexobj',
+ 'isfinite',
+ 'isfortran',
+ 'isin',
+ 'isinf',
+ 'isnan',
+ 'isnat',
+ 'isneginf',
+ 'isposinf',
+ 'isreal',
+ 'isrealobj',
+ 'isscalar',
+ 'issctype',
+ 'issubclass_',
+ 'issubdtype',
+ 'issubsctype',
+ 'iterable',
+ 'ix_',
+ 'kaiser',
+ 'kernel_version',
+ 'kron',
+ 'lcm',
+ 'ldexp',
+ 'left_shift',
+ 'less',
+ 'less_equal',
+ 'lexsort',
+ 'lib',
+ 'linalg',
+ 'linspace',
+ 'little_endian',
+ 'load',
+ 'loads',
+ 'loadtxt',
+ 'log',
+ 'log10',
+ 'log1p',
+ 'log2',
+ 'logaddexp',
+ 'logaddexp2',
+ 'logical_and',
+ 'logical_not',
+ 'logical_or',
+ 'logical_xor',
+ 'logspace',
+ 'longcomplex',
+ 'longdouble',
+ 'longfloat',
+ 'longlong',
+ 'lookfor',
+ 'ma',
+ 'mafromtxt',
+ 'mask_indices',
+ 'mat',
+ 'math',
+ 'matmul',
+ 'matrix',
+ 'matrixlib',
+ 'max',
+ 'maximum',
+ 'maximum_sctype',
+ 'may_share_memory',
+ 'mean',
+ 'median',
+ 'memmap',
+ 'meshgrid',
+ 'mgrid',
+ 'min',
+ 'min_scalar_type',
+ 'minimum',
+ 'mintypecode',
+ 'mod',
+ 'modf',
+ 'moveaxis',
+ 'msort',
+ 'multiply',
+ 'nan',
+ 'nan_to_num',
+ 'nanargmax',
+ 'nanargmin',
+ 'nancumprod',
+ 'nancumsum',
+ 'nanmax',
+ 'nanmean',
+ 'nanmedian',
+ 'nanmin',
+ 'nanpercentile',
+ 'nanprod',
+ 'nanquantile',
+ 'nanstd',
+ 'nansum',
+ 'nanvar',
+ 'nbytes',
+ 'ndarray',
+ 'ndenumerate',
+ 'ndfromtxt',
+ 'ndim',
+ 'ndindex',
+ 'nditer',
+ 'negative',
+ 'nested_iters',
+ 'newaxis',
+ 'nextafter',
+ 'nonzero',
+ 'not_equal',
+ 'numarray',
+ 'number',
+ 'obj2sctype',
+ 'object0',
+ 'object_',
+ 'ogrid',
+ 'oldnumeric',
+ 'ones',
+ 'ones_like',
+ 'os',
+ 'outer',
+ 'packbits',
+ 'pad',
+ 'partition',
+ 'percentile',
+ 'pi',
+ 'piecewise',
+ 'place',
+ 'poly',
+ 'poly1d',
+ 'polyadd',
+ 'polyder',
+ 'polydiv',
+ 'polyfit',
+ 'polyint',
+ 'polymul',
+ 'polynomial',
+ 'polysub',
+ 'polyval',
+ 'positive',
+ 'power',
+ 'printoptions',
+ 'prod',
+ 'product',
+ 'promote_types',
+ 'ptp',
+ 'put',
+ 'put_along_axis',
+ 'putmask',
+ 'quantile',
+ 'r_',
+ 'rad2deg',
+ 'radians',
+ 'random',
+ 'ravel',
+ 'ravel_multi_index',
+ 'real',
+ 'real_if_close',
+ 'rec',
+ 'recarray',
+ 'recfromcsv',
+ 'recfromtxt',
+ 'reciprocal',
+ 'record',
+ 'remainder',
+ 'repeat',
+ 'require',
+ 'reshape',
+ 'resize',
+ 'result_type',
+ 'right_shift',
+ 'rint',
+ 'roll',
+ 'rollaxis',
+ 'roots',
+ 'rot90',
+ 'round',
+ 'round_',
+ 'row_stack',
+ 's_',
+ 'safe_eval',
+ 'save',
+ 'savetxt',
+ 'savez',
+ 'savez_compressed',
+ 'sctype2char',
+ 'sctypeDict',
+ 'sctypes',
+ 'searchsorted',
+ 'select',
+ 'set_numeric_ops',
+ 'set_printoptions',
+ 'set_string_function',
+ 'setbufsize',
+ 'setdiff1d',
+ 'seterr',
+ 'seterrcall',
+ 'seterrobj',
+ 'setxor1d',
+ 'shape',
+ 'shares_memory',
+ 'short',
+ 'show_config',
+ 'sign',
+ 'signbit',
+ 'signedinteger',
+ 'sin',
+ 'sinc',
+ 'single',
+ 'singlecomplex',
+ 'sinh',
+ 'size',
+ 'sometrue',
+ 'sort',
+ 'sort_complex',
+ 'source',
+ 'spacing',
+ 'split',
+ 'sqrt',
+ 'square',
+ 'squeeze',
+ 'stack',
+ 'std',
+ 'str0',
+ 'str_',
+ 'string_',
+ 'subtract',
+ 'sum',
+ 'swapaxes',
+ 'sys',
+ 'take',
+ 'take_along_axis',
+ 'tan',
+ 'tanh',
+ 'tensordot',
+ 'test',
+ 'testing',
+ 'tile',
+ 'timedelta64',
+ 'trace',
+ 'tracemalloc_domain',
+ 'transpose',
+ 'trapz',
+ 'tri',
+ 'tril',
+ 'tril_indices',
+ 'tril_indices_from',
+ 'trim_zeros',
+ 'triu',
+ 'triu_indices',
+ 'triu_indices_from',
+ 'true_divide',
+ 'trunc',
+ 'typecodes',
+ 'typename',
+ 'ubyte',
+ 'ufunc',
+ 'uint',
+ 'uint0',
+ 'uint16',
+ 'uint32',
+ 'uint64',
+ 'uint8',
+ 'uintc',
+ 'uintp',
+ 'ulonglong',
+ 'unicode_',
+ 'union1d',
+ 'unique',
+ 'unpackbits',
+ 'unravel_index',
+ 'unsignedinteger',
+ 'unwrap',
+ 'use_hugepage',
+ 'ushort',
+ 'vander',
+ 'var',
+ 'vdot',
+ 'vectorize',
+ 'version',
+ 'void',
+ 'void0',
+ 'vsplit',
+ 'vstack',
+ 'warnings',
+ 'where',
+ 'who',
+ 'zeros',
+ 'zeros_like']
 </pre></div>
 </div>
 </div>
@@ -1175,7 +1227,7 @@ Most everything else is built on top of them.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&#39;1.21.1&#39;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'1.21.1'
 </pre></div>
 </div>
 </div>
@@ -1184,7 +1236,7 @@ Most everything else is built on top of them.</p>
 <p><a class="reference external" href="https://numpy.org/doc/stable/reference/">https://numpy.org/doc/stable/reference/</a></p>
 </section>
 <section id="ndarrays">
-<h2>NDArrays<a class="headerlink" href="#ndarrays" title="Permalink to this heading">#</a></h2>
+<h2>NDArrays<a class="headerlink" href="#ndarrays" title="Link to this heading">#</a></h2>
 <p>The core class is the numpy ndarray (n-dimensional array).</p>
 <p>The main difference between a numpy array an a more general data container such as <code class="docutils literal notranslate"><span class="pre">list</span></code> are the following:</p>
 <ul class="simple">
@@ -1195,7 +1247,7 @@ Most everything else is built on top of them.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
-<span class="n">Image</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s1">&#39;http://docs.scipy.org/doc/numpy/_images/threefundamental.png&#39;</span><span class="p">)</span>
+<span class="n">Image</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s1">'http://docs.scipy.org/doc/numpy/_images/threefundamental.png'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1218,7 +1270,7 @@ Most everything else is built on top of them.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>dtype(&#39;int64&#39;)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>dtype('int64')
 </pre></div>
 </div>
 </div>
@@ -1260,7 +1312,7 @@ Most everything else is built on top of them.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(dtype(&#39;float64&#39;), (2, 4))
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(dtype('float64'), (2, 4))
 </pre></div>
 </div>
 </div>
@@ -1271,7 +1323,7 @@ Most everything else is built on top of them.</p>
 </div>
 </section>
 <section id="array-creation">
-<h2>Array Creation<a class="headerlink" href="#array-creation" title="Permalink to this heading">#</a></h2>
+<h2>Array Creation<a class="headerlink" href="#array-creation" title="Link to this heading">#</a></h2>
 <p>There are lots of ways to create arrays.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1361,7 +1413,7 @@ Most everything else is built on top of them.</p>
 </div>
 </section>
 <section id="indexing">
-<h2>Indexing<a class="headerlink" href="#indexing" title="Permalink to this heading">#</a></h2>
+<h2>Indexing<a class="headerlink" href="#indexing" title="Link to this heading">#</a></h2>
 <p>Basic indexing is similar to lists</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1432,7 +1484,7 @@ Most everything else is built on top of them.</p>
 </div>
 </section>
 <section id="visualizing-arrays-with-matplotlib">
-<h2>Visualizing Arrays with Matplotlib<a class="headerlink" href="#visualizing-arrays-with-matplotlib" title="Permalink to this heading">#</a></h2>
+<h2>Visualizing Arrays with Matplotlib<a class="headerlink" href="#visualizing-arrays-with-matplotlib" title="Link to this heading">#</a></h2>
 <p>It can be hard to work with big arrays without actually seeing anything with our eyes!
 We will now bring in Matplotib to start visualizating these arrays.
 For now we will just skim the surface of Matplotlib.
@@ -1488,10 +1540,10 @@ He we use <code class="docutils literal notranslate"><span class="pre">pcolormes
 </div>
 </section>
 <section id="array-operations">
-<h2>Array Operations<a class="headerlink" href="#array-operations" title="Permalink to this heading">#</a></h2>
+<h2>Array Operations<a class="headerlink" href="#array-operations" title="Link to this heading">#</a></h2>
 <p>There are a huge number of operations available on arrays. All the familiar arithemtic operators are applied on an element-by-element basis.</p>
 <section id="basic-math">
-<h3>Basic Math<a class="headerlink" href="#basic-math" title="Permalink to this heading">#</a></h3>
+<h3>Basic Math<a class="headerlink" href="#basic-math" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">xx</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">0.5</span><span class="o">*</span><span class="n">yy</span><span class="p">)</span>
@@ -1515,7 +1567,7 @@ He we use <code class="docutils literal notranslate"><span class="pre">pcolormes
 </section>
 </section>
 <section id="manipulating-array-dimensions">
-<h2>Manipulating array dimensions<a class="headerlink" href="#manipulating-array-dimensions" title="Permalink to this heading">#</a></h2>
+<h2>Manipulating array dimensions<a class="headerlink" href="#manipulating-array-dimensions" title="Link to this heading">#</a></h2>
 <p>Swapping the dimension order is accomplished by calling <code class="docutils literal notranslate"><span class="pre">transpose</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1548,8 +1600,8 @@ He we use <code class="docutils literal notranslate"><span class="pre">pcolormes
 
 <span class="nn">/srv/conda/envs/notebook/lib/python3.8/site-packages/numpy/core/fromnumeric.py</span> in <span class="ni">reshape</span><span class="nt">(a, newshape, order)</span>
 <span class="g g-Whitespace">    </span><span class="mi">296</span>            <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>
-<span class="g g-Whitespace">    </span><span class="mi">297</span>     <span class="s2">&quot;&quot;&quot;</span>
-<span class="ne">--&gt; </span><span class="mi">298</span><span class="s2">     return _wrapfunc(a, &#39;reshape&#39;, newshape, order=order)</span>
+<span class="g g-Whitespace">    </span><span class="mi">297</span>     <span class="s2">"""</span>
+<span class="ne">--&gt; </span><span class="mi">298</span><span class="s2">     return _wrapfunc(a, 'reshape', newshape, order=order)</span>
 <span class="g g-Whitespace">    </span><span class="mi">299</span><span class="s2"> </span>
 <span class="g g-Whitespace">    </span><span class="mi">300</span><span class="s2"> </span>
 
@@ -1636,7 +1688,7 @@ This can be accomplished via indexing with <code class="docutils literal notrans
 </div>
 </section>
 <section id="broadcasting">
-<h2>Broadcasting<a class="headerlink" href="#broadcasting" title="Permalink to this heading">#</a></h2>
+<h2>Broadcasting<a class="headerlink" href="#broadcasting" title="Link to this heading">#</a></h2>
 <p>Not all the arrays we want to work with will have the same size.
 One approach would be to manually “expand” our arrays to all be the same size, e.g. using <code class="docutils literal notranslate"><span class="pre">tile</span></code>.
 <em>Broadcasting</em> is a more efficient way to multiply arrays of different sizes
@@ -1645,7 +1697,7 @@ These can be confusing but are worth learning if you plan to work with Numpy dat
 <p>The core concept of broadcasting is telling Numpy which dimensions are supposed to line up with each other.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Image</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s1">&#39;http://scipy-lectures.github.io/_images/numpy_broadcasting.png&#39;</span><span class="p">,</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Image</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s1">'http://scipy-lectures.github.io/_images/numpy_broadcasting.png'</span><span class="p">,</span>
      <span class="n">width</span><span class="o">=</span><span class="mi">720</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1740,7 +1792,7 @@ Then the length-50 dimensions will line up.</p>
 </div>
 </section>
 <section id="reduction-operations">
-<h2>Reduction Operations<a class="headerlink" href="#reduction-operations" title="Permalink to this heading">#</a></h2>
+<h2>Reduction Operations<a class="headerlink" href="#reduction-operations" title="Link to this heading">#</a></h2>
 <p>In scientific data analysis, we usually start with a lot of data and want to reduce it down in order to make plots of summary tables.
 Operations that reduce the size of numpy arrays are called “reductions”.
 There are many different reduction operations. Here we will look at some of the most common ones.</p>
@@ -1821,11 +1873,11 @@ There are many different reduction operations. Here we will look at some of the 
 </div>
 </section>
 <section id="data-files">
-<h2>Data Files<a class="headerlink" href="#data-files" title="Permalink to this heading">#</a></h2>
+<h2>Data Files<a class="headerlink" href="#data-files" title="Link to this heading">#</a></h2>
 <p>It can be useful to save numpy data into files.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">np</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s1">&#39;g.npy&#39;</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">np</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s1">'g.npy'</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1837,7 +1889,7 @@ Later we will learn about NetCDF, the recommended way to store climate data.</p>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">g_loaded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;g.npy&#39;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">g_loaded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'g.npy'</span><span class="p">)</span>
 
 <span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_equal</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">g_loaded</span><span class="p">)</span>
 </pre></div>
@@ -1902,15 +1954,17 @@ Later we will learn about NetCDF, the recommended way to store climate data.</p>
             
             
               
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importing-and-examining-a-new-package">Importing and Examining a New Package</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ndarrays">NDArrays</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#array-creation">Array Creation</a></li>
@@ -1972,8 +2026,8 @@ By Dan Westervelt
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
   <footer class="bd-footer">
   </footer>

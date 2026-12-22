@@ -1,0 +1,1848 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="GeoPandas and Climate Timeseries Analysis" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://dmw2166.github.io/lectures/geopandas_timeseries.html" />
+<meta property="og:site_name" content="Project name not set" />
+<meta property="og:description" content="Overview: So far we’ve worked with two main types of climate data: Tabular data in pandas — rows and columns, a single index, Gridded data in xarray — multidimensional arrays defined on lat/lon gri..." />
+<meta property="og:image" content="https://dmw2166.github.io/_images/d8e043fcd628109888c6ebde873cc08065107ae9094605585f23bafdba2e011e.png" />
+<meta property="og:image:alt" content="Project name not set" />
+<meta name="description" content="Overview: So far we’ve worked with two main types of climate data: Tabular data in pandas — rows and columns, a single index, Gridded data in xarray — multidimensional arrays defined on lat/lon gri..." />
+
+    <title>GeoPandas and Climate Timeseries Analysis &#8212; Computing and Research Methods for Climate Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'lectures/geopandas_timeseries';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://dmw2166.github.io/comp-res-climate-data-sci/lectures/geopandas_timeseries.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Model validation: Comparing a state estimate to observations" href="models/regridding.html" />
+    <link rel="prev" title="Climate-Specific Python Libraries: xclim, xesmf, and MetPy" href="climate_libraries.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/eeds-logo.png" class="logo__image only-light" alt="Computing and Research Methods for Climate Data Science - Home"/>
+    <img src="../_static/eeds-logo.png" class="logo__image only-dark pst-js-only" alt="Computing and Research Methods for Climate Data Science - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Computing and Research Methods for Climate Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">About this Book</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../schedule.html">Course Schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../projects.html">Final Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LICENSE.html">License for this book</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">The Interactive Computing Environment</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="environment/intro_to_jupyterlab.html">Intro to JupyterLab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment/intro_to_git.html">Intro to Git for Version Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../assignments/files_markdown_git.html">Assignment: Files, Git, and Github</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment/intro_to_unix.html">Intro to Unix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../assignments/intro_unix.html">Assignment: Intro to Unix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data.html">All About Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../assignments/data_problems.html">Homework Assignment: Data Formats and Access</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">The Core Python Language</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="core_python/python_fundamentals.html">Python Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_python/functions_classes.html">Python Functions and Classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_python/organization_and_packaging.html">Organization and Packaging of Python Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../assignments/python_basics_and_functions.html">Assignment: Basic Python</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Scientific Python Fundamentals</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="basic_scipy/numpy_and_matplotlib.html">Numpy and Matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../assignments/numpy_matplotlib.html">Assignment: Numpy and Matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basic_scipy/more_matplotlib.html">More Matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../assignments/more_matplotlib.html">Assignment: More Matplotlib</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">High Level Data Analysis Frameworks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="pandas/pandas_intro.html">Pandas</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="pandas/basic_pandas.html">Pandas Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../assignments/basic_pandas.html">Assignment: Pandas Fundamentals with Earthquake Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pandas/pandas_groupby.html">Pandas: Groupby</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../assignments/pandas_groupby.html">Assignment: Pandas Groupby with Hurricane Data</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="xarray/xarray_intro.html">Xarray for multidimensional gridded data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="xarray/xarray.html">Xarray Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../assignments/basic_xarray.html">Assignment: Xarray Fundamentals with Atmospheric Radiation Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xarray/xarray-part2.html">Xarray Interpolation, Groupby, Resample, Rolling, and Coarsen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../assignments/more_xarray.html">Assignment: More Xarray with El Niño-Southern Oscillation (ENSO) Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xarray/xarray_tips_and_tricks.html">Xarray Tips and Tricks</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Maps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="mapping_cartopy.html">Maps in Scientific Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../assignments/cartopy.html">Assignment: Making Maps with Cartopy</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Climate Model Data</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="models/intro_models.html">Working With Earth Science Model Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="models/cmip.html">Analyzing CMIP6 Climate Model Data with xMIP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../assignments/cmip.html">Assignment: Calculate wet bulb temperature for CMIP6 models</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Climate Libraries, Geospatial Data, and Timeseries</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="climate_libraries.html">Climate-Specific Python Libraries: xclim, xesmf, and MetPy</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">GeoPandas and Climate Timeseries Analysis</a></li>
+
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Additional Topics (Not Covered in Class)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="models/regridding.html">Model validation: Comparing a state estimate to observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="models/xgcm.html">Calculating properties in the native model grid using xgcm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dask/intro.html">Dask for Parallel Computing in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dask/dask_arrays.html">Computing with Dask</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/dmw2166/comp-res-climate-data-sci" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/dmw2166/comp-res-climate-data-sci/edit/master/src/lectures/geopandas_timeseries.ipynb" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/dmw2166/comp-res-climate-data-sci/issues/new?title=Issue%20on%20page%20%2Flectures/geopandas_timeseries.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/lectures/geopandas_timeseries.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>GeoPandas and Climate Timeseries Analysis</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">GeoPandas and Climate Timeseries Analysis</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#today-s-data">Today’s data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">Setup</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-geopandas">Part 1: GeoPandas</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-geopandas">1.1 What is GeoPandas?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-a-shapefile">1.2 Reading a shapefile</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-crs-what-s-actually-in-those-numbers">1.3 The CRS — what’s actually in those numbers?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spatial-operations-pandas-with-geometry-powers">1.4 Spatial operations: pandas with geometry powers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-killer-app-aggregating-gridded-climate-data-to-polygons">1.5 The killer app: aggregating gridded climate data to polygons</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#building-a-regionmask-from-the-shapefile">Building a regionmask from the shapefile</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computing-the-state-mean-temperature">Computing the state-mean temperature</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-choropleth-map">The choropleth map</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-more-interesting-analysis-state-by-state-warming">1.6 A more interesting analysis: state-by-state warming</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#geopandas-summary">1.7 GeoPandas summary</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2-climate-timeseries-analysis">Part 2: Climate Timeseries Analysis</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-climate-timeseries-are-different">2.1 Why climate timeseries are different</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rolling-means-smoothing-out-high-frequency-noise">2.2 Rolling means: smoothing out high-frequency noise</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anomalies-removing-the-seasonal-cycle">2.3 Anomalies: removing the seasonal cycle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trend-computation-and-the-autocorrelation-problem">2.4 Trend computation and the autocorrelation problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diagnosing-autocorrelation">2.5 Diagnosing autocorrelation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decomposition-separating-trend-seasonality-and-noise">2.6 Decomposition: separating trend, seasonality, and noise</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">2.7 Summary</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#final-notes">Final notes</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-reading">Further reading</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-small-assignment-idea">A small assignment idea</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="geopandas-and-climate-timeseries-analysis">
+<h1>GeoPandas and Climate Timeseries Analysis<a class="headerlink" href="#geopandas-and-climate-timeseries-analysis" title="Link to this heading">#</a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
+<p>So far we’ve worked with two main types of climate data:</p>
+<ul class="simple">
+<li><p><strong>Tabular data</strong> in pandas — rows and columns, a single index</p></li>
+<li><p><strong>Gridded data</strong> in xarray — multidimensional arrays defined on lat/lon grids</p></li>
+</ul>
+<p>Today we close two gaps. First, we introduce <strong>vector geospatial data</strong> — points, lines, and polygons (states, counties, watersheds, country borders). This is the world of GeoPandas. The key motivation: most decisions about climate impacts happen at administrative levels (counties, countries, river basins), but our climate data lives on regular grids. We need a way to bridge them.</p>
+<p>Second, we look at <strong>climate timeseries analysis</strong> — rolling means, anomalies, autocorrelation, trend detection. These are the techniques that turn raw timeseries into climate insights.</p>
+<p>By the end you should be able to:</p>
+<ol class="arabic simple">
+<li><p>Read shapefiles and work with polygon data in GeoPandas</p></li>
+<li><p>Compute spatial statistics over regions (state-mean temperature trends, etc.)</p></li>
+<li><p>Make publication-quality choropleth maps</p></li>
+<li><p>Decompose timeseries into trend, seasonality, and noise</p></li>
+<li><p>Compute robust trends and understand why naive p-values are wrong for climate data</p></li>
+</ol>
+</section>
+<section id="today-s-data">
+<h2>Today’s data<a class="headerlink" href="#today-s-data" title="Link to this heading">#</a></h2>
+<p>Two real datasets, both tied to what you’ve already worked with:</p>
+<ul class="simple">
+<li><p><strong>CMIP6 historical surface temperature</strong> — same setup as the climate model lecture</p></li>
+<li><p><strong>ERA5 reanalysis daily data for NYC</strong> — pulled live from the Open-Meteo API</p></li>
+</ul>
+</section>
+<section id="setup">
+<h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>geopandas<span class="w"> </span>regionmask
+</pre></div>
+</div>
+<p>That’s it. Both packages are pure Python and install cleanly via pip.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Standard imports we already know</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># New imports for today</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">regionmask</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">cartopy.crs</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ccrs</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">cartopy.feature</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cfeature</span>
+
+<span class="c1"># For statistics later</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="part-1-geopandas">
+<h1>Part 1: GeoPandas<a class="headerlink" href="#part-1-geopandas" title="Link to this heading">#</a></h1>
+<section id="what-is-geopandas">
+<h2>1.1 What is GeoPandas?<a class="headerlink" href="#what-is-geopandas" title="Link to this heading">#</a></h2>
+<p>GeoPandas extends pandas with one extra column type: a <code class="docutils literal notranslate"><span class="pre">geometry</span></code> column that holds spatial objects (points, lines, polygons).</p>
+<p>That sounds simple, and at its core it really is. A <code class="docutils literal notranslate"><span class="pre">GeoDataFrame</span></code> is a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> where one column is a geometry. Everything else you know from pandas — <code class="docutils literal notranslate"><span class="pre">.head()</span></code>, <code class="docutils literal notranslate"><span class="pre">.loc</span></code>, <code class="docutils literal notranslate"><span class="pre">.groupby()</span></code>, <code class="docutils literal notranslate"><span class="pre">.merge()</span></code> — works the same way. What you gain are spatial operations: intersection, union, distance, area, “is this point inside that polygon?”, reprojection.</p>
+<p>If you’ve ever done GIS work in ArcGIS or QGIS, GeoPandas gives you the programmatic equivalent in pandas-flavored Python.</p>
+</section>
+<section id="reading-a-shapefile">
+<h2>1.2 Reading a shapefile<a class="headerlink" href="#reading-a-shapefile" title="Link to this heading">#</a></h2>
+<p>A <strong>shapefile</strong> is the most common format for vector geospatial data. Despite the name, it’s actually a <em>bundle</em> of files — <code class="docutils literal notranslate"><span class="pre">.shp</span></code>, <code class="docutils literal notranslate"><span class="pre">.shx</span></code>, <code class="docutils literal notranslate"><span class="pre">.dbf</span></code>, sometimes <code class="docutils literal notranslate"><span class="pre">.prj</span></code> and others — that together describe geometries plus their attributes.</p>
+<p>GeoPandas reads them in one call. Let’s grab US state boundaries from the US Census Bureau’s TIGER/Line dataset, which is publicly available and small enough to download live.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Direct download of US state boundaries from the Census Bureau</span>
+<span class="c1"># (Cartographic Boundary file, simplified for visualization at the 20m scale)</span>
+<span class="n">url</span> <span class="o">=</span> <span class="s1">'https://www2.census.gov/geo/tiger/GENZ2022/shp/cb_2022_us_state_20m.zip'</span>
+<span class="n">states</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+<span class="n">states</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>STATEFP</th>
+      <th>STATENS</th>
+      <th>AFFGEOID</th>
+      <th>GEOID</th>
+      <th>STUSPS</th>
+      <th>NAME</th>
+      <th>LSAD</th>
+      <th>ALAND</th>
+      <th>AWATER</th>
+      <th>geometry</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>48</td>
+      <td>01779801</td>
+      <td>0400000US48</td>
+      <td>48</td>
+      <td>TX</td>
+      <td>Texas</td>
+      <td>00</td>
+      <td>676685555821</td>
+      <td>18974391187</td>
+      <td>POLYGON ((-106.62344 31.91403, -106.63011 31.9...</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>06</td>
+      <td>01779778</td>
+      <td>0400000US06</td>
+      <td>06</td>
+      <td>CA</td>
+      <td>California</td>
+      <td>00</td>
+      <td>403673617862</td>
+      <td>20291712025</td>
+      <td>MULTIPOLYGON (((-118.59397 33.4672, -118.48478...</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>21</td>
+      <td>01779786</td>
+      <td>0400000US21</td>
+      <td>21</td>
+      <td>KY</td>
+      <td>Kentucky</td>
+      <td>00</td>
+      <td>102266581101</td>
+      <td>2384240769</td>
+      <td>POLYGON ((-89.54443 36.57451, -89.47935 36.566...</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>13</td>
+      <td>01705317</td>
+      <td>0400000US13</td>
+      <td>13</td>
+      <td>GA</td>
+      <td>Georgia</td>
+      <td>00</td>
+      <td>149486268417</td>
+      <td>4418716153</td>
+      <td>POLYGON ((-85.60516 34.98468, -85.47434 34.983...</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>55</td>
+      <td>01779806</td>
+      <td>0400000US55</td>
+      <td>55</td>
+      <td>WI</td>
+      <td>Wisconsin</td>
+      <td>00</td>
+      <td>140292518676</td>
+      <td>29343193162</td>
+      <td>MULTIPOLYGON (((-86.93428 45.42115, -86.83575 ...</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Look at what came back. It’s basically a pandas DataFrame, but with one special column: <code class="docutils literal notranslate"><span class="pre">geometry</span></code>. Each row is a state, and the <code class="docutils literal notranslate"><span class="pre">geometry</span></code> column holds a <code class="docutils literal notranslate"><span class="pre">MULTIPOLYGON</span></code> describing its border.</p>
+<p>Other columns (<code class="docutils literal notranslate"><span class="pre">STATEFP</span></code>, <code class="docutils literal notranslate"><span class="pre">STUSPS</span></code>, <code class="docutils literal notranslate"><span class="pre">NAME</span></code>) are regular attributes — exactly like a normal DataFrame.</p>
+<p>Let’s see how this looks plotted:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># .plot() is built in — works just like xarray</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">states</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s1">'lightgray'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'US states from Census Bureau TIGER/Line shapefile'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Longitude'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Latitude'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/d8e043fcd628109888c6ebde873cc08065107ae9094605585f23bafdba2e011e.png" src="../_images/d8e043fcd628109888c6ebde873cc08065107ae9094605585f23bafdba2e011e.png" />
+</div>
+</div>
+<p>Notice the layout — Alaska and Hawaii are way off to the side because they’re in their actual geographic locations. For pretty US maps, people usually filter or reproject. Let’s restrict to the contiguous lower 48:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Filter using normal pandas syntax</span>
+<span class="c1"># STATEFP is the 2-digit state FIPS code; AK=02, HI=15, PR=72</span>
+<span class="n">exclude</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'02'</span><span class="p">,</span> <span class="s1">'15'</span><span class="p">,</span> <span class="s1">'60'</span><span class="p">,</span> <span class="s1">'66'</span><span class="p">,</span> <span class="s1">'69'</span><span class="p">,</span> <span class="s1">'72'</span><span class="p">,</span> <span class="s1">'78'</span><span class="p">]</span>  <span class="c1"># AK, HI, and territories</span>
+<span class="n">conus</span> <span class="o">=</span> <span class="n">states</span><span class="p">[</span><span class="o">~</span><span class="n">states</span><span class="p">[</span><span class="s1">'STATEFP'</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">exclude</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">conus</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s1">'lightblue'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Continental US (CONUS)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">conus</span><span class="p">)</span><span class="si">}</span><span class="s1"> states/DC in CONUS'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/200bbeafd09fd3e05edaca32b003cacda5469c55e7ef41c0c461bac9dedd5eb7.png" src="../_images/200bbeafd09fd3e05edaca32b003cacda5469c55e7ef41c0c461bac9dedd5eb7.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>49 states/DC in CONUS
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-crs-what-s-actually-in-those-numbers">
+<h2>1.3 The CRS — what’s actually in those numbers?<a class="headerlink" href="#the-crs-what-s-actually-in-those-numbers" title="Link to this heading">#</a></h2>
+<p>One concept that trips everyone up: <strong>Coordinate Reference Systems (CRS)</strong>. A CRS tells you how to interpret the numeric coordinates. Are they latitude/longitude in degrees? Meters from some origin? Polar coordinates?</p>
+<p>GeoDataFrames carry their CRS as metadata:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">states</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>EPSG:4269
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>EPSG:4269</strong> is the NAD83 datum — a lat/lon coordinate system commonly used for US data. <strong>EPSG:4326</strong> is the more universal WGS84 lat/lon (used by GPS, ERA5, most climate datasets). For our purposes they’re nearly identical (sub-meter differences), but in general you should reproject to match your other data:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Reproject to WGS84 to match typical climate datasets</span>
+<span class="n">conus</span> <span class="o">=</span> <span class="n">conus</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="s1">'EPSG:4326'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">conus</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>EPSG:4326
+</pre></div>
+</div>
+</div>
+</div>
+<p>For climate work, the common CRSs you’ll see are:</p>
+<ul class="simple">
+<li><p><strong>EPSG:4326 (WGS84 lat/lon)</strong> — what most climate datasets use; degrees of latitude and longitude</p></li>
+<li><p><strong>EPSG:3857 (Web Mercator)</strong> — what web maps use; preserves angles but distorts areas badly at high latitudes</p></li>
+<li><p><strong>EPSG:5070 (US Albers Equal Area)</strong> — preserves areas, good for US maps where you’d compare state sizes</p></li>
+<li><p><strong>Custom projections</strong> for polar regions, individual basins, etc.</p></li>
+</ul>
+<p>If you forget about CRS and try to do spatial operations on data in different systems, you get silently wrong answers. Always check.</p>
+</section>
+<section id="spatial-operations-pandas-with-geometry-powers">
+<h2>1.4 Spatial operations: pandas with geometry powers<a class="headerlink" href="#spatial-operations-pandas-with-geometry-powers" title="Link to this heading">#</a></h2>
+<p>Most pandas operations work as expected. Plus you get spatial methods. A few of the most useful:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Compute the area of each state (in square degrees, since we're in lat/lon)</span>
+<span class="c1"># This is approximate — for accurate areas you'd reproject to an equal-area projection</span>
+<span class="n">conus</span><span class="p">[</span><span class="s1">'area_sq_deg'</span><span class="p">]</span> <span class="o">=</span> <span class="n">conus</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">area</span>
+
+<span class="c1"># What's the bounding box of each state?</span>
+<span class="n">conus</span><span class="p">[</span><span class="s1">'bounds'</span><span class="p">]</span> <span class="o">=</span> <span class="n">conus</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">bounds</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># Get the centroid of each state — useful for placing labels</span>
+<span class="n">conus</span><span class="p">[</span><span class="s1">'centroid'</span><span class="p">]</span> <span class="o">=</span> <span class="n">conus</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">centroid</span>
+
+<span class="c1"># Show the largest states</span>
+<span class="n">conus</span><span class="p">[[</span><span class="s1">'NAME'</span><span class="p">,</span> <span class="s1">'area_sq_deg'</span><span class="p">]]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">'area_sq_deg'</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;cell&gt;:3: UserWarning: Geometry is in a geographic CRS. Results from 'area' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  conus['area_sq_deg'] = conus.geometry.area
+&lt;cell&gt;:9: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  conus['centroid'] = conus.geometry.centroid
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>NAME</th>
+      <th>area_sq_deg</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Texas</td>
+      <td>65.778595</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>Montana</td>
+      <td>45.053080</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>California</td>
+      <td>41.730153</td>
+    </tr>
+    <tr>
+      <th>36</th>
+      <td>New Mexico</td>
+      <td>30.892801</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>Nevada</td>
+      <td>29.937267</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Plot with state name labels at the centroid</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">conus</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s1">'lightyellow'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">state</span> <span class="ow">in</span> <span class="n">conus</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="s1">'STUSPS'</span><span class="p">],</span>
+                <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="s1">'centroid'</span><span class="p">]</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">state</span><span class="p">[</span><span class="s1">'centroid'</span><span class="p">]</span><span class="o">.</span><span class="n">y</span><span class="p">),</span>
+                <span class="n">ha</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'CONUS with state postal codes at centroids'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/8fe089094ec984b0572b6b8781486ec44b6cd079d905a1c4c33c6e73b26785ad.png" src="../_images/8fe089094ec984b0572b6b8781486ec44b6cd079d905a1c4c33c6e73b26785ad.png" />
+</div>
+</div>
+</section>
+<section id="the-killer-app-aggregating-gridded-climate-data-to-polygons">
+<h2>1.5 The killer app: aggregating gridded climate data to polygons<a class="headerlink" href="#the-killer-app-aggregating-gridded-climate-data-to-polygons" title="Link to this heading">#</a></h2>
+<p>This is <em>the</em> reason to learn GeoPandas as a climate scientist. You have temperature on a regular lat/lon grid; you want temperature averaged over each US state. Without GeoPandas you’d have to write a lot of fiddly grid-cell-in-polygon code. With it, this is a few lines.</p>
+<p>We’ll use the <code class="docutils literal notranslate"><span class="pre">regionmask</span></code> library, which ships pre-built US state regions and bridges xarray and GeoPandas elegantly. Let’s load some real climate data — we’ll use the NCEP reanalysis surface air temperature that ships with xarray as a tutorial dataset (2.5° resolution, 2013–2014):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load NCEP reanalysis (the 'air_temperature' tutorial dataset)</span>
+<span class="n">air_ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">tutorial</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s1">'air_temperature'</span><span class="p">)</span>
+
+<span class="c1"># NCEP uses 0-360 longitude convention — convert to -180-180 to match the shapefile</span>
+<span class="n">air_ds</span> <span class="o">=</span> <span class="n">air_ds</span><span class="o">.</span><span class="n">assign_coords</span><span class="p">(</span><span class="n">lon</span><span class="o">=</span><span class="p">(((</span><span class="n">air_ds</span><span class="o">.</span><span class="n">lon</span> <span class="o">+</span> <span class="mi">180</span><span class="p">)</span> <span class="o">%</span> <span class="mi">360</span><span class="p">)</span> <span class="o">-</span> <span class="mi">180</span><span class="p">))</span><span class="o">.</span><span class="n">sortby</span><span class="p">(</span><span class="s1">'lon'</span><span class="p">)</span>
+
+<span class="c1"># Compute the long-term annual mean temperature</span>
+<span class="n">air_mean</span> <span class="o">=</span> <span class="n">air_ds</span><span class="o">.</span><span class="n">air</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="s1">'time'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">air_mean</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;xarray.DataArray 'air' (lat: 25, lon: 53)&gt; Size: 11kB
+array([[260.37644178, 260.18305137, 259.88662671, ..., 250.81590068,
+        251.93811644, 253.43804795],
+       [262.73439384, 262.79397603, 262.74933904, ..., 249.75590411,
+        251.58575685, 254.35926027],
+       [264.7687637 , 264.32730822, 264.06169521, ..., 250.60789041,
+        253.58351027, 257.71559932],
+       ...,
+       [297.64986301, 296.95333219, 296.62931507, ..., 296.81092466,
+        296.28796233, 295.81645548],
+       [298.12920205, 297.93700685, 297.47039384, ..., 296.85954795,
+        296.7770274 , 296.44383562],
+       [298.36615068, 298.38573973, 298.11414384, ..., 297.33820548,
+        297.28144521, 297.30510274]], shape=(25, 53))
+Coordinates:
+  * lat      (lat) float32 100B 75.0 72.5 70.0 67.5 65.0 ... 22.5 20.0 17.5 15.0
+  * lon      (lon) float32 212B -160.0 -157.5 -155.0 ... -35.0 -32.5 -30.0
+Attributes:
+    long_name:     4xDaily Air temperature at sigma level 995
+    units:         degK
+    precision:     2
+    GRIB_id:       11
+    GRIB_name:     TMP
+    var_desc:      Air temperature
+    dataset:       NMC Reanalysis
+    level_desc:    Surface
+    statistic:     Individual Obs
+    parent_stat:   Other
+    actual_range:  [185.16 322.1 ]
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Important detail:</strong> longitude conventions. Most reanalysis data uses 0–360° longitude (so the US is around 200–300°). Most shapefiles use -180–180° (so the US is around -120 to -70°). If you skip the conversion, your spatial join will silently fail because the polygon lookups won’t find any matching grid cells. This is one of the most common bugs in climate-GIS work.</p>
+<section id="building-a-regionmask-from-the-shapefile">
+<h3>Building a regionmask from the shapefile<a class="headerlink" href="#building-a-regionmask-from-the-shapefile" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">regionmask</span></code> takes a GeoDataFrame and creates a mask that aligns with your xarray grid, with one boolean layer per polygon:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># regionmask numbers the regions using the GeoDataFrame index,</span>
+<span class="c1"># so reset it to 0, 1, 2, ... to make "row number" and "region number" the same thing</span>
+<span class="n">conus</span> <span class="o">=</span> <span class="n">conus</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Build the region mask from the GeoDataFrame</span>
+<span class="n">mask</span> <span class="o">=</span> <span class="n">regionmask</span><span class="o">.</span><span class="n">mask_3D_geopandas</span><span class="p">(</span>
+    <span class="n">conus</span><span class="p">,</span>
+    <span class="n">air_mean</span><span class="o">.</span><span class="n">lon</span><span class="p">,</span>
+    <span class="n">air_mean</span><span class="o">.</span><span class="n">lat</span><span class="p">,</span>
+    <span class="n">drop</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>   <span class="c1"># keep a layer for every state, even if no grid point falls inside it</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Mask shape: </span><span class="si">{</span><span class="n">mask</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Number of regions: </span><span class="si">{</span><span class="n">mask</span><span class="o">.</span><span class="n">region</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'States with no grid point inside: </span><span class="si">{</span><span class="nb">int</span><span class="p">((</span><span class="n">mask</span><span class="o">.</span><span class="n">sum</span><span class="p">([</span><span class="s2">"lat"</span><span class="p">,</span><span class="w"> </span><span class="s2">"lon"</span><span class="p">])</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mask shape: (49, 25, 53)
+Number of regions: 49
+States with no grid point inside: 7
+</pre></div>
+</div>
+</div>
+</div>
+<p>The mask has a <code class="docutils literal notranslate"><span class="pre">region</span></code> dimension — one slice per state, each one a 2D boolean array showing which grid cells fall inside that state. We can use it to compute means.</p>
+<p>A grid cell belongs to a state only if its center falls inside the polygon. On this coarse 2.5° grid, the smallest states contain no grid point at all, so they will have no value.</p>
+</section>
+<section id="computing-the-state-mean-temperature">
+<h3>Computing the state-mean temperature<a class="headerlink" href="#computing-the-state-mean-temperature" title="Link to this heading">#</a></h3>
+<p>We weight by the cosine of latitude (proper area weighting at small scales) and apply the mask:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Cosine-of-latitude weights (proper area weighting on a regular lat/lon grid)</span>
+<span class="n">weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">air_mean</span><span class="o">.</span><span class="n">lat</span><span class="p">))</span>
+
+<span class="c1"># Compute area-weighted mean temperature in each state</span>
+<span class="c1"># .weighted() applies weights, then we average over space using the mask</span>
+<span class="n">state_means</span> <span class="o">=</span> <span class="n">air_mean</span><span class="o">.</span><span class="n">weighted</span><span class="p">(</span><span class="n">mask</span> <span class="o">*</span> <span class="n">weights</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="s1">'lat'</span><span class="p">,</span> <span class="s1">'lon'</span><span class="p">])</span>
+
+<span class="c1"># Convert to °C and add to the GeoDataFrame (region number = row number)</span>
+<span class="n">conus</span><span class="p">[</span><span class="s1">'mean_temp_C'</span><span class="p">]</span> <span class="o">=</span> <span class="n">state_means</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">region</span><span class="o">=</span><span class="n">conus</span><span class="o">.</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">values</span> <span class="o">-</span> <span class="mf">273.15</span>
+<span class="n">conus</span><span class="p">[[</span><span class="s1">'NAME'</span><span class="p">,</span> <span class="s1">'mean_temp_C'</span><span class="p">]]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">'mean_temp_C'</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>NAME</th>
+      <th>mean_temp_C</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>15</th>
+      <td>Minnesota</td>
+      <td>3.866518</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>North Dakota</td>
+      <td>4.545399</td>
+    </tr>
+    <tr>
+      <th>48</th>
+      <td>Vermont</td>
+      <td>4.934031</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Wisconsin</td>
+      <td>5.398594</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>Wyoming</td>
+      <td>5.628731</td>
+    </tr>
+    <tr>
+      <th>42</th>
+      <td>Maine</td>
+      <td>5.693202</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>Montana</td>
+      <td>5.705606</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>South Dakota</td>
+      <td>6.518727</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>Idaho</td>
+      <td>6.815446</td>
+    </tr>
+    <tr>
+      <th>38</th>
+      <td>Michigan</td>
+      <td>7.391592</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>The coldest states come out on top — Minnesota, North Dakota, etc. Sanity check passed.</p>
+</section>
+<section id="the-choropleth-map">
+<h3>The choropleth map<a class="headerlink" href="#the-choropleth-map" title="Link to this heading">#</a></h3>
+<p>Once you have a value per polygon, plotting a <strong>choropleth</strong> (color-coded map) is one line:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">conus</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="n">column</span><span class="o">=</span><span class="s1">'mean_temp_C'</span><span class="p">,</span>     <span class="c1"># which column to use for color</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s1">'RdYlBu_r'</span><span class="p">,</span>
+    <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">legend_kwds</span><span class="o">=</span><span class="p">{</span><span class="s1">'label'</span><span class="p">:</span> <span class="s1">'Mean temperature (°C)'</span><span class="p">,</span> <span class="s1">'shrink'</span><span class="p">:</span> <span class="mf">0.7</span><span class="p">},</span>
+    <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'white'</span><span class="p">,</span>
+    <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">missing_kwds</span><span class="o">=</span><span class="p">{</span><span class="s1">'color'</span><span class="p">:</span> <span class="s1">'lightgray'</span><span class="p">,</span> <span class="s1">'label'</span><span class="p">:</span> <span class="s1">'No grid point'</span><span class="p">},</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'NCEP Mean Annual Temperature by State (2013–2014)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Longitude'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Latitude'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/2881bf185c39dec62edd8b4cfb435e583cb8a45f60f527f6ca6af81b7eaec839.png" src="../_images/2881bf185c39dec62edd8b4cfb435e583cb8a45f60f527f6ca6af81b7eaec839.png" />
+</div>
+</div>
+<p>That’s the full GeoPandas workflow in action: shapefile → spatial join with gridded data → choropleth. About 15 lines of real code.</p>
+</section>
+</section>
+<section id="a-more-interesting-analysis-state-by-state-warming">
+<h2>1.6 A more interesting analysis: state-by-state warming<a class="headerlink" href="#a-more-interesting-analysis-state-by-state-warming" title="Link to this heading">#</a></h2>
+<p>The NCEP tutorial dataset is only 2 years long, so we can’t see real warming trends with it. Let’s wire up something more useful — pull a longer ERA5 record from Open-Meteo for the centroid of each state and compute warming trends.</p>
+<p>This is a contrived demonstration (you’d normally use a gridded product directly), but it shows the GeoPandas pattern of “DataFrame, but each row has a location”:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Get centroids of a few states</span>
+<span class="n">sample_states</span> <span class="o">=</span> <span class="n">conus</span><span class="p">[</span><span class="n">conus</span><span class="p">[</span><span class="s1">'STUSPS'</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s1">'CA'</span><span class="p">,</span> <span class="s1">'TX'</span><span class="p">,</span> <span class="s1">'FL'</span><span class="p">,</span> <span class="s1">'NY'</span><span class="p">,</span> <span class="s1">'MN'</span><span class="p">])]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">sample_states</span><span class="p">[</span><span class="s1">'lat_c'</span><span class="p">]</span> <span class="o">=</span> <span class="n">sample_states</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">centroid</span><span class="o">.</span><span class="n">y</span>
+<span class="n">sample_states</span><span class="p">[</span><span class="s1">'lon_c'</span><span class="p">]</span> <span class="o">=</span> <span class="n">sample_states</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">centroid</span><span class="o">.</span><span class="n">x</span>
+
+<span class="c1"># Pull 40 years of annual mean temperature for each state's centroid</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fetch_annual_temp</span><span class="p">(</span><span class="n">lat</span><span class="p">,</span> <span class="n">lon</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s1">'1984'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">'2023'</span><span class="p">):</span>
+    <span class="n">url</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s1">'https://archive-api.open-meteo.com/v1/archive'</span>
+        <span class="sa">f</span><span class="s1">'?latitude=</span><span class="si">{</span><span class="n">lat</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">&amp;longitude=</span><span class="si">{</span><span class="n">lon</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span>
+        <span class="sa">f</span><span class="s1">'&amp;start_date=</span><span class="si">{</span><span class="n">start</span><span class="si">}</span><span class="s1">-01-01&amp;end_date=</span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="s1">-12-31'</span>
+        <span class="s1">'&amp;daily=temperature_2m_mean'</span>
+        <span class="s1">'&amp;timezone=auto'</span>
+    <span class="p">)</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_json</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+    <span class="n">daily</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'daily'</span><span class="p">]</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+    <span class="n">daily</span><span class="p">[</span><span class="s1">'time'</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">daily</span><span class="p">[</span><span class="s1">'time'</span><span class="p">])</span>
+    <span class="n">daily</span> <span class="o">=</span> <span class="n">daily</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'time'</span><span class="p">)</span>
+    <span class="n">annual</span> <span class="o">=</span> <span class="n">daily</span><span class="p">[</span><span class="s1">'temperature_2m_mean'</span><span class="p">]</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">'YS'</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">annual</span>
+
+<span class="n">annual_data</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">state</span> <span class="ow">in</span> <span class="n">sample_states</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Fetching </span><span class="si">{</span><span class="n">state</span><span class="p">[</span><span class="s2">"NAME"</span><span class="p">]</span><span class="si">}</span><span class="s1">...'</span><span class="p">)</span>
+    <span class="n">annual_data</span><span class="p">[</span><span class="n">state</span><span class="p">[</span><span class="s1">'STUSPS'</span><span class="p">]]</span> <span class="o">=</span> <span class="n">fetch_annual_temp</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="s1">'lat_c'</span><span class="p">],</span> <span class="n">state</span><span class="p">[</span><span class="s1">'lon_c'</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Done'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fetching Texas...
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;cell&gt;:3: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  sample_states['lat_c'] = sample_states.geometry.centroid.y
+&lt;cell&gt;:4: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  sample_states['lon_c'] = sample_states.geometry.centroid.x
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fetching California...
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fetching New York...
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fetching Florida...
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fetching Minnesota...
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Done
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Plot the timeseries</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">code</span><span class="p">,</span> <span class="n">ts</span> <span class="ow">in</span> <span class="n">annual_data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">ts</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">code</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Annual mean temperature (°C)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'40 years of annual mean temperature at state centroids (ERA5)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/89fd2c1f708e5e344f28e4d99a472905e2f619f44c9e2506b084d569007132d0.png" src="../_images/89fd2c1f708e5e344f28e4d99a472905e2f619f44c9e2506b084d569007132d0.png" />
+</div>
+</div>
+<p>Most of these series drift upward over the 40 years, though the year-to-year variability is large (look at Minnesota). We’ll come back to quantifying these trends in Part 2.</p>
+</section>
+<section id="geopandas-summary">
+<h2>1.7 GeoPandas summary<a class="headerlink" href="#geopandas-summary" title="Link to this heading">#</a></h2>
+<p>The key idea: a <code class="docutils literal notranslate"><span class="pre">GeoDataFrame</span></code> is a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> plus one geometry column. Everything you know from pandas works. Spatial operations (intersection, area, centroid, projection) are built-in methods on the geometry column.</p>
+<p>For climate work specifically, the two most common workflows are:</p>
+<ol class="arabic simple">
+<li><p><strong>Reading polygon data</strong> (states, counties, watersheds) → joining to gridded data → computing region means</p></li>
+<li><p><strong>Reading point data</strong> (weather stations, observation sites) → finding which polygon they fall into → spatial joins</p></li>
+</ol>
+<p>The <code class="docutils literal notranslate"><span class="pre">regionmask</span></code> package handles the gridded-to-polygon bridge cleanly. For more advanced applications (population-weighted means, complex aggregations), look at <code class="docutils literal notranslate"><span class="pre">xagg</span></code>.</p>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="part-2-climate-timeseries-analysis">
+<h1>Part 2: Climate Timeseries Analysis<a class="headerlink" href="#part-2-climate-timeseries-analysis" title="Link to this heading">#</a></h1>
+<section id="why-climate-timeseries-are-different">
+<h2>2.1 Why climate timeseries are different<a class="headerlink" href="#why-climate-timeseries-are-different" title="Link to this heading">#</a></h2>
+<p>A timeseries is just a sequence of values indexed by time, but climate timeseries have specific features that make standard “off-the-shelf” statistical techniques misleading:</p>
+<ol class="arabic simple">
+<li><p><strong>Strong seasonal cycles</strong> — temperature, precipitation, sea ice all swing predictably each year</p></li>
+<li><p><strong>Autocorrelation</strong> — today’s weather is correlated with yesterday’s. This violates the independence assumption of basic statistics</p></li>
+<li><p><strong>Trends mixed with variability</strong> — the climate change signal is small compared to the noise on short timescales</p></li>
+<li><p><strong>Non-Gaussian distributions</strong> — precipitation extremes, especially, are heavy-tailed</p></li>
+</ol>
+<p>Today we’ll work through the practical techniques that handle these issues. We’ll use 40 years of NYC daily data as our running example.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pull 40 years of daily NYC data from Open-Meteo (ERA5 reanalysis)</span>
+<span class="n">lat</span><span class="p">,</span> <span class="n">lon</span> <span class="o">=</span> <span class="mf">40.78</span><span class="p">,</span> <span class="o">-</span><span class="mf">73.97</span>  <span class="c1"># Central Park</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s1">'https://archive-api.open-meteo.com/v1/archive'</span>
+    <span class="sa">f</span><span class="s1">'?latitude=</span><span class="si">{</span><span class="n">lat</span><span class="si">}</span><span class="s1">&amp;longitude=</span><span class="si">{</span><span class="n">lon</span><span class="si">}</span><span class="s1">'</span>
+    <span class="s1">'&amp;start_date=1984-01-01&amp;end_date=2023-12-31'</span>
+    <span class="s1">'&amp;daily=temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum'</span>
+    <span class="s1">'&amp;timezone=America/New_York'</span>
+<span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_json</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+<span class="n">nyc</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'daily'</span><span class="p">]</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="n">nyc</span><span class="p">[</span><span class="s1">'time'</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">nyc</span><span class="p">[</span><span class="s1">'time'</span><span class="p">])</span>
+<span class="n">nyc</span> <span class="o">=</span> <span class="n">nyc</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'time'</span><span class="p">)</span>
+<span class="n">nyc</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>temperature_2m_max</th>
+      <th>temperature_2m_min</th>
+      <th>temperature_2m_mean</th>
+      <th>precipitation_sum</th>
+    </tr>
+    <tr>
+      <th>time</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1984-01-01</th>
+      <td>0.3</td>
+      <td>-7.5</td>
+      <td>-4.7</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>1984-01-02</th>
+      <td>2.2</td>
+      <td>-4.8</td>
+      <td>-1.9</td>
+      <td>0.3</td>
+    </tr>
+    <tr>
+      <th>1984-01-03</th>
+      <td>2.6</td>
+      <td>-5.5</td>
+      <td>-2.2</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>1984-01-04</th>
+      <td>4.9</td>
+      <td>-3.4</td>
+      <td>0.2</td>
+      <td>0.1</td>
+    </tr>
+    <tr>
+      <th>1984-01-05</th>
+      <td>6.4</td>
+      <td>-2.2</td>
+      <td>1.1</td>
+      <td>0.1</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Quick look at the raw daily mean temperature</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">nyc</span><span class="p">[</span><span class="s1">'temperature_2m_mean'</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'steelblue'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'NYC daily mean temperature, 1984–2023'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Temperature (°C)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/fc190a3f7279d868fe50b361e0c7507d6eae659ff1afe0f060377cbad16ba45b.png" src="../_images/fc190a3f7279d868fe50b361e0c7507d6eae659ff1afe0f060377cbad16ba45b.png" />
+</div>
+</div>
+<p>You can see the dominant signal: the annual cycle. Summer warm, winter cold, repeat. The warming trend is buried in there but invisible at this resolution.</p>
+</section>
+<section id="rolling-means-smoothing-out-high-frequency-noise">
+<h2>2.2 Rolling means: smoothing out high-frequency noise<a class="headerlink" href="#rolling-means-smoothing-out-high-frequency-noise" title="Link to this heading">#</a></h2>
+<p>A <strong>rolling mean</strong> (also called a “moving average”) replaces each value with the average of the surrounding values. It suppresses high-frequency variability while preserving lower-frequency signal.</p>
+<p>In pandas, <code class="docutils literal notranslate"><span class="pre">.rolling()</span></code> is the workhorse:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 30-day rolling mean — smooths out daily weather while keeping the annual cycle</span>
+<span class="n">nyc</span><span class="p">[</span><span class="s1">'t_30d'</span><span class="p">]</span> <span class="o">=</span> <span class="n">nyc</span><span class="p">[</span><span class="s1">'temperature_2m_mean'</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+<span class="c1"># 365-day rolling mean — kills the annual cycle, leaving only the warming trend</span>
+<span class="n">nyc</span><span class="p">[</span><span class="s1">'t_365d'</span><span class="p">]</span> <span class="o">=</span> <span class="n">nyc</span><span class="p">[</span><span class="s1">'temperature_2m_mean'</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">365</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">nyc</span><span class="p">[</span><span class="s1">'temperature_2m_mean'</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'lightgray'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Daily'</span><span class="p">)</span>
+<span class="n">nyc</span><span class="p">[</span><span class="s1">'t_30d'</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'steelblue'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'30-day rolling'</span><span class="p">)</span>
+<span class="n">nyc</span><span class="p">[</span><span class="s1">'t_365d'</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'red'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'365-day rolling'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Temperature (°C)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'NYC temperature smoothed over different windows'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/2e6dcf824950d7fb51f27d734cabf79d3f1472fa4c4e937e894fb4fd9d8c5558.png" src="../_images/2e6dcf824950d7fb51f27d734cabf79d3f1472fa4c4e937e894fb4fd9d8c5558.png" />
+</div>
+</div>
+<p>Notice what each smoothing does:</p>
+<ul class="simple">
+<li><p><strong>Daily (gray)</strong>: All the variability — synoptic weather, fronts, cold snaps</p></li>
+<li><p><strong>30-day rolling (blue)</strong>: Removes synoptic weather, keeps annual cycle</p></li>
+<li><p><strong>365-day rolling (red)</strong>: Removes annual cycle, reveals interannual variability and the warming trend</p></li>
+</ul>
+<p>The 365-day red line trends visibly upward — that’s the climate change signal at last poking through. The wiggles around the trend are interannual variability, mostly driven by phenomena like ENSO, NAO, and the AMO.</p>
+<p>The choice of window matters. If your window is too short, you don’t smooth enough. If it’s too long, you blur features you care about. Common conventions in climate work:</p>
+<ul class="simple">
+<li><p><strong>30-day</strong>: Smooth synoptic weather</p></li>
+<li><p><strong>365-day</strong> or <strong>annual mean</strong>: Eliminate the seasonal cycle</p></li>
+<li><p><strong>5-year or 10-year</strong>: Smooth interannual variability to see decadal signals</p></li>
+<li><p><strong>30-year</strong>: The standard “climate normal” averaging period</p></li>
+</ul>
+</section>
+<section id="anomalies-removing-the-seasonal-cycle">
+<h2>2.3 Anomalies: removing the seasonal cycle<a class="headerlink" href="#anomalies-removing-the-seasonal-cycle" title="Link to this heading">#</a></h2>
+<p>A more principled way to remove the annual cycle is to compute <strong>anomalies</strong> — subtract the long-term mean for each day of year. We saw this idea briefly when comparing CMIP6 GMST to GISTEMP. Now let’s see it formally.</p>
+<p>The procedure:</p>
+<ol class="arabic simple">
+<li><p>Group the data by day of year (Jan 1, Jan 2, …, Dec 31)</p></li>
+<li><p>Compute the mean for each day across all years (this is the “climatology”)</p></li>
+<li><p>Subtract it from the original timeseries</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Compute the daily climatology (mean for each day of the year)</span>
+<span class="n">climatology</span> <span class="o">=</span> <span class="n">nyc</span><span class="p">[</span><span class="s1">'temperature_2m_mean'</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">nyc</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">day_of_year</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+<span class="c1"># Plot the climatology</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">climatology</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'red'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Day of year'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Temperature (°C)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'NYC daily climatology (40-year mean for each day)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/50125db2f02bfa1bae93aff22f9d9e5f677311ccde32c2e58158ad36a3f565d2.png" src="../_images/50125db2f02bfa1bae93aff22f9d9e5f677311ccde32c2e58158ad36a3f565d2.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Subtract the climatology to get anomalies</span>
+<span class="n">nyc</span><span class="p">[</span><span class="s1">'anomaly'</span><span class="p">]</span> <span class="o">=</span> <span class="n">nyc</span><span class="p">[</span><span class="s1">'temperature_2m_mean'</span><span class="p">]</span> <span class="o">-</span> <span class="n">nyc</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">day_of_year</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">climatology</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">nyc</span><span class="p">[</span><span class="s1">'anomaly'</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'steelblue'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">nyc</span><span class="p">[</span><span class="s1">'anomaly'</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">365</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'red'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'1-year rolling mean'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Temperature anomaly (°C)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'NYC temperature anomalies (relative to 1984–2023 climatology)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/cd38e73cca0e3b88bee898bd5727a567dbf6dff373e9e99ebb5d84b25b7198cc.png" src="../_images/cd38e73cca0e3b88bee898bd5727a567dbf6dff373e9e99ebb5d84b25b7198cc.png" />
+</div>
+</div>
+<p>The anomaly representation makes the climate change signal much more obvious. Recent decades sit clearly above the long-term baseline; early decades clearly below.</p>
+<p><strong>Important caveat:</strong> The choice of baseline matters! Here we used the entire 1984–2023 record as the baseline, which means by construction the anomaly average is zero. For climate change attribution, you’d typically use a fixed reference period (e.g., 1951–1980 like GISTEMP, or 1850–1900 like the IPCC) so the anomaly tells you how much you’ve warmed <em>relative to that period</em>.</p>
+</section>
+<section id="trend-computation-and-the-autocorrelation-problem">
+<h2>2.4 Trend computation and the autocorrelation problem<a class="headerlink" href="#trend-computation-and-the-autocorrelation-problem" title="Link to this heading">#</a></h2>
+<p>Now the headline question: how much has NYC warmed? Linear regression on annual means is a starting point:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Annual mean anomaly</span>
+<span class="n">annual</span> <span class="o">=</span> <span class="n">nyc</span><span class="p">[</span><span class="s1">'anomaly'</span><span class="p">]</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">'YS'</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+<span class="c1"># Naive linear trend with scipy</span>
+<span class="n">years</span> <span class="o">=</span> <span class="n">annual</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">values</span>
+<span class="n">trend</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">linregress</span><span class="p">(</span><span class="n">years</span><span class="p">,</span> <span class="n">annual</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Trend: </span><span class="si">{</span><span class="n">trend</span><span class="o">.</span><span class="n">slope</span><span class="o">*</span><span class="mi">10</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> °C per decade'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Naive p-value: </span><span class="si">{</span><span class="n">trend</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s1">.2e</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'R²: </span><span class="si">{</span><span class="n">trend</span><span class="o">.</span><span class="n">rvalue</span><span class="o">**</span><span class="mi">2</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">annual</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'steelblue'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Annual anomaly'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">annual</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">trend</span><span class="o">.</span><span class="n">intercept</span> <span class="o">+</span> <span class="n">trend</span><span class="o">.</span><span class="n">slope</span> <span class="o">*</span> <span class="n">years</span><span class="p">,</span>
+        <span class="s1">'r--'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Trend: </span><span class="si">{</span><span class="n">trend</span><span class="o">.</span><span class="n">slope</span><span class="o">*</span><span class="mi">10</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> °C/decade'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Annual mean temperature anomaly (°C)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'NYC annual temperature trend, 1984–2023'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Trend: 0.323 °C per decade
+Naive p-value: 5.50e-04
+R²: 0.273
+</pre></div>
+</div>
+<img alt="../_images/da6b54a726ff76f9ad1fa698e85a516e77ba46c2b2d82b5195cf20018268c341.png" src="../_images/da6b54a726ff76f9ad1fa698e85a516e77ba46c2b2d82b5195cf20018268c341.png" />
+</div>
+</div>
+<p>About 0.3°C per decade — consistent with the elevated rate of warming in the northeastern US.</p>
+<p><strong>But that p-value is wrong.</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">scipy.stats.linregress</span></code> reports a p-value assuming the residuals are independent. They are not. Today’s temperature is highly correlated with yesterday’s, this year’s mean is correlated with last year’s, and so on. The standard p-value treats every year as an independent observation when in reality there’s much less independent information than that.</p>
+<p>This is the <strong>effective sample size</strong> problem. The actual number of independent observations is smaller than <code class="docutils literal notranslate"><span class="pre">N</span></code> because the data is autocorrelated.</p>
+</section>
+<section id="diagnosing-autocorrelation">
+<h2>2.5 Diagnosing autocorrelation<a class="headerlink" href="#diagnosing-autocorrelation" title="Link to this heading">#</a></h2>
+<p>The autocorrelation function (ACF) at lag k is the correlation between <code class="docutils literal notranslate"><span class="pre">x_t</span></code> and <code class="docutils literal notranslate"><span class="pre">x_{t-k}</span></code>. A useful tool for seeing how persistent your data is:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.graphics.tsaplots</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_acf</span>
+
+<span class="c1"># ACF on residuals from the trend (so we don't conflate trend with autocorrelation)</span>
+<span class="n">residuals</span> <span class="o">=</span> <span class="n">annual</span><span class="o">.</span><span class="n">values</span> <span class="o">-</span> <span class="p">(</span><span class="n">trend</span><span class="o">.</span><span class="n">intercept</span> <span class="o">+</span> <span class="n">trend</span><span class="o">.</span><span class="n">slope</span> <span class="o">*</span> <span class="n">years</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">plot_acf</span><span class="p">(</span><span class="n">residuals</span><span class="p">,</span> <span class="n">lags</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Autocorrelation of detrended NYC annual temperature anomalies'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Lag (years)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/7298bef8358d88c9c2b276d21e5b6aba32333dbf45abeebe598594edb1720b6d.png" src="../_images/7298bef8358d88c9c2b276d21e5b6aba32333dbf45abeebe598594edb1720b6d.png" />
+</div>
+</div>
+<p>The lag-1 autocorrelation is whatever value you see at lag 1. If it’s significantly above zero (outside the shaded confidence band), you have autocorrelation and your effective sample size is smaller than <code class="docutils literal notranslate"><span class="pre">N</span></code>.</p>
+<p>A standard rule of thumb (Bretherton et al. 1999) for AR(1)-like processes:</p>
+<div class="math notranslate nohighlight">
+\[N_{\text{eff}} = N \frac{1 - \rho_1}{1 + \rho_1}\]</div>
+<p>where ρ₁ is the lag-1 autocorrelation.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.stattools</span><span class="w"> </span><span class="kn">import</span> <span class="n">acf</span>
+
+<span class="c1"># Compute the lag-1 autocorrelation of the detrended residuals</span>
+<span class="n">acf_vals</span> <span class="o">=</span> <span class="n">acf</span><span class="p">(</span><span class="n">residuals</span><span class="p">,</span> <span class="n">nlags</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">rho1</span> <span class="o">=</span> <span class="n">acf_vals</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+<span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">annual</span><span class="p">)</span>
+<span class="n">N_eff</span> <span class="o">=</span> <span class="n">N</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">rho1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">rho1</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'N (raw sample size):        </span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Lag-1 autocorrelation:      </span><span class="si">{</span><span class="n">rho1</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'N_eff (effective N):        </span><span class="si">{</span><span class="n">N_eff</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+<span class="c1"># Recompute the t-statistic with N_eff</span>
+<span class="n">t_stat</span> <span class="o">=</span> <span class="n">trend</span><span class="o">.</span><span class="n">slope</span> <span class="o">/</span> <span class="n">trend</span><span class="o">.</span><span class="n">stderr</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ss</span>
+<span class="n">adjusted_pvalue</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">ss</span><span class="o">.</span><span class="n">t</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">t_stat</span><span class="p">),</span> <span class="n">df</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">N_eff</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\n</span><span class="s1">Naive p-value:              </span><span class="si">{</span><span class="n">trend</span><span class="o">.</span><span class="n">pvalue</span><span class="si">:</span><span class="s1">.2e</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Autocorrelation-adjusted:   </span><span class="si">{</span><span class="n">adjusted_pvalue</span><span class="si">:</span><span class="s1">.2e</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>N (raw sample size):        40
+Lag-1 autocorrelation:      0.077
+N_eff (effective N):        34.3
+
+Naive p-value:              5.50e-04
+Autocorrelation-adjusted:   6.53e-04
+</pre></div>
+</div>
+</div>
+</div>
+<p>For the NYC annual data, the adjustment is modest because annual mean temperature is only weakly autocorrelated year-to-year. The lesson is more dramatic for monthly or daily data where autocorrelation can be very strong — in those cases, naive p-values can be off by orders of magnitude.</p>
+<p>A more robust alternative for trend detection is the <strong>Mann-Kendall test</strong>, which is non-parametric (doesn’t assume Gaussian residuals) and there are versions that account for autocorrelation:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># pip install pymannkendall  if you want to run this</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pymannkendall</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mk</span>
+    <span class="n">mk_result</span> <span class="o">=</span> <span class="n">mk</span><span class="o">.</span><span class="n">original_test</span><span class="p">(</span><span class="n">annual</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Standard Mann-Kendall:'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  trend: </span><span class="si">{</span><span class="n">mk_result</span><span class="o">.</span><span class="n">trend</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  p-value: </span><span class="si">{</span><span class="n">mk_result</span><span class="o">.</span><span class="n">p</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  Sen slope: </span><span class="si">{</span><span class="n">mk_result</span><span class="o">.</span><span class="n">slope</span><span class="o">*</span><span class="mi">10</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1"> °C/decade'</span><span class="p">)</span>
+    
+    <span class="c1"># Hamed-Rao modified version that accounts for autocorrelation</span>
+    <span class="n">mk_hr</span> <span class="o">=</span> <span class="n">mk</span><span class="o">.</span><span class="n">hamed_rao_modification_test</span><span class="p">(</span><span class="n">annual</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">Hamed-Rao modified Mann-Kendall (autocorr-aware):'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  p-value: </span><span class="si">{</span><span class="n">mk_hr</span><span class="o">.</span><span class="n">p</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Skipping — install with: pip install pymannkendall'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Standard Mann-Kendall:
+  trend: increasing
+  p-value: 0.0014
+  Sen slope: 0.3524 °C/decade
+
+Hamed-Rao modified Mann-Kendall (autocorr-aware):
+  p-value: 0.0000
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="decomposition-separating-trend-seasonality-and-noise">
+<h2>2.6 Decomposition: separating trend, seasonality, and noise<a class="headerlink" href="#decomposition-separating-trend-seasonality-and-noise" title="Link to this heading">#</a></h2>
+<p>Sometimes you want to explicitly separate a timeseries into its components. Statsmodels has a clean implementation of seasonal decomposition:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.seasonal</span><span class="w"> </span><span class="kn">import</span> <span class="n">seasonal_decompose</span>
+
+<span class="c1"># Use monthly means for cleaner decomposition</span>
+<span class="n">monthly</span> <span class="o">=</span> <span class="n">nyc</span><span class="p">[</span><span class="s1">'temperature_2m_mean'</span><span class="p">]</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">'MS'</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+<span class="c1"># Additive decomposition (appropriate for temperature)</span>
+<span class="c1"># period=12 says "annual cycle = 12 months"</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">seasonal_decompose</span><span class="p">(</span><span class="n">monthly</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'additive'</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">result</span><span class="o">.</span><span class="n">observed</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'steelblue'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Observed (monthly mean temperature)'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'°C'</span><span class="p">)</span>
+
+<span class="n">result</span><span class="o">.</span><span class="n">trend</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'red'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Trend component'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'°C'</span><span class="p">)</span>
+
+<span class="n">result</span><span class="o">.</span><span class="n">seasonal</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'green'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Seasonal component'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'°C'</span><span class="p">)</span>
+
+<span class="n">result</span><span class="o">.</span><span class="n">resid</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Residual'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'°C'</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/18d9af25869a6e74118e4bd0aa4fd60d2e5742501676f8a1dd6fba0861c33e8f.png" src="../_images/18d9af25869a6e74118e4bd0aa4fd60d2e5742501676f8a1dd6fba0861c33e8f.png" />
+</div>
+</div>
+<p>You can clearly see:</p>
+<ul class="simple">
+<li><p><strong>Trend</strong>: a slow rise of about 0.3°C/decade, with swings of 1–2°C from year to year on top of it (a 12-month moving average does not remove interannual variability such as ENSO and the NAO)</p></li>
+<li><p><strong>Seasonal</strong>: classic ±13°C swing between summer and winter</p></li>
+<li><p><strong>Residual</strong>: the month-to-month weather “noise” left over once the other two are removed</p></li>
+</ul>
+<p>This decomposition is conceptually similar to the anomaly calculation we did earlier, but more rigorous: it estimates the trend by extended rolling means, then strips it out before computing the seasonal component.</p>
+</section>
+<section id="summary">
+<h2>2.7 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>We covered:</p>
+<ol class="arabic simple">
+<li><p><strong>Rolling means</strong> for smoothing out variability at chosen timescales</p></li>
+<li><p><strong>Anomalies</strong> as the standard climate science representation, removing the seasonal cycle</p></li>
+<li><p><strong>Linear trends</strong> with scipy and the autocorrelation issue with naive p-values</p></li>
+<li><p><strong>Effective sample size</strong> corrections to get honest uncertainty</p></li>
+<li><p><strong>Mann-Kendall</strong> as a robust non-parametric alternative</p></li>
+<li><p><strong>Seasonal decomposition</strong> for explicit trend/seasonal/residual separation</p></li>
+</ol>
+<p>The unifying theme: climate timeseries have known, predictable structure (seasonal cycle, autocorrelation). Standard statistical tools that ignore this structure give misleading answers. The techniques here all explicitly respect the structure of climate data.</p>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="final-notes">
+<h1>Final notes<a class="headerlink" href="#final-notes" title="Link to this heading">#</a></h1>
+<p>Together, GeoPandas and timeseries analysis give you tools that bridge the gap from “I have climate data loaded” to “I can answer real research questions with it.”</p>
+<p>For your final projects:</p>
+<ul class="simple">
+<li><p>If your question involves regional impacts (states, countries, watersheds, agricultural zones), GeoPandas is your friend</p></li>
+<li><p>If your question involves trends or change over time, the timeseries techniques here will save you from one of the most common errors in climate publication: reporting unjustified statistical significance</p></li>
+</ul>
+<section id="further-reading">
+<h2>Further reading<a class="headerlink" href="#further-reading" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>GeoPandas docs: <a class="reference external" href="https://geopandas.org/en/stable/">https://geopandas.org/en/stable/</a></p></li>
+<li><p>regionmask docs: <a class="reference external" href="https://regionmask.readthedocs.io/">https://regionmask.readthedocs.io/</a></p></li>
+<li><p>xagg (population-weighted aggregation): <a class="github reference external" href="https://github.com/ks905383/xagg">ks905383/xagg</a></p></li>
+<li><p>Wilks, <em>Statistical Methods in the Atmospheric Sciences</em> — the standard reference for climate stats</p></li>
+<li><p>pymannkendall: <a class="github reference external" href="https://github.com/mmhs013/pymannkendall">mmhs013/pymannkendall</a></p></li>
+</ul>
+</section>
+<section id="a-small-assignment-idea">
+<h2>A small assignment idea<a class="headerlink" href="#a-small-assignment-idea" title="Link to this heading">#</a></h2>
+<p>For the final project bridge: pick one US state. Use GeoPandas + ERA5 (Open-Meteo) data to:</p>
+<ol class="arabic simple">
+<li><p>Plot a 40-year timeseries of annual mean temperature averaged over your state</p></li>
+<li><p>Compute the linear trend with proper effective-sample-size-adjusted p-value</p></li>
+<li><p>Compute the same trend using Mann-Kendall — do you reach the same conclusion?</p></li>
+<li><p>Make a choropleth map showing how the warming rate compares across all 48 contiguous states (you’d need to fetch data for each state’s centroid; or use a gridded dataset and aggregate)</p></li>
+</ol>
+<p>The skills practiced cover most of what’s been taught: pandas, xarray, matplotlib, cartopy, and now GeoPandas + statistics.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./lectures"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="climate_libraries.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Climate-Specific Python Libraries: xclim, xesmf, and MetPy</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="models/regridding.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Model validation: Comparing a state estimate to observations</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">GeoPandas and Climate Timeseries Analysis</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#today-s-data">Today’s data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">Setup</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-geopandas">Part 1: GeoPandas</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-geopandas">1.1 What is GeoPandas?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-a-shapefile">1.2 Reading a shapefile</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-crs-what-s-actually-in-those-numbers">1.3 The CRS — what’s actually in those numbers?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spatial-operations-pandas-with-geometry-powers">1.4 Spatial operations: pandas with geometry powers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-killer-app-aggregating-gridded-climate-data-to-polygons">1.5 The killer app: aggregating gridded climate data to polygons</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#building-a-regionmask-from-the-shapefile">Building a regionmask from the shapefile</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computing-the-state-mean-temperature">Computing the state-mean temperature</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-choropleth-map">The choropleth map</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-more-interesting-analysis-state-by-state-warming">1.6 A more interesting analysis: state-by-state warming</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#geopandas-summary">1.7 GeoPandas summary</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2-climate-timeseries-analysis">Part 2: Climate Timeseries Analysis</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-climate-timeseries-are-different">2.1 Why climate timeseries are different</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rolling-means-smoothing-out-high-frequency-noise">2.2 Rolling means: smoothing out high-frequency noise</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anomalies-removing-the-seasonal-cycle">2.3 Anomalies: removing the seasonal cycle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trend-computation-and-the-autocorrelation-problem">2.4 Trend computation and the autocorrelation problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diagnosing-autocorrelation">2.5 Diagnosing autocorrelation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decomposition-separating-trend-seasonality-and-noise">2.6 Decomposition: separating trend, seasonality, and noise</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">2.7 Summary</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#final-notes">Final notes</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-reading">Further reading</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-small-assignment-idea">A small assignment idea</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dan Westervelt
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

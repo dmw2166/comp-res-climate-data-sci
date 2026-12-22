@@ -1,20 +1,19 @@
 
-
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="" >
+<html lang="en" data-content_root="../" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta property="og:title" content="Homework Assignment: Data Formats and Access" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://dmw2166.github.io/assignments/data_problems.html" />
-<meta property="og:site_name" content="Python" />
+<meta property="og:site_name" content="Project name not set" />
 <meta property="og:description" content="Overview: This assignment focuses on accessing and exploring different types of climate data. You will learn to work with various data formats and sources. Code templates are provided- your job is ..." />
 <meta property="og:image" content="https://dmw2166.github.io/comp-res-climate-data-sci/_static/eeds-logo.png" />
-<meta property="og:image:alt" content="Python" />
+<meta property="og:image:alt" content="Project name not set" />
 <meta name="description" content="Overview: This assignment focuses on accessing and exploring different types of climate data. You will learn to work with various data formats and sources. Code templates are provided- your job is ..." />
 
     <title>Homework Assignment: Data Formats and Access &#8212; Computing and Research Methods for Climate Data Science</title>
@@ -25,52 +24,52 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
-  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
-
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
-    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
-    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
-  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
-    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-    <script src="../_static/jquery.js"></script>
-    <script src="../_static/underscore.js"></script>
-    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-    <script src="../_static/doctools.js"></script>
-    <script src="../_static/clipboard.min.js"></script>
-    <script src="../_static/copybutton.js"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../_static/togglebutton.js"></script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../_static/design-tabs.js"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
-const thebe_selector = ".thebe,.cell"
-const thebe_selector_input = "pre"
-const thebe_selector_output = ".output, .cell_output"
-</script>
-    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'assignments/data_problems';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="canonical" href="https://dmw2166.github.io/comp-res-climate-data-sci/assignments/data_problems.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -78,34 +77,30 @@ const thebe_selector_output = ".output, .cell_output"
     <link rel="prev" title="All About Data" href="../lectures/data.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
       method="get">
@@ -113,7 +108,6 @@ const thebe_selector_output = ".output, .cell_output"
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -121,15 +115,59 @@ const thebe_selector_output = ".output, .cell_output"
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
     </header>
   
 
@@ -138,7 +176,8 @@ const thebe_selector_output = ".output, .cell_output"
       
       
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -168,11 +207,18 @@ const thebe_selector_output = ".output, .cell_output"
     
     
     <img src="../_static/eeds-logo.png" class="logo__image only-light" alt="Computing and Research Methods for Climate Data Science - Home"/>
-    <script>document.write(`<img src="../_static/eeds-logo.png" class="logo__image only-dark" alt="Computing and Research Methods for Climate Data Science - Home"/>`);</script>
+    <img src="../_static/eeds-logo.png" class="logo__image only-dark pst-js-only" alt="Computing and Research Methods for Climate Data Science - Home"/>
   
   
 </a></div>
-        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
         <ul class="nav bd-sidenav bd-sidenav__home-link">
@@ -184,16 +230,17 @@ const thebe_selector_output = ".output, .cell_output"
         </ul>
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">About this Book</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../LICENSE.html">License for this book</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../schedule.html">Course Schedule</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../projects.html">Final Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LICENSE.html">License for this book</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The Interactive Computing Environment</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../lectures/environment/intro_to_jupyterlab.html">Intro to JupyterLab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../lectures/environment/intro_to_unix.html">Intro to Unix</a></li>
-<li class="toctree-l1"><a class="reference internal" href="intro_unix.html">Assignment: Intro to Unix</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../lectures/environment/intro_to_git.html">Intro to Git for Version Control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="files_markdown_git.html">Assignment: Files, Git, and Github</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lectures/environment/intro_to_unix.html">Intro to Unix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro_unix.html">Assignment: Intro to Unix</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../lectures/data.html">All About Data</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Homework Assignment: Data Formats and Access</a></li>
 </ul>
@@ -229,7 +276,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 </details></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Geoscience Package</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Maps</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../lectures/mapping_cartopy.html">Maps in Scientific Python</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cartopy.html">Assignment: Making Maps with Cartopy</a></li>
@@ -237,13 +284,21 @@ const thebe_selector_output = ".output, .cell_output"
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Climate Model Data</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../lectures/models/intro_models.html">Working With Earth Science Model Output</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../lectures/models/cmip.html">Working with output from many different CMIP6 climate models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lectures/models/cmip.html">Analyzing CMIP6 Climate Model Data with xMIP</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cmip.html">Assignment: Calculate wet bulb temperature for CMIP6 models</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Climate Libraries, Geospatial Data, and Timeseries</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../lectures/climate_libraries.html">Climate-Specific Python Libraries: xclim, xesmf, and MetPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lectures/geopandas_timeseries.html">GeoPandas and Climate Timeseries Analysis</a></li>
+
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Additional Topics (Not Covered in Class)</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../lectures/models/regridding.html">Model validation: Comparing a state estimate to observations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../lectures/models/xgcm.html">Calculating properties in the native model grid using xgcm</a></li>
-</ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Big Data</span></p>
-<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../lectures/dask/intro.html">Dask for Parallel Computing in Python</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../lectures/dask/dask_arrays.html">Computing with Dask</a></li>
 </ul>
@@ -254,9 +309,14 @@ const thebe_selector_output = ".output, .cell_output"
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -275,9 +335,9 @@ const thebe_selector_output = ".output, .cell_output"
   
     <div class="header-article-items__start">
       
-        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
   <span class="fa-solid fa-bars"></span>
-</label></div>
+</button></div>
       
     </div>
   
@@ -403,7 +463,7 @@ const thebe_selector_output = ".output, .cell_output"
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -417,27 +477,19 @@ const thebe_selector_output = ".output, .cell_output"
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
-  </button>
-`);
-</script>
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
-<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
-</label>
+</button>
 </div></div>
       
     </div>
@@ -457,7 +509,7 @@ document.write(`
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-install-required-packages">Setup: Install Required Packages</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-working-with-json-data">Part 1: Working with JSON Data</a></li>
@@ -475,14 +527,14 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="homework-assignment-data-formats-and-access">
-<h1>Homework Assignment: Data Formats and Access<a class="headerlink" href="#homework-assignment-data-formats-and-access" title="Permalink to this heading">#</a></h1>
+<h1>Homework Assignment: Data Formats and Access<a class="headerlink" href="#homework-assignment-data-formats-and-access" title="Link to this heading">#</a></h1>
 <section id="overview">
-<h2>Overview<a class="headerlink" href="#overview" title="Permalink to this heading">#</a></h2>
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
 <p>This assignment focuses on accessing and exploring different types of climate data. You will learn to work with various data formats and sources. <strong>Code templates are provided</strong> - your job is to fill in the gaps and extend the analysis.</p>
 </section>
 <hr class="docutils" />
 <section id="setup-install-required-packages">
-<h2>Setup: Install Required Packages<a class="headerlink" href="#setup-install-required-packages" title="Permalink to this heading">#</a></h2>
+<h2>Setup: Install Required Packages<a class="headerlink" href="#setup-install-required-packages" title="Link to this heading">#</a></h2>
 <p>Run this cell first:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># You may need to install these</span>
 <span class="c1"># pip install pooch requests</span>
@@ -494,43 +546,43 @@ document.write(`
 </section>
 <hr class="docutils" />
 <section id="part-1-working-with-json-data">
-<h2>Part 1: Working with JSON Data<a class="headerlink" href="#part-1-working-with-json-data" title="Permalink to this heading">#</a></h2>
+<h2>Part 1: Working with JSON Data<a class="headerlink" href="#part-1-working-with-json-data" title="Link to this heading">#</a></h2>
 <p>JSON (JavaScript Object Notation) is commonly used for web APIs. Many climate data services provide JSON outputs.</p>
 <p><strong>Provided Code:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
-<span class="c1"># Here&#39;s a sample JSON structure similar to what APIs return</span>
-<span class="n">sample_json</span> <span class="o">=</span> <span class="s1">&#39;&#39;&#39;</span>
+<span class="c1"># Here's a sample JSON structure similar to what APIs return</span>
+<span class="n">sample_json</span> <span class="o">=</span> <span class="s1">'''</span>
 <span class="s1">{</span>
-<span class="s1">  &quot;station&quot;: &quot;USC00305800&quot;,</span>
-<span class="s1">  &quot;name&quot;: &quot;New York Central Park&quot;,</span>
-<span class="s1">  &quot;location&quot;: {</span>
-<span class="s1">    &quot;latitude&quot;: 40.7789,</span>
-<span class="s1">    &quot;longitude&quot;: -73.9692</span>
+<span class="s1">  "station": "USC00305800",</span>
+<span class="s1">  "name": "New York Central Park",</span>
+<span class="s1">  "location": {</span>
+<span class="s1">    "latitude": 40.7789,</span>
+<span class="s1">    "longitude": -73.9692</span>
 <span class="s1">  },</span>
-<span class="s1">  &quot;observations&quot;: [</span>
-<span class="s1">    {&quot;date&quot;: &quot;2023-01-01&quot;, &quot;temperature&quot;: 32, &quot;precipitation&quot;: 0.0},</span>
-<span class="s1">    {&quot;date&quot;: &quot;2023-01-02&quot;, &quot;temperature&quot;: 28, &quot;precipitation&quot;: 0.5},</span>
-<span class="s1">    {&quot;date&quot;: &quot;2023-01-03&quot;, &quot;temperature&quot;: 35, &quot;precipitation&quot;: 0.0},</span>
-<span class="s1">    {&quot;date&quot;: &quot;2023-01-04&quot;, &quot;temperature&quot;: 38, &quot;precipitation&quot;: 0.2},</span>
-<span class="s1">    {&quot;date&quot;: &quot;2023-01-05&quot;, &quot;temperature&quot;: 41, &quot;precipitation&quot;: 0.0}</span>
+<span class="s1">  "observations": [</span>
+<span class="s1">    {"date": "2023-01-01", "temperature": 32, "precipitation": 0.0},</span>
+<span class="s1">    {"date": "2023-01-02", "temperature": 28, "precipitation": 0.5},</span>
+<span class="s1">    {"date": "2023-01-03", "temperature": 35, "precipitation": 0.0},</span>
+<span class="s1">    {"date": "2023-01-04", "temperature": 38, "precipitation": 0.2},</span>
+<span class="s1">    {"date": "2023-01-05", "temperature": 41, "precipitation": 0.0}</span>
 <span class="s1">  ]</span>
 <span class="s1">}</span>
-<span class="s1">&#39;&#39;&#39;</span>
+<span class="s1">'''</span>
 
 <span class="c1"># Parse the JSON</span>
 <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">sample_json</span><span class="p">)</span>
 
 <span class="c1"># Access nested data</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Station:&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;station&#39;</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Location:&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;location&#39;</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;First observation:&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;observations&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Station:"</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s1">'station'</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Location:"</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s1">'location'</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First observation:"</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s1">'observations'</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
 </pre></div>
 </div>
 <p><strong>Your Tasks:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Extract and print all dates and temperatures (8 points)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Date, Temperature&quot;</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">obs</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;observations&#39;</span><span class="p">]:</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Date, Temperature"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">obs</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s1">'observations'</span><span class="p">]:</span>
     <span class="c1"># YOUR CODE HERE: print date and temperature for each observation</span>
     <span class="k">pass</span>
 
@@ -540,10 +592,10 @@ document.write(`
 <span class="c1"># YOUR CODE HERE: calculate average</span>
 
 <span class="n">avg_temp</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># Replace this</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Average temperature: </span><span class="si">{</span><span class="n">avg_temp</span><span class="si">}</span><span class="s2">°F&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Average temperature: </span><span class="si">{</span><span class="n">avg_temp</span><span class="si">}</span><span class="s2">°F"</span><span class="p">)</span>
 
 <span class="c1"># 3. Find days with precipitation (9 points)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Days with precipitation:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Days with precipitation:"</span><span class="p">)</span>
 <span class="c1"># YOUR CODE HERE</span>
 </pre></div>
 </div>
@@ -556,7 +608,7 @@ document.write(`
 </section>
 <hr class="docutils" />
 <section id="part-2-downloading-files-with-python">
-<h2>Part 2: Downloading Files with Python<a class="headerlink" href="#part-2-downloading-files-with-python" title="Permalink to this heading">#</a></h2>
+<h2>Part 2: Downloading Files with Python<a class="headerlink" href="#part-2-downloading-files-with-python" title="Link to this heading">#</a></h2>
 <p>Pooch is a Python tool for downloading and caching data files.</p>
 <p><strong>Provided Code:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pooch</span>
@@ -564,12 +616,12 @@ document.write(`
 <span class="c1"># Set up Pooch to download a file</span>
 <span class="c1"># This example downloads a small air quality dataset</span>
 <span class="n">file_path</span> <span class="o">=</span> <span class="n">pooch</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span>
-    <span class="n">url</span><span class="o">=</span><span class="s2">&quot;https://github.com/pandas-dev/pandas/raw/main/doc/data/air_quality_no2.csv&quot;</span><span class="p">,</span>
+    <span class="n">url</span><span class="o">=</span><span class="s2">"https://github.com/pandas-dev/pandas/raw/main/doc/data/air_quality_no2.csv"</span><span class="p">,</span>
     <span class="n">known_hash</span><span class="o">=</span><span class="kc">None</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;File downloaded to:&quot;</span><span class="p">,</span> <span class="n">file_path</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;File exists:&quot;</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">file_path</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"File downloaded to:"</span><span class="p">,</span> <span class="n">file_path</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"File exists:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">file_path</span><span class="p">))</span>
 </pre></div>
 </div>
 <p><strong>Your Tasks:</strong></p>
@@ -578,48 +630,48 @@ document.write(`
 <span class="c1"># 1. Verify the file was downloaded (5 points)</span>
 <span class="c1"># Check the file size</span>
 <span class="n">file_size</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getsize</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;File size: </span><span class="si">{</span><span class="n">file_size</span><span class="si">}</span><span class="s2"> bytes&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"File size: </span><span class="si">{</span><span class="n">file_size</span><span class="si">}</span><span class="s2"> bytes"</span><span class="p">)</span>
 
 <span class="c1"># YOUR CODE HERE: open the file and count how many lines it has</span>
 <span class="n">line_count</span> <span class="o">=</span> <span class="mi">0</span> 
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Number of lines: </span><span class="si">{</span><span class="n">line_count</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of lines: </span><span class="si">{</span><span class="n">line_count</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># 2. Download another file (10 points)</span>
 <span class="c1"># Find a climate dataset online using the sources we talked about in lecture</span>
 <span class="c1"># Download it using Pooch</span>
 
 <span class="c1"># YOUR CODE HERE:</span>
-<span class="c1"># my_url = &quot;...&quot;</span>
+<span class="c1"># my_url = "..."</span>
 <span class="c1"># my_file = pooch.retrieve(url=my_url, known_hash=None)  # hash optional for first try</span>
 <span class="c1"># Print info about your downloaded file</span>
 
 <span class="c1"># 3. Create a data inventory (5 points)</span>
-<span class="c1"># List all the files you&#39;ve downloaded in this assignment</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Data Inventory:&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;1. meteorites.csv - NASA meteorite landings&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;2. air_quality_no2.csv - Air quality NO2 measurements&quot;</span><span class="p">)</span>
+<span class="c1"># List all the files you've downloaded in this assignment</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Data Inventory:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"1. meteorites.csv - NASA meteorite landings"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"2. air_quality_no2.csv - Air quality NO2 measurements"</span><span class="p">)</span>
 <span class="c1"># YOUR CODE HERE: add your file from task 2</span>
 </pre></div>
 </div>
 </section>
 <hr class="docutils" />
 <section id="part-3-understanding-netcdf-metadata">
-<h2>Part 3: Understanding NetCDF Metadata<a class="headerlink" href="#part-3-understanding-netcdf-metadata" title="Permalink to this heading">#</a></h2>
+<h2>Part 3: Understanding NetCDF Metadata<a class="headerlink" href="#part-3-understanding-netcdf-metadata" title="Link to this heading">#</a></h2>
 <p>NetCDF is a common format for climate data. Even without loading the full dataset, we can examine its metadata using HTTP requests.</p>
 <p><strong>Provided Code:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 
 <span class="c1"># OPeNDAP provides metadata in different formats</span>
-<span class="c1"># We&#39;ll get basic info about a climate dataset</span>
+<span class="c1"># We'll get basic info about a climate dataset</span>
 
-<span class="n">base_url</span> <span class="o">=</span> <span class="s2">&quot;http://iridl.ldeo.columbia.edu/expert/SOURCES/.NOAA/.NCEP/.CPC/.UNIFIED_PRCP/.GAUGE_BASED/.GLOBAL/.v1p0/.Monthly/.RETRO/.rain/dods&quot;</span>
+<span class="n">base_url</span> <span class="o">=</span> <span class="s2">"http://iridl.ldeo.columbia.edu/expert/SOURCES/.NOAA/.NCEP/.CPC/.UNIFIED_PRCP/.GAUGE_BASED/.GLOBAL/.v1p0/.Monthly/.RETRO/.rain/dods"</span>
 
 <span class="c1"># Get DDS (Dataset Descriptor Structure) - describes the structure</span>
-<span class="n">dds_url</span> <span class="o">=</span> <span class="n">base_url</span> <span class="o">+</span> <span class="s2">&quot;.dds&quot;</span>
+<span class="n">dds_url</span> <span class="o">=</span> <span class="n">base_url</span> <span class="o">+</span> <span class="s2">".dds"</span>
 <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">dds_url</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Dataset Structure:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Dataset Structure:"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="p">[:</span><span class="mi">500</span><span class="p">])</span>  <span class="c1"># Print first 500 characters</span>
 </pre></div>
 </div>
@@ -632,7 +684,7 @@ document.write(`
 
 <span class="c1"># 2. Get data attributes (5 points)</span>
 <span class="c1"># DAS (Dataset Attribute Structure) contains metadata</span>
-<span class="n">das_url</span> <span class="o">=</span> <span class="n">base_url</span> <span class="o">+</span> <span class="s2">&quot;.das&quot;</span>
+<span class="n">das_url</span> <span class="o">=</span> <span class="n">base_url</span> <span class="o">+</span> <span class="s2">".das"</span>
 <span class="c1"># YOUR CODE HERE: make a request to das_url and print first 1000 characters</span>
 
 <span class="c1"># 3. Document what you learned (5 points)</span>
@@ -703,15 +755,17 @@ document.write(`
             
             
               
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-install-required-packages">Setup: Install Required Packages</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-working-with-json-data">Part 1: Working with JSON Data</a></li>
@@ -765,8 +819,8 @@ By Dan Westervelt
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
   <footer class="bd-footer">
   </footer>

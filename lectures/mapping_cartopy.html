@@ -1,17 +1,16 @@
 
-
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="" >
+<html lang="en" data-content_root="../" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta property="og:title" content="Maps in Scientific Python" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://dmw2166.github.io/lectures/mapping_cartopy.html" />
-<meta property="og:site_name" content="Python" />
+<meta property="og:site_name" content="Project name not set" />
 <meta property="og:description" content="Making maps is a fundamental part of geoscience research. Maps differ from regular figures in the following principle ways: Maps require a projection of geographic coordinates on the 3D Earth to th..." />
 <meta property="og:image" content="https://raw.githubusercontent.com/SciTools/cartopy-tutorial/master/static/flat_medium.jpg" />
 <meta property="og:image:alt" content="" />
@@ -25,52 +24,52 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
-  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
-
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
-    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
-    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
-  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
-    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-    <script src="../_static/jquery.js"></script>
-    <script src="../_static/underscore.js"></script>
-    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-    <script src="../_static/doctools.js"></script>
-    <script src="../_static/clipboard.min.js"></script>
-    <script src="../_static/copybutton.js"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../_static/togglebutton.js"></script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../_static/design-tabs.js"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
-const thebe_selector = ".thebe,.cell"
-const thebe_selector_input = "pre"
-const thebe_selector_output = ".output, .cell_output"
-</script>
-    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'lectures/mapping_cartopy';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="canonical" href="https://dmw2166.github.io/comp-res-climate-data-sci/lectures/mapping_cartopy.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -78,34 +77,30 @@ const thebe_selector_output = ".output, .cell_output"
     <link rel="prev" title="Xarray Tips and Tricks" href="xarray/xarray_tips_and_tricks.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
       method="get">
@@ -113,7 +108,6 @@ const thebe_selector_output = ".output, .cell_output"
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -121,15 +115,59 @@ const thebe_selector_output = ".output, .cell_output"
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
     </header>
   
 
@@ -138,7 +176,8 @@ const thebe_selector_output = ".output, .cell_output"
       
       
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -168,11 +207,18 @@ const thebe_selector_output = ".output, .cell_output"
     
     
     <img src="../_static/eeds-logo.png" class="logo__image only-light" alt="Computing and Research Methods for Climate Data Science - Home"/>
-    <script>document.write(`<img src="../_static/eeds-logo.png" class="logo__image only-dark" alt="Computing and Research Methods for Climate Data Science - Home"/>`);</script>
+    <img src="../_static/eeds-logo.png" class="logo__image only-dark pst-js-only" alt="Computing and Research Methods for Climate Data Science - Home"/>
   
   
 </a></div>
-        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
         <ul class="nav bd-sidenav bd-sidenav__home-link">
@@ -184,16 +230,17 @@ const thebe_selector_output = ".output, .cell_output"
         </ul>
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">About this Book</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../LICENSE.html">License for this book</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../schedule.html">Course Schedule</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../projects.html">Final Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LICENSE.html">License for this book</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The Interactive Computing Environment</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="environment/intro_to_jupyterlab.html">Intro to JupyterLab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="environment/intro_to_unix.html">Intro to Unix</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../assignments/intro_unix.html">Assignment: Intro to Unix</a></li>
 <li class="toctree-l1"><a class="reference internal" href="environment/intro_to_git.html">Intro to Git for Version Control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../assignments/files_markdown_git.html">Assignment: Files, Git, and Github</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment/intro_to_unix.html">Intro to Unix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../assignments/intro_unix.html">Assignment: Intro to Unix</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data.html">All About Data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../assignments/data_problems.html">Homework Assignment: Data Formats and Access</a></li>
 </ul>
@@ -229,7 +276,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 </details></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Geoscience Package</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Maps</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Maps in Scientific Python</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../assignments/cartopy.html">Assignment: Making Maps with Cartopy</a></li>
@@ -237,13 +284,21 @@ const thebe_selector_output = ".output, .cell_output"
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Climate Model Data</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="models/intro_models.html">Working With Earth Science Model Output</a></li>
-<li class="toctree-l1"><a class="reference internal" href="models/cmip.html">Working with output from many different CMIP6 climate models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="models/cmip.html">Analyzing CMIP6 Climate Model Data with xMIP</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../assignments/cmip.html">Assignment: Calculate wet bulb temperature for CMIP6 models</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Climate Libraries, Geospatial Data, and Timeseries</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="climate_libraries.html">Climate-Specific Python Libraries: xclim, xesmf, and MetPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="geopandas_timeseries.html">GeoPandas and Climate Timeseries Analysis</a></li>
+
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Additional Topics (Not Covered in Class)</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="models/regridding.html">Model validation: Comparing a state estimate to observations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="models/xgcm.html">Calculating properties in the native model grid using xgcm</a></li>
-</ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Big Data</span></p>
-<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="dask/intro.html">Dask for Parallel Computing in Python</a></li>
 <li class="toctree-l1"><a class="reference internal" href="dask/dask_arrays.html">Computing with Dask</a></li>
 </ul>
@@ -254,9 +309,14 @@ const thebe_selector_output = ".output, .cell_output"
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -275,9 +335,9 @@ const thebe_selector_output = ".output, .cell_output"
   
     <div class="header-article-items__start">
       
-        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
   <span class="fa-solid fa-bars"></span>
-</label></div>
+</button></div>
       
     </div>
   
@@ -403,7 +463,7 @@ const thebe_selector_output = ".output, .cell_output"
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -417,27 +477,19 @@ const thebe_selector_output = ".output, .cell_output"
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
-  </button>
-`);
-</script>
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
-<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
-</label>
+</button>
 </div></div>
       
     </div>
@@ -457,7 +509,7 @@ document.write(`
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#credit-phil-elson">Credit: Phil Elson</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background-projections">Background: Projections</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#most-of-our-media-for-visualization-are-flat">Most of our media for visualization <em>are</em> flat</a></li>
@@ -493,7 +545,7 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="maps-in-scientific-python">
-<h1>Maps in Scientific Python<a class="headerlink" href="#maps-in-scientific-python" title="Permalink to this heading">#</a></h1>
+<h1>Maps in Scientific Python<a class="headerlink" href="#maps-in-scientific-python" title="Link to this heading">#</a></h1>
 <p>Making maps is a fundamental part of geoscience research.
 Maps differ from regular figures in the following principle ways:</p>
 <ul class="simple">
@@ -503,13 +555,13 @@ Maps differ from regular figures in the following principle ways:</p>
 <p>Mapping is a notoriously hard and complicated problem, mostly due to the complexities of projection.</p>
 <p>In this lecture, we will learn about <a class="reference external" href="https://scitools.org.uk/cartopy/docs/latest/">Cartopy</a>, one of the most common packages for making maps within python. Another popular and powerful library is <a class="reference external" href="https://matplotlib.org/basemap/">Basemap</a>; however, Basemap is <a class="reference external" href="https://matplotlib.org/basemap/users/intro.html#cartopy-new-management-and-eol-announcement">going away</a> and being replaced with Cartopy in the near future. For this reason, new python learners are recommended to learn Cartopy.</p>
 <section id="credit-phil-elson">
-<h2>Credit: Phil Elson<a class="headerlink" href="#credit-phil-elson" title="Permalink to this heading">#</a></h2>
+<h2>Credit: Phil Elson<a class="headerlink" href="#credit-phil-elson" title="Link to this heading">#</a></h2>
 <p>Lots of the material in this lesson was adopted from <a class="reference external" href="https://pelson.github.io/">Phil Elson</a>’s excellent <a class="reference external" href="https://github.com/SciTools/cartopy-tutorial">Cartopy Tutorial</a>. Phil is the creator of Cartopy and published his tutorial under an <a class="reference external" href="http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">open license</a>, meaning that we can copy, adapt, and redistribute it as long as we give proper attribution. <strong>THANKS PHIL!</strong> 👏👏👏</p>
 </section>
 <section id="background-projections">
-<h2>Background: Projections<a class="headerlink" href="#background-projections" title="Permalink to this heading">#</a></h2>
+<h2>Background: Projections<a class="headerlink" href="#background-projections" title="Link to this heading">#</a></h2>
 <section id="most-of-our-media-for-visualization-are-flat">
-<h3>Most of our media for visualization <em>are</em> flat<a class="headerlink" href="#most-of-our-media-for-visualization-are-flat" title="Permalink to this heading">#</a></h3>
+<h3>Most of our media for visualization <em>are</em> flat<a class="headerlink" href="#most-of-our-media-for-visualization-are-flat" title="Link to this heading">#</a></h3>
 <p>Our two most common media are flat:</p>
 <ul class="simple">
 <li><p>Paper</p></li>
@@ -518,14 +570,14 @@ Maps differ from regular figures in the following principle ways:</p>
 <p><img alt="" src="https://raw.githubusercontent.com/SciTools/cartopy-tutorial/master/static/flat_medium.jpg" /></p>
 </section>
 <section id="map-projections-taking-us-from-spherical-to-flat">
-<h3>[Map] Projections: Taking us from spherical to flat<a class="headerlink" href="#map-projections-taking-us-from-spherical-to-flat" title="Permalink to this heading">#</a></h3>
+<h3>[Map] Projections: Taking us from spherical to flat<a class="headerlink" href="#map-projections-taking-us-from-spherical-to-flat" title="Link to this heading">#</a></h3>
 <p>A map projection (or more commonly refered to as just “projection”) is:</p>
 <blockquote>
 <div><p>a systematic transformation of the latitudes and longitudes of locations from the surface of a sphere or an ellipsoid into locations on a plane. [<a class="reference external" href="https://en.wikipedia.org/wiki/Map_projection">Wikipedia: Map projection</a>].</p>
 </div></blockquote>
 </section>
 <section id="the-major-problem-with-map-projections">
-<h3>The major problem with map projections<a class="headerlink" href="#the-major-problem-with-map-projections" title="Permalink to this heading">#</a></h3>
+<h3>The major problem with map projections<a class="headerlink" href="#the-major-problem-with-map-projections" title="Link to this heading">#</a></h3>
 <p><img alt="orange peel" src="https://raw.githubusercontent.com/SciTools/cartopy-tutorial/master/static/orange_peel.jpg" /></p>
 <ul class="simple">
 <li><p>The surface of a sphere is topologically different to a 2D surface, therefore we <em>have</em> to cut the sphere <em>somewhere</em></p></li>
@@ -536,12 +588,12 @@ Instead, we will dive into the more practical sides of Caropy usage.</p>
 </section>
 </section>
 <section id="introducing-cartopy">
-<h2>Introducing Cartopy<a class="headerlink" href="#introducing-cartopy" title="Permalink to this heading">#</a></h2>
+<h2>Introducing Cartopy<a class="headerlink" href="#introducing-cartopy" title="Link to this heading">#</a></h2>
 <p><a class="reference external" href="https://scitools.org.uk/cartopy/docs/latest/">https://scitools.org.uk/cartopy/docs/latest/</a></p>
 <p>Cartopy makes use of the powerful <a class="reference external" href="https://proj4.org/">PROJ.4</a>, numpy and shapely libraries and includes a programatic interface built on top of Matplotlib for the creation of publication quality maps.</p>
 <p>Key features of cartopy are its object oriented projection definitions, and its ability to transform points, lines, vectors, polygons and images between those projections.</p>
 <section id="cartopy-projections-and-other-reference-systems">
-<h3>Cartopy Projections and other reference systems<a class="headerlink" href="#cartopy-projections-and-other-reference-systems" title="Permalink to this heading">#</a></h3>
+<h3>Cartopy Projections and other reference systems<a class="headerlink" href="#cartopy-projections-and-other-reference-systems" title="Link to this heading">#</a></h3>
 <p>In Cartopy, each projection is a class.
 Most classes of projection can be configured in projection-specific ways, although Cartopy takes an opinionated stance on sensible defaults.</p>
 <p>Let’s create a Plate Carree projection instance.</p>
@@ -6508,7 +6560,7 @@ L 7.2 146.7
 </div>
 </section>
 <section id="drawing-a-map">
-<h3>Drawing a map<a class="headerlink" href="#drawing-a-map" title="Permalink to this heading">#</a></h3>
+<h3>Drawing a map<a class="headerlink" href="#drawing-a-map" title="Link to this heading">#</a></h3>
 <p>Cartopy optionally depends upon matplotlib, and each projection knows how to create a matplotlib Axes (or AxesSubplot) that can represent itself.</p>
 <p>The Axes that the projection creates is a <a class="reference external" href="https://scitools.org.uk/cartopy/docs/latest/matplotlib/geoaxes.html#cartopy.mpl.geoaxes.GeoAxes">cartopy.mpl.geoaxes.GeoAxes</a>. This Axes subclass overrides some of matplotlib’s existing methods, and adds a number of extremely useful ones for drawing maps.</p>
 <p>We’ll go back and look at those methods shortly, but first, let’s actually see the cartopy+matplotlib dance in action:</p>
@@ -6548,7 +6600,7 @@ L 7.2 146.7
 <p>We could just as equally created a matplotlib subplot with one of the many approaches that exist. For example, the <code class="docutils literal notranslate"><span class="pre">plt.subplots</span></code> function could be used:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">subplot_kw</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;projection&#39;</span><span class="p">:</span> <span class="n">ccrs</span><span class="o">.</span><span class="n">PlateCarree</span><span class="p">()})</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">subplot_kw</span><span class="o">=</span><span class="p">{</span><span class="s1">'projection'</span><span class="p">:</span> <span class="n">ccrs</span><span class="o">.</span><span class="n">PlateCarree</span><span class="p">()})</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">coastlines</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -6608,7 +6660,7 @@ globe: :class:`~cartopy.crs.Globe` instance, optional
 </div>
 </section>
 <section id="useful-methods-of-a-geoaxes">
-<h3>Useful methods of a GeoAxes<a class="headerlink" href="#useful-methods-of-a-geoaxes" title="Permalink to this heading">#</a></h3>
+<h3>Useful methods of a GeoAxes<a class="headerlink" href="#useful-methods-of-a-geoaxes" title="Link to this heading">#</a></h3>
 <p>The <a class="reference external" href="https://scitools.org.uk/cartopy/docs/latest/matplotlib/geoaxes.html#cartopy.mpl.geoaxes.GeoAxes">cartopy.mpl.geoaxes.GeoAxes</a> class adds a number of useful methods.</p>
 <p>Let’s take a look at:</p>
 <ul class="simple">
@@ -6622,7 +6674,7 @@ globe: :class:`~cartopy.crs.Globe` instance, optional
 </ul>
 </section>
 <section id="some-more-examples-of-different-global-projections">
-<h3>Some More Examples of Different Global Projections<a class="headerlink" href="#some-more-examples-of-different-global-projections" title="Permalink to this heading">#</a></h3>
+<h3>Some More Examples of Different Global Projections<a class="headerlink" href="#some-more-examples-of-different-global-projections" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">projections</span> <span class="o">=</span> <span class="p">[</span><span class="n">ccrs</span><span class="o">.</span><span class="n">PlateCarree</span><span class="p">(),</span>
@@ -6638,7 +6690,7 @@ globe: :class:`~cartopy.crs.Globe` instance, optional
     <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="n">proj</span><span class="p">)</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">stock_img</span><span class="p">()</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">coastlines</span><span class="p">()</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">proj</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">proj</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -6652,7 +6704,7 @@ globe: :class:`~cartopy.crs.Globe` instance, optional
 </div>
 </section>
 <section id="regional-maps">
-<h3>Regional Maps<a class="headerlink" href="#regional-maps" title="Permalink to this heading">#</a></h3>
+<h3>Regional Maps<a class="headerlink" href="#regional-maps" title="Link to this heading">#</a></h3>
 <p>To create a regional map, we use the <code class="docutils literal notranslate"><span class="pre">set_extent</span></code> method of GeoAxis to limit the size of the region.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -6666,8 +6718,8 @@ globe: :class:`~cartopy.crs.Globe` instance, optional
 Set the extent (x0, x1, y0, y1) of the map in the given
 coordinate system.
 
-If no crs is given, the extents&#39; coordinate system will be assumed
-to be the Geodetic version of this axes&#39; projection.
+If no crs is given, the extents' coordinate system will be assumed
+to be the Geodetic version of this axes' projection.
 
 Parameters
 ----------
@@ -6686,7 +6738,7 @@ extents
 <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">Orthographic</span><span class="p">(</span><span class="n">central_lon</span><span class="p">,</span> <span class="n">central_lat</span><span class="p">))</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_extent</span><span class="p">(</span><span class="n">extent</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">gridlines</span><span class="p">()</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">coastlines</span><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="s1">&#39;50m&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">coastlines</span><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="s1">'50m'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -6700,10 +6752,10 @@ extents
 </section>
 </section>
 <section id="adding-features-to-the-map">
-<h2>Adding Features to the Map<a class="headerlink" href="#adding-features-to-the-map" title="Permalink to this heading">#</a></h2>
+<h2>Adding Features to the Map<a class="headerlink" href="#adding-features-to-the-map" title="Link to this heading">#</a></h2>
 <p>To give our map more styles and details, we add <code class="docutils literal notranslate"><span class="pre">cartopy.feature</span></code> objects.
 Many useful features are built in. These “default features” are at coarse (110m) resolution.</p>
-<div class="pst-scrollable-table-container"><table class="colwidths-auto table">
+<div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Name</p></th>
 <th class="head"><p>Description</p></th>
@@ -6751,8 +6803,8 @@ Many useful features are built in. These “default features” are at coarse (1
 <span class="n">ax</span><span class="o">.</span><span class="n">set_extent</span><span class="p">(</span><span class="n">extent</span><span class="p">)</span>
 
 <span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">cartopy</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">OCEAN</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">cartopy</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">LAND</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">cartopy</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">LAKES</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">cartopy</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">LAND</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'black'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">cartopy</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">LAKES</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'black'</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">cartopy</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">RIVERS</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">gridlines</span><span class="p">()</span>
 </pre></div>
@@ -6763,9 +6815,9 @@ Many useful features are built in. These “default features” are at coarse (1
 </pre></div>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/srv/conda/envs/notebook/lib/python3.8/site-packages/cartopy/io/__init__.py:241: DownloadWarning: Downloading: https://naturalearth.s3.amazonaws.com/50m_physical/ne_50m_ocean.zip
-  warnings.warn(f&#39;Downloading: {url}&#39;, DownloadWarning)
+  warnings.warn(f'Downloading: {url}', DownloadWarning)
 /srv/conda/envs/notebook/lib/python3.8/site-packages/cartopy/io/__init__.py:241: DownloadWarning: Downloading: https://naturalearth.s3.amazonaws.com/50m_physical/ne_50m_lakes.zip
-  warnings.warn(f&#39;Downloading: {url}&#39;, DownloadWarning)
+  warnings.warn(f'Downloading: {url}', DownloadWarning)
 </pre></div>
 </div>
 <img alt="../_images/1e34348651d1b4f90e457cd2a4db7383075d502c789234a8ef01a1c8e33e0c91.png" src="../_images/1e34348651d1b4f90e457cd2a4db7383075d502c789234a8ef01a1c8e33e0c91.png" />
@@ -6774,15 +6826,15 @@ Many useful features are built in. These “default features” are at coarse (1
 <p>If we want higher-resolution features, Cartopy can automatically download and create them from the <a class="reference external" href="http://www.naturalearthdata.com/">Natural Earth Data</a> database or the <a class="reference external" href="https://www.ngdc.noaa.gov/mgg/shorelines/gshhs.html">GSHHS dataset</a> database.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rivers_50m</span> <span class="o">=</span> <span class="n">cfeature</span><span class="o">.</span><span class="n">NaturalEarthFeature</span><span class="p">(</span><span class="s1">&#39;physical&#39;</span><span class="p">,</span> <span class="s1">&#39;rivers_lake_centerlines&#39;</span><span class="p">,</span> <span class="s1">&#39;50m&#39;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rivers_50m</span> <span class="o">=</span> <span class="n">cfeature</span><span class="o">.</span><span class="n">NaturalEarthFeature</span><span class="p">(</span><span class="s1">'physical'</span><span class="p">,</span> <span class="s1">'rivers_lake_centerlines'</span><span class="p">,</span> <span class="s1">'50m'</span><span class="p">)</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
 <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">AlbersEqualArea</span><span class="p">(</span><span class="n">central_lon</span><span class="p">,</span> <span class="n">central_lat</span><span class="p">))</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_extent</span><span class="p">(</span><span class="n">extent</span><span class="p">)</span>
 
 <span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">cartopy</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">OCEAN</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">cartopy</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">LAND</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">rivers_50m</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s1">&#39;None&#39;</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">&#39;b&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">cartopy</span><span class="o">.</span><span class="n">feature</span><span class="o">.</span><span class="n">LAND</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'black'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">add_feature</span><span class="p">(</span><span class="n">rivers_50m</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s1">'None'</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'b'</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">gridlines</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -6796,7 +6848,7 @@ Many useful features are built in. These “default features” are at coarse (1
 </div>
 </section>
 <section id="adding-data-to-the-map">
-<h2>Adding Data to the Map<a class="headerlink" href="#adding-data-to-the-map" title="Permalink to this heading">#</a></h2>
+<h2>Adding Data to the Map<a class="headerlink" href="#adding-data-to-the-map" title="Link to this heading">#</a></h2>
 <p>Now that we know how to create a map, let’s add our data to it! That’s the whole point.</p>
 <p>Because our map is a matplotlib axis, we can use all the familiar maptplotlib commands to make plots.
 By default, the map extent will be adjusted to match the data. We can override this with the <code class="docutils literal notranslate"><span class="pre">.set_global</span></code> or <code class="docutils literal notranslate"><span class="pre">.set_extent</span></code> commands.</p>
@@ -6805,8 +6857,8 @@ By default, the map extent will be adjusted to match the data. We can override t
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># create some test data</span>
 <span class="n">new_york</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">lon</span><span class="o">=-</span><span class="mf">74.0060</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="mf">40.7128</span><span class="p">)</span>
 <span class="n">honolulu</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">lon</span><span class="o">=-</span><span class="mf">157.8583</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="mf">21.3069</span><span class="p">)</span>
-<span class="n">lons</span> <span class="o">=</span> <span class="p">[</span><span class="n">new_york</span><span class="p">[</span><span class="s1">&#39;lon&#39;</span><span class="p">],</span> <span class="n">honolulu</span><span class="p">[</span><span class="s1">&#39;lon&#39;</span><span class="p">]]</span>
-<span class="n">lats</span> <span class="o">=</span> <span class="p">[</span><span class="n">new_york</span><span class="p">[</span><span class="s1">&#39;lat&#39;</span><span class="p">],</span> <span class="n">honolulu</span><span class="p">[</span><span class="s1">&#39;lat&#39;</span><span class="p">]]</span>
+<span class="n">lons</span> <span class="o">=</span> <span class="p">[</span><span class="n">new_york</span><span class="p">[</span><span class="s1">'lon'</span><span class="p">],</span> <span class="n">honolulu</span><span class="p">[</span><span class="s1">'lon'</span><span class="p">]]</span>
+<span class="n">lats</span> <span class="o">=</span> <span class="p">[</span><span class="n">new_york</span><span class="p">[</span><span class="s1">'lat'</span><span class="p">],</span> <span class="n">honolulu</span><span class="p">[</span><span class="s1">'lat'</span><span class="p">]]</span>
 </pre></div>
 </div>
 </div>
@@ -6821,8 +6873,8 @@ If you don’t specify a transform, Cartopy assume that the data is using the sa
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">PlateCarree</span><span class="p">())</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">lons</span><span class="p">,</span> <span class="n">lats</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Equirectangular straight line&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">lons</span><span class="p">,</span> <span class="n">lats</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Great Circle&#39;</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">Geodetic</span><span class="p">())</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">lons</span><span class="p">,</span> <span class="n">lats</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Equirectangular straight line'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">lons</span><span class="p">,</span> <span class="n">lats</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Great Circle'</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">Geodetic</span><span class="p">())</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">coastlines</span><span class="p">()</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_global</span><span class="p">()</span>
@@ -6834,7 +6886,7 @@ If you don’t specify a transform, Cartopy assume that the data is using the sa
 </div>
 </div>
 <section id="plotting-2d-raster-data">
-<h3>Plotting 2D (Raster) Data<a class="headerlink" href="#plotting-2d-raster-data" title="Permalink to this heading">#</a></h3>
+<h3>Plotting 2D (Raster) Data<a class="headerlink" href="#plotting-2d-raster-data" title="Link to this heading">#</a></h3>
 <p>The same principles apply to 2D data. Below we create some example data defined in regular lat / lon coordinates.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -6910,7 +6962,7 @@ This happens to work because <code class="docutils literal notranslate"><span cl
 </div>
 </section>
 <section id="showing-images">
-<h3>Showing Images<a class="headerlink" href="#showing-images" title="Permalink to this heading">#</a></h3>
+<h3>Showing Images<a class="headerlink" href="#showing-images" title="Link to this heading">#</a></h3>
 <p>We can plot a satellite image easily on a map if we know its extent</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -6943,7 +6995,7 @@ Miriam.A2012270.205 100%[===================&gt;] 250.21K  --.-KB/s    in 0.1s
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
 
 <span class="c1"># this is from the cartopy docs</span>
-<span class="n">fname</span> <span class="o">=</span> <span class="s1">&#39;Miriam.A2012270.2050.2km.jpg&#39;</span>
+<span class="n">fname</span> <span class="o">=</span> <span class="s1">'Miriam.A2012270.2050.2km.jpg'</span>
 <span class="n">img_extent</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mf">120.67660000000001</span><span class="p">,</span> <span class="o">-</span><span class="mf">106.32104523100001</span><span class="p">,</span> <span class="mf">13.2301484511245</span><span class="p">,</span> <span class="mf">30.766899999999502</span><span class="p">)</span>
 <span class="n">img</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
 
@@ -6953,19 +7005,19 @@ Miriam.A2012270.205 100%[===================&gt;] 250.21K  --.-KB/s    in 0.1s
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xmargin</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_ymargin</span><span class="p">(</span><span class="mf">0.10</span><span class="p">)</span>
 
-<span class="c1"># add the image. Because this image was a tif, the &quot;origin&quot; of the image is in the</span>
+<span class="c1"># add the image. Because this image was a tif, the "origin" of the image is in the</span>
 <span class="c1"># upper left corner</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">&#39;upper&#39;</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">img_extent</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">PlateCarree</span><span class="p">())</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">coastlines</span><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="s1">&#39;50m&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s1">'upper'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">img_extent</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">PlateCarree</span><span class="p">())</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">coastlines</span><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="s1">'50m'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
 <span class="c1"># mark a known place to help us geo-locate ourselves</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">-</span><span class="mf">117.1625</span><span class="p">,</span> <span class="mf">32.715</span><span class="p">,</span> <span class="s1">&#39;bo&#39;</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">Geodetic</span><span class="p">())</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="o">-</span><span class="mi">117</span><span class="p">,</span> <span class="mi">33</span><span class="p">,</span> <span class="s1">&#39;San Diego&#39;</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">Geodetic</span><span class="p">())</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">-</span><span class="mf">117.1625</span><span class="p">,</span> <span class="mf">32.715</span><span class="p">,</span> <span class="s1">'bo'</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">Geodetic</span><span class="p">())</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="o">-</span><span class="mi">117</span><span class="p">,</span> <span class="mi">33</span><span class="p">,</span> <span class="s1">'San Diego'</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">Geodetic</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(-117, 33, &#39;San Diego&#39;)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(-117, 33, 'San Diego')
 </pre></div>
 </div>
 <img alt="../_images/56821f4dd152e5a064413a4e37663a9aeabc00ae04e9634aaf63b43516d73d98.png" src="../_images/56821f4dd152e5a064413a4e37663a9aeabc00ae04e9634aaf63b43516d73d98.png" />
@@ -6974,13 +7026,13 @@ Miriam.A2012270.205 100%[===================&gt;] 250.21K  --.-KB/s    in 0.1s
 </section>
 </section>
 <section id="xarray-integration">
-<h2>Xarray Integration<a class="headerlink" href="#xarray-integration" title="Permalink to this heading">#</a></h2>
+<h2>Xarray Integration<a class="headerlink" href="#xarray-integration" title="Link to this heading">#</a></h2>
 <p>Cartopy transforms can be passed to xarray! This creates a very quick path for creating professional looking maps from netCDF data.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
-<span class="n">url</span> <span class="o">=</span> <span class="s1">&#39;http://www.esrl.noaa.gov/psd/thredds/dodsC/Datasets/noaa.ersst.v5/sst.mnmean.nc&#39;</span>
-<span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">drop_variables</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;time_bnds&#39;</span><span class="p">])</span>
+<span class="n">url</span> <span class="o">=</span> <span class="s1">'http://www.esrl.noaa.gov/psd/thredds/dodsC/Datasets/noaa.ersst.v5/sst.mnmean.nc'</span>
+<span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">drop_variables</span><span class="o">=</span><span class="p">[</span><span class="s1">'time_bnds'</span><span class="p">])</span>
 <span class="n">ds</span>
 </pre></div>
 </div>
@@ -7387,13 +7439,13 @@ Attributes: (12/38)
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sst</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">sst</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="s1">&#39;2000-01-01&#39;</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;nearest&#39;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sst</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">sst</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="s1">'2000-01-01'</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'nearest'</span><span class="p">)</span>
 <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
 <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">projection</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">Robinson</span><span class="p">())</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">coastlines</span><span class="p">()</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">gridlines</span><span class="p">()</span>
 <span class="n">sst</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">PlateCarree</span><span class="p">(),</span>
-         <span class="n">vmin</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">cbar_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;shrink&#39;</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">})</span>
+         <span class="n">vmin</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">cbar_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">'shrink'</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">})</span>
 </pre></div>
 </div>
 </div>
@@ -7406,7 +7458,7 @@ Attributes: (12/38)
 </div>
 </section>
 <section id="doing-more">
-<h2>Doing More<a class="headerlink" href="#doing-more" title="Permalink to this heading">#</a></h2>
+<h2>Doing More<a class="headerlink" href="#doing-more" title="Link to this heading">#</a></h2>
 <p>Browse the <a class="reference external" href="https://scitools.org.uk/cartopy/docs/latest/gallery/index.html">Cartopy Gallery</a> to learn about all the different types of data and plotting methods available!</p>
 </section>
 </section>
@@ -7466,15 +7518,17 @@ Attributes: (12/38)
             
             
               
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#credit-phil-elson">Credit: Phil Elson</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background-projections">Background: Projections</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#most-of-our-media-for-visualization-are-flat">Most of our media for visualization <em>are</em> flat</a></li>
@@ -7546,8 +7600,8 @@ By Dan Westervelt
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
   <footer class="bd-footer">
   </footer>

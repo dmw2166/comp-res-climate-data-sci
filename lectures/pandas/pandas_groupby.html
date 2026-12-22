@@ -1,20 +1,19 @@
 
-
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="" >
+<html lang="en" data-content_root="../../" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta property="og:title" content="Pandas: Groupby" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://dmw2166.github.io/lectures/pandas/pandas_groupby.html" />
-<meta property="og:site_name" content="Python" />
+<meta property="og:site_name" content="Project name not set" />
 <meta property="og:description" content="groupby is an amazingly powerful function in pandas. But it is also complicated to use and understand. The point of this lesson is to make you feel confident in using groupby and its cousins, resam..." />
 <meta property="og:image" content="https://dmw2166.github.io/_images/89f11f2f26c59696ac28373cab6f6e6214e7938c8234cd1259a90605505eb6dd.png" />
-<meta property="og:image:alt" content="Python" />
+<meta property="og:image:alt" content="Project name not set" />
 <meta name="description" content="groupby is an amazingly powerful function in pandas. But it is also complicated to use and understand. The point of this lesson is to make you feel confident in using groupby and its cousins, resam..." />
 
     <title>Pandas: Groupby &#8212; Computing and Research Methods for Climate Data Science</title>
@@ -25,52 +24,52 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
   
-  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
-
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" href="../../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
-  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
-    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/clipboard.min.js"></script>
-    <script src="../../_static/copybutton.js"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../_static/togglebutton.js"></script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../../_static/design-tabs.js"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
-const thebe_selector = ".thebe,.cell"
-const thebe_selector_input = "pre"
-const thebe_selector_output = ".output, .cell_output"
-</script>
-    <script async="async" src="../../_static/sphinx-thebe.js"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'lectures/pandas/pandas_groupby';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="canonical" href="https://dmw2166.github.io/comp-res-climate-data-sci/lectures/pandas/pandas_groupby.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -78,34 +77,30 @@ const thebe_selector_output = ".output, .cell_output"
     <link rel="prev" title="Assignment: Pandas Fundamentals with Earthquake Data" href="../../assignments/basic_pandas.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
   </head>
-  
-  
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-
+  <body data-default-mode="">
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../../search.html"
       method="get">
@@ -113,7 +108,6 @@ const thebe_selector_output = ".output, .cell_output"
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -121,15 +115,59 @@ const thebe_selector_output = ".output, .cell_output"
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
     </header>
   
 
@@ -138,7 +176,8 @@ const thebe_selector_output = ".output, .cell_output"
       
       
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -168,11 +207,18 @@ const thebe_selector_output = ".output, .cell_output"
     
     
     <img src="../../_static/eeds-logo.png" class="logo__image only-light" alt="Computing and Research Methods for Climate Data Science - Home"/>
-    <script>document.write(`<img src="../../_static/eeds-logo.png" class="logo__image only-dark" alt="Computing and Research Methods for Climate Data Science - Home"/>`);</script>
+    <img src="../../_static/eeds-logo.png" class="logo__image only-dark pst-js-only" alt="Computing and Research Methods for Climate Data Science - Home"/>
   
   
 </a></div>
-        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
         <ul class="nav bd-sidenav bd-sidenav__home-link">
@@ -184,16 +230,17 @@ const thebe_selector_output = ".output, .cell_output"
         </ul>
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">About this Book</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">License for this book</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../schedule.html">Course Schedule</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../projects.html">Final Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">License for this book</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The Interactive Computing Environment</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../environment/intro_to_jupyterlab.html">Intro to JupyterLab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../environment/intro_to_unix.html">Intro to Unix</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../assignments/intro_unix.html">Assignment: Intro to Unix</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../environment/intro_to_git.html">Intro to Git for Version Control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assignments/files_markdown_git.html">Assignment: Files, Git, and Github</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../environment/intro_to_unix.html">Intro to Unix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../assignments/intro_unix.html">Assignment: Intro to Unix</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data.html">All About Data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assignments/data_problems.html">Homework Assignment: Data Formats and Access</a></li>
 </ul>
@@ -229,7 +276,7 @@ const thebe_selector_output = ".output, .cell_output"
 </ul>
 </details></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Geoscience Package</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Maps</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../mapping_cartopy.html">Maps in Scientific Python</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assignments/cartopy.html">Assignment: Making Maps with Cartopy</a></li>
@@ -237,13 +284,21 @@ const thebe_selector_output = ".output, .cell_output"
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Climate Model Data</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../models/intro_models.html">Working With Earth Science Model Output</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../models/cmip.html">Working with output from many different CMIP6 climate models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../models/cmip.html">Analyzing CMIP6 Climate Model Data with xMIP</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assignments/cmip.html">Assignment: Calculate wet bulb temperature for CMIP6 models</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Climate Libraries, Geospatial Data, and Timeseries</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../climate_libraries.html">Climate-Specific Python Libraries: xclim, xesmf, and MetPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../geopandas_timeseries.html">GeoPandas and Climate Timeseries Analysis</a></li>
+
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Additional Topics (Not Covered in Class)</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../models/regridding.html">Model validation: Comparing a state estimate to observations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../models/xgcm.html">Calculating properties in the native model grid using xgcm</a></li>
-</ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Big Data</span></p>
-<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../dask/intro.html">Dask for Parallel Computing in Python</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../dask/dask_arrays.html">Computing with Dask</a></li>
 </ul>
@@ -254,9 +309,14 @@ const thebe_selector_output = ".output, .cell_output"
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -275,9 +335,9 @@ const thebe_selector_output = ".output, .cell_output"
   
     <div class="header-article-items__start">
       
-        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
   <span class="fa-solid fa-bars"></span>
-</label></div>
+</button></div>
       
     </div>
   
@@ -403,7 +463,7 @@ const thebe_selector_output = ".output, .cell_output"
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -417,27 +477,19 @@ const thebe_selector_output = ".output, .cell_output"
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
-  </button>
-`);
-</script>
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
-<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
-</label>
+</button>
 </div></div>
       
     </div>
@@ -457,7 +509,7 @@ document.write(`
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an-example">An Example</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-happened">What Happened?</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-groupby-method">The <code class="docutils literal notranslate"><span class="pre">groupby</span></code> method</a></li>
@@ -485,7 +537,7 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="pandas-groupby">
-<h1>Pandas: Groupby<a class="headerlink" href="#pandas-groupby" title="Permalink to this heading">#</a></h1>
+<h1>Pandas: Groupby<a class="headerlink" href="#pandas-groupby" title="Link to this heading">#</a></h1>
 <p><code class="docutils literal notranslate"><span class="pre">groupby</span></code> is an amazingly powerful function in pandas. But it is also complicated to use and understand.
 The point of this lesson is to make you feel confident in using <code class="docutils literal notranslate"><span class="pre">groupby</span></code> and its cousins, <code class="docutils literal notranslate"><span class="pre">resample</span></code> and <code class="docutils literal notranslate"><span class="pre">rolling</span></code>.</p>
 <p>These notes are loosely based on the <a class="reference external" href="http://pandas.pydata.org/pandas-docs/stable/groupby.html">Pandas GroupBy Documentation</a>.</p>
@@ -495,7 +547,7 @@ The point of this lesson is to make you feel confident in using <code class="doc
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">&#39;figure.figsize&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'figure.figsize'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">7</span><span class="p">)</span>
 <span class="o">%</span><span class="k">matplotlib</span> inline
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 </pre></div>
@@ -505,8 +557,8 @@ The point of this lesson is to make you feel confident in using <code class="doc
 <p>First we read the Earthquake data from our previous assignment:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;http://www.ldeo.columbia.edu/~danielmw/usgs_earthquakes_2014.csv&#39;</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;time&#39;</span><span class="p">],</span> <span class="n">index_col</span><span class="o">=</span><span class="s1">&#39;id&#39;</span><span class="p">)</span>
-<span class="n">df</span><span class="p">[</span><span class="s1">&#39;country&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">place</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;, &#39;</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">'http://www.ldeo.columbia.edu/~danielmw/usgs_earthquakes_2014.csv'</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s1">'time'</span><span class="p">],</span> <span class="n">index_col</span><span class="o">=</span><span class="s1">'id'</span><span class="p">)</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">'country'</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">place</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">', '</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 <span class="n">df_small</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="o">.</span><span class="n">mag</span><span class="o">&lt;</span><span class="mi">4</span><span class="p">]</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="o">.</span><span class="n">mag</span><span class="o">&gt;</span><span class="mi">4</span><span class="p">]</span>
 <span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
@@ -663,16 +715,16 @@ The point of this lesson is to make you feel confident in using <code class="doc
 </div></div></div>
 </div>
 <section id="an-example">
-<h2>An Example<a class="headerlink" href="#an-example" title="Permalink to this heading">#</a></h2>
+<h2>An Example<a class="headerlink" href="#an-example" title="Link to this heading">#</a></h2>
 <p>This is an example of a “one-liner” that you can accomplish with groupby.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;country&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">mag</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;bar&#39;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'country'</span><span class="p">)</span><span class="o">.</span><span class="n">mag</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'bar'</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel=&#39;country&#39;&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='country'&gt;
 </pre></div>
 </div>
 <img alt="../../_images/89f11f2f26c59696ac28373cab6f6e6214e7938c8234cd1259a90605505eb6dd.png" src="../../_images/89f11f2f26c59696ac28373cab6f6e6214e7938c8234cd1259a90605505eb6dd.png" />
@@ -680,12 +732,12 @@ The point of this lesson is to make you feel confident in using <code class="doc
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_small</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;country&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">mag</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;bar&#39;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_small</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'country'</span><span class="p">)</span><span class="o">.</span><span class="n">mag</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'bar'</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel=&#39;country&#39;&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='country'&gt;
 </pre></div>
 </div>
 <img alt="../../_images/1d92c41df7bd613997c7fbeaeade47b2fd969fd7ab11762efdd50e1ae57bed74.png" src="../../_images/1d92c41df7bd613997c7fbeaeade47b2fd969fd7ab11762efdd50e1ae57bed74.png" />
@@ -693,7 +745,7 @@ The point of this lesson is to make you feel confident in using <code class="doc
 </div>
 </section>
 <section id="what-happened">
-<h2>What Happened?<a class="headerlink" href="#what-happened" title="Permalink to this heading">#</a></h2>
+<h2>What Happened?<a class="headerlink" href="#what-happened" title="Link to this heading">#</a></h2>
 <p>Let’s break apart this operation a bit. The workflow with <code class="docutils literal notranslate"><span class="pre">groubpy</span></code> can be divided into three general steps:</p>
 <ol class="arabic simple">
 <li><p><strong>Split</strong>: Partition the data into different groups based on some criterion.</p></li>
@@ -705,7 +757,7 @@ The point of this lesson is to make you feel confident in using <code class="doc
 </ol>
 <p><img alt="split-apply-combine" src="https://miro.medium.com/max/1840/1*JbF6nhrQsn4f-TaSF6IR9g.png" /></p>
 <section id="the-groupby-method">
-<h3>The <code class="docutils literal notranslate"><span class="pre">groupby</span></code> method<a class="headerlink" href="#the-groupby-method" title="Permalink to this heading">#</a></h3>
+<h3>The <code class="docutils literal notranslate"><span class="pre">groupby</span></code> method<a class="headerlink" href="#the-groupby-method" title="Link to this heading">#</a></h3>
 <p>Both <code class="docutils literal notranslate"><span class="pre">Series</span></code> and <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> objects have a groupby method. It accepts a variety of arguments, but the simplest way to think about it is that you pass another series, whose unique values are used to split the original object into different groups.</p>
 <p>via <a class="reference external" href="https://medium.com/analytics-vidhya/split-apply-combine-strategy-for-data-mining-4fd6e2a0cc99">https://medium.com/analytics-vidhya/split-apply-combine-strategy-for-data-mining-4fd6e2a0cc99</a></p>
 <div class="cell docutils container">
@@ -723,7 +775,7 @@ The point of this lesson is to make you feel confident in using <code class="doc
 <p>There is a shortcut for doing this with dataframes: you just pass the column name:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;country&#39;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'country'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -735,11 +787,11 @@ The point of this lesson is to make you feel confident in using <code class="doc
 </div>
 </section>
 <section id="the-groupby-object">
-<h3>The <code class="docutils literal notranslate"><span class="pre">GroupBy</span></code> object<a class="headerlink" href="#the-groupby-object" title="Permalink to this heading">#</a></h3>
+<h3>The <code class="docutils literal notranslate"><span class="pre">GroupBy</span></code> object<a class="headerlink" href="#the-groupby-object" title="Link to this heading">#</a></h3>
 <p>When we call, <code class="docutils literal notranslate"><span class="pre">groupby</span></code> we get back a <code class="docutils literal notranslate"><span class="pre">GroupBy</span></code> object:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gb</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;country&#39;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gb</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'country'</span><span class="p">)</span>
 <span class="n">gb</span>
 </pre></div>
 </div>
@@ -784,281 +836,281 @@ The point of this lesson is to make you feel confident in using <code class="doc
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;&#39;,
- &#39;Afghanistan&#39;,
- &#39;Alaska&#39;,
- &#39;Albania&#39;,
- &#39;Algeria&#39;,
- &#39;American Samoa&#39;,
- &#39;Angola&#39;,
- &#39;Anguilla&#39;,
- &#39;Antarctica&#39;,
- &#39;Argentina&#39;,
- &#39;Arizona&#39;,
- &#39;Aruba&#39;,
- &#39;Ascension Island region&#39;,
- &#39;Australia&#39;,
- &#39;Azerbaijan&#39;,
- &#39;Azores Islands region&#39;,
- &#39;Azores-Cape St. Vincent Ridge&#39;,
- &#39;Balleny Islands region&#39;,
- &#39;Banda Sea&#39;,
- &#39;Bangladesh&#39;,
- &#39;Barbados&#39;,
- &#39;Barbuda&#39;,
- &#39;Bay of Bengal&#39;,
- &#39;Bermuda&#39;,
- &#39;Bhutan&#39;,
- &#39;Bolivia&#39;,
- &#39;Bosnia and Herzegovina&#39;,
- &#39;Bouvet Island&#39;,
- &#39;Bouvet Island region&#39;,
- &#39;Brazil&#39;,
- &#39;British Indian Ocean Territory&#39;,
- &#39;British Virgin Islands&#39;,
- &#39;Burma&#39;,
- &#39;Burundi&#39;,
- &#39;California&#39;,
- &#39;Canada&#39;,
- &#39;Cape Verde&#39;,
- &#39;Carlsberg Ridge&#39;,
- &#39;Cayman Islands&#39;,
- &#39;Celebes Sea&#39;,
- &#39;Central East Pacific Rise&#39;,
- &#39;Central Mid-Atlantic Ridge&#39;,
- &#39;Chagos Archipelago region&#39;,
- &#39;Chile&#39;,
- &#39;China&#39;,
- &#39;Christmas Island&#39;,
- &#39;Colombia&#39;,
- &#39;Comoros&#39;,
- &#39;Cook Islands&#39;,
- &#39;Costa Rica&#39;,
- &#39;Crozet Islands region&#39;,
- &#39;Cuba&#39;,
- &#39;Cyprus&#39;,
- &#39;Davis Strait&#39;,
- &#39;Democratic Republic of the Congo&#39;,
- &#39;Djibouti&#39;,
- &#39;Dominica&#39;,
- &#39;Dominican Republic&#39;,
- &#39;Drake Passage&#39;,
- &#39;East Timor&#39;,
- &#39;East of Severnaya Zemlya&#39;,
- &#39;East of the Kuril Islands&#39;,
- &#39;East of the North Island of New Zealand&#39;,
- &#39;East of the Philippine Islands&#39;,
- &#39;East of the South Sandwich Islands&#39;,
- &#39;Easter Island region&#39;,
- &#39;Eastern Greenland&#39;,
- &#39;Ecuador&#39;,
- &#39;Ecuador region&#39;,
- &#39;Egypt&#39;,
- &#39;El Salvador&#39;,
- &#39;Eritrea&#39;,
- &#39;Ethiopia&#39;,
- &#39;Falkland Islands region&#39;,
- &#39;Federated States of Micronesia region&#39;,
- &#39;Fiji&#39;,
- &#39;Fiji region&#39;,
- &#39;France&#39;,
- &#39;French Polynesia&#39;,
- &#39;French Southern Territories&#39;,
- &#39;Galapagos Triple Junction region&#39;,
- &#39;Georgia&#39;,
- &#39;Greece&#39;,
- &#39;Greenland&#39;,
- &#39;Greenland Sea&#39;,
- &#39;Guadeloupe&#39;,
- &#39;Guam&#39;,
- &#39;Guatemala&#39;,
- &#39;Gulf of Alaska&#39;,
- &#39;Haiti&#39;,
- &#39;Hawaii&#39;,
- &#39;Honduras&#39;,
- &#39;Iceland&#39;,
- &#39;Idaho&#39;,
- &#39;India&#39;,
- &#39;India region&#39;,
- &#39;Indian Ocean Triple Junction&#39;,
- &#39;Indonesia&#39;,
- &#39;Iran&#39;,
- &#39;Iraq&#39;,
- &#39;Italy&#39;,
- &#39;Japan&#39;,
- &#39;Japan region&#39;,
- &#39;Jordan&#39;,
- &#39;Kansas&#39;,
- &#39;Kazakhstan&#39;,
- &#39;Kermadec Islands region&#39;,
- &#39;Kosovo&#39;,
- &#39;Kuril Islands&#39;,
- &#39;Kyrgyzstan&#39;,
- &#39;Labrador Sea&#39;,
- &#39;Laptev Sea&#39;,
- &#39;Macedonia&#39;,
- &#39;Macquarie Island region&#39;,
- &#39;Malawi&#39;,
- &#39;Malaysia&#39;,
- &#39;Mariana Islands region&#39;,
- &#39;Martinique&#39;,
- &#39;Mauritania&#39;,
- &#39;Mauritius&#39;,
- &#39;Mauritius - Reunion region&#39;,
- &#39;Mexico&#39;,
- &#39;Micronesia&#39;,
- &#39;Mid-Indian Ridge&#39;,
- &#39;Molucca Sea&#39;,
- &#39;Mongolia&#39;,
- &#39;Montana&#39;,
- &#39;Montenegro&#39;,
- &#39;Morocco&#39;,
- &#39;Mozambique&#39;,
- &#39;Mozambique Channel&#39;,
- &#39;Nepal&#39;,
- &#39;New Caledonia&#39;,
- &#39;New Mexico&#39;,
- &#39;New Zealand&#39;,
- &#39;Nicaragua&#39;,
- &#39;Niue&#39;,
- &#39;North Atlantic Ocean&#39;,
- &#39;North Indian Ocean&#39;,
- &#39;North Korea&#39;,
- &#39;North of Ascension Island&#39;,
- &#39;North of Franz Josef Land&#39;,
- &#39;North of New Zealand&#39;,
- &#39;North of Severnaya Zemlya&#39;,
- &#39;North of Svalbard&#39;,
- &#39;Northern East Pacific Rise&#39;,
- &#39;Northern Mariana Islands&#39;,
- &#39;Northern Mid-Atlantic Ridge&#39;,
- &#39;Northwest of Australia&#39;,
- &#39;Norway&#39;,
- &#39;Norwegian Sea&#39;,
- &#39;Off the coast of Central America&#39;,
- &#39;Off the coast of Ecuador&#39;,
- &#39;Off the coast of Oregon&#39;,
- &#39;Off the east coast of the North Island of New Zealand&#39;,
- &#39;Off the south coast of Australia&#39;,
- &#39;Off the west coast of northern Sumatra&#39;,
- &#39;Oklahoma&#39;,
- &#39;Oman&#39;,
- &#39;Oregon&#39;,
- &#39;Owen Fracture Zone region&#39;,
- &#39;Pacific-Antarctic Ridge&#39;,
- &#39;Pakistan&#39;,
- &#39;Palau&#39;,
- &#39;Palau region&#39;,
- &#39;Panama&#39;,
- &#39;Papua New Guinea&#39;,
- &#39;Peru&#39;,
- &#39;Peru-Ecuador border region&#39;,
- &#39;Philippine Islands region&#39;,
- &#39;Philippines&#39;,
- &#39;Poland&#39;,
- &#39;Portugal&#39;,
- &#39;Portugal region&#39;,
- &#39;Prince Edward Islands&#39;,
- &#39;Prince Edward Islands region&#39;,
- &#39;Puerto Rico&#39;,
- &#39;Republic of the Congo&#39;,
- &#39;Reykjanes Ridge&#39;,
- &#39;Romania&#39;,
- &#39;Russia&#39;,
- &#39;Russia region&#39;,
- &#39;Saint Helena&#39;,
- &#39;Saint Lucia&#39;,
- &#39;Saint Vincent and the Grenadines&#39;,
- &#39;Samoa&#39;,
- &#39;Santa Cruz Islands region&#39;,
- &#39;Saudi Arabia&#39;,
- &#39;Scotia Sea&#39;,
- &#39;Sea of Okhotsk&#39;,
- &#39;Serbia&#39;,
- &#39;Slovenia&#39;,
- &#39;Socotra region&#39;,
- &#39;Solomon Islands&#39;,
- &#39;Somalia&#39;,
- &#39;South Africa&#39;,
- &#39;South Atlantic Ocean&#39;,
- &#39;South Carolina&#39;,
- &#39;South Georgia Island region&#39;,
- &#39;South Georgia and the South Sandwich Islands&#39;,
- &#39;South Indian Ocean&#39;,
- &#39;South Napa Earthquake&#39;,
- &#39;South Sandwich Islands&#39;,
- &#39;South Sandwich Islands region&#39;,
- &#39;South Shetland Islands&#39;,
- &#39;South Sudan&#39;,
- &#39;South of Africa&#39;,
- &#39;South of Australia&#39;,
- &#39;South of Panama&#39;,
- &#39;South of Tasmania&#39;,
- &#39;South of Tonga&#39;,
- &#39;South of the Fiji Islands&#39;,
- &#39;South of the Kermadec Islands&#39;,
- &#39;South of the Mariana Islands&#39;,
- &#39;Southeast Indian Ridge&#39;,
- &#39;Southeast central Pacific Ocean&#39;,
- &#39;Southeast of Easter Island&#39;,
- &#39;Southern East Pacific Rise&#39;,
- &#39;Southern Mid-Atlantic Ridge&#39;,
- &#39;Southern Pacific Ocean&#39;,
- &#39;Southwest Indian Ridge&#39;,
- &#39;Southwest of Africa&#39;,
- &#39;Southwest of Australia&#39;,
- &#39;Southwestern Atlantic Ocean&#39;,
- &#39;Spain&#39;,
- &#39;Sudan&#39;,
- &#39;Svalbard and Jan Mayen&#39;,
- &#39;Sweden&#39;,
- &#39;Syria&#39;,
- &#39;Taiwan&#39;,
- &#39;Tajikistan&#39;,
- &#39;Tanzania&#39;,
- &#39;Thailand&#39;,
- &#39;Tonga&#39;,
- &#39;Tonga region&#39;,
- &#39;Trinidad and Tobago&#39;,
- &#39;Tristan da Cunha region&#39;,
- &#39;Turkey&#39;,
- &#39;Turkmenistan&#39;,
- &#39;Uganda&#39;,
- &#39;Ukraine&#39;,
- &#39;United Kingdom&#39;,
- &#39;Utah&#39;,
- &#39;Uzbekistan&#39;,
- &#39;Vanuatu&#39;,
- &#39;Vanuatu region&#39;,
- &#39;Venezuela&#39;,
- &#39;Vietnam&#39;,
- &#39;Wallis and Futuna&#39;,
- &#39;West Chile Rise&#39;,
- &#39;West of Australia&#39;,
- &#39;West of Macquarie Island&#39;,
- &#39;West of Vancouver Island&#39;,
- &#39;West of the Galapagos Islands&#39;,
- &#39;Western Australia&#39;,
- &#39;Western Indian-Antarctic Ridge&#39;,
- &#39;Yemen&#39;,
- &#39;Zambia&#39;,
- &#39;north of Ascension Island&#39;,
- &#39;northern Mid-Atlantic Ridge&#39;,
- &#39;south of Panama&#39;,
- &#39;western Xizang&#39;]
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['',
+ 'Afghanistan',
+ 'Alaska',
+ 'Albania',
+ 'Algeria',
+ 'American Samoa',
+ 'Angola',
+ 'Anguilla',
+ 'Antarctica',
+ 'Argentina',
+ 'Arizona',
+ 'Aruba',
+ 'Ascension Island region',
+ 'Australia',
+ 'Azerbaijan',
+ 'Azores Islands region',
+ 'Azores-Cape St. Vincent Ridge',
+ 'Balleny Islands region',
+ 'Banda Sea',
+ 'Bangladesh',
+ 'Barbados',
+ 'Barbuda',
+ 'Bay of Bengal',
+ 'Bermuda',
+ 'Bhutan',
+ 'Bolivia',
+ 'Bosnia and Herzegovina',
+ 'Bouvet Island',
+ 'Bouvet Island region',
+ 'Brazil',
+ 'British Indian Ocean Territory',
+ 'British Virgin Islands',
+ 'Burma',
+ 'Burundi',
+ 'California',
+ 'Canada',
+ 'Cape Verde',
+ 'Carlsberg Ridge',
+ 'Cayman Islands',
+ 'Celebes Sea',
+ 'Central East Pacific Rise',
+ 'Central Mid-Atlantic Ridge',
+ 'Chagos Archipelago region',
+ 'Chile',
+ 'China',
+ 'Christmas Island',
+ 'Colombia',
+ 'Comoros',
+ 'Cook Islands',
+ 'Costa Rica',
+ 'Crozet Islands region',
+ 'Cuba',
+ 'Cyprus',
+ 'Davis Strait',
+ 'Democratic Republic of the Congo',
+ 'Djibouti',
+ 'Dominica',
+ 'Dominican Republic',
+ 'Drake Passage',
+ 'East Timor',
+ 'East of Severnaya Zemlya',
+ 'East of the Kuril Islands',
+ 'East of the North Island of New Zealand',
+ 'East of the Philippine Islands',
+ 'East of the South Sandwich Islands',
+ 'Easter Island region',
+ 'Eastern Greenland',
+ 'Ecuador',
+ 'Ecuador region',
+ 'Egypt',
+ 'El Salvador',
+ 'Eritrea',
+ 'Ethiopia',
+ 'Falkland Islands region',
+ 'Federated States of Micronesia region',
+ 'Fiji',
+ 'Fiji region',
+ 'France',
+ 'French Polynesia',
+ 'French Southern Territories',
+ 'Galapagos Triple Junction region',
+ 'Georgia',
+ 'Greece',
+ 'Greenland',
+ 'Greenland Sea',
+ 'Guadeloupe',
+ 'Guam',
+ 'Guatemala',
+ 'Gulf of Alaska',
+ 'Haiti',
+ 'Hawaii',
+ 'Honduras',
+ 'Iceland',
+ 'Idaho',
+ 'India',
+ 'India region',
+ 'Indian Ocean Triple Junction',
+ 'Indonesia',
+ 'Iran',
+ 'Iraq',
+ 'Italy',
+ 'Japan',
+ 'Japan region',
+ 'Jordan',
+ 'Kansas',
+ 'Kazakhstan',
+ 'Kermadec Islands region',
+ 'Kosovo',
+ 'Kuril Islands',
+ 'Kyrgyzstan',
+ 'Labrador Sea',
+ 'Laptev Sea',
+ 'Macedonia',
+ 'Macquarie Island region',
+ 'Malawi',
+ 'Malaysia',
+ 'Mariana Islands region',
+ 'Martinique',
+ 'Mauritania',
+ 'Mauritius',
+ 'Mauritius - Reunion region',
+ 'Mexico',
+ 'Micronesia',
+ 'Mid-Indian Ridge',
+ 'Molucca Sea',
+ 'Mongolia',
+ 'Montana',
+ 'Montenegro',
+ 'Morocco',
+ 'Mozambique',
+ 'Mozambique Channel',
+ 'Nepal',
+ 'New Caledonia',
+ 'New Mexico',
+ 'New Zealand',
+ 'Nicaragua',
+ 'Niue',
+ 'North Atlantic Ocean',
+ 'North Indian Ocean',
+ 'North Korea',
+ 'North of Ascension Island',
+ 'North of Franz Josef Land',
+ 'North of New Zealand',
+ 'North of Severnaya Zemlya',
+ 'North of Svalbard',
+ 'Northern East Pacific Rise',
+ 'Northern Mariana Islands',
+ 'Northern Mid-Atlantic Ridge',
+ 'Northwest of Australia',
+ 'Norway',
+ 'Norwegian Sea',
+ 'Off the coast of Central America',
+ 'Off the coast of Ecuador',
+ 'Off the coast of Oregon',
+ 'Off the east coast of the North Island of New Zealand',
+ 'Off the south coast of Australia',
+ 'Off the west coast of northern Sumatra',
+ 'Oklahoma',
+ 'Oman',
+ 'Oregon',
+ 'Owen Fracture Zone region',
+ 'Pacific-Antarctic Ridge',
+ 'Pakistan',
+ 'Palau',
+ 'Palau region',
+ 'Panama',
+ 'Papua New Guinea',
+ 'Peru',
+ 'Peru-Ecuador border region',
+ 'Philippine Islands region',
+ 'Philippines',
+ 'Poland',
+ 'Portugal',
+ 'Portugal region',
+ 'Prince Edward Islands',
+ 'Prince Edward Islands region',
+ 'Puerto Rico',
+ 'Republic of the Congo',
+ 'Reykjanes Ridge',
+ 'Romania',
+ 'Russia',
+ 'Russia region',
+ 'Saint Helena',
+ 'Saint Lucia',
+ 'Saint Vincent and the Grenadines',
+ 'Samoa',
+ 'Santa Cruz Islands region',
+ 'Saudi Arabia',
+ 'Scotia Sea',
+ 'Sea of Okhotsk',
+ 'Serbia',
+ 'Slovenia',
+ 'Socotra region',
+ 'Solomon Islands',
+ 'Somalia',
+ 'South Africa',
+ 'South Atlantic Ocean',
+ 'South Carolina',
+ 'South Georgia Island region',
+ 'South Georgia and the South Sandwich Islands',
+ 'South Indian Ocean',
+ 'South Napa Earthquake',
+ 'South Sandwich Islands',
+ 'South Sandwich Islands region',
+ 'South Shetland Islands',
+ 'South Sudan',
+ 'South of Africa',
+ 'South of Australia',
+ 'South of Panama',
+ 'South of Tasmania',
+ 'South of Tonga',
+ 'South of the Fiji Islands',
+ 'South of the Kermadec Islands',
+ 'South of the Mariana Islands',
+ 'Southeast Indian Ridge',
+ 'Southeast central Pacific Ocean',
+ 'Southeast of Easter Island',
+ 'Southern East Pacific Rise',
+ 'Southern Mid-Atlantic Ridge',
+ 'Southern Pacific Ocean',
+ 'Southwest Indian Ridge',
+ 'Southwest of Africa',
+ 'Southwest of Australia',
+ 'Southwestern Atlantic Ocean',
+ 'Spain',
+ 'Sudan',
+ 'Svalbard and Jan Mayen',
+ 'Sweden',
+ 'Syria',
+ 'Taiwan',
+ 'Tajikistan',
+ 'Tanzania',
+ 'Thailand',
+ 'Tonga',
+ 'Tonga region',
+ 'Trinidad and Tobago',
+ 'Tristan da Cunha region',
+ 'Turkey',
+ 'Turkmenistan',
+ 'Uganda',
+ 'Ukraine',
+ 'United Kingdom',
+ 'Utah',
+ 'Uzbekistan',
+ 'Vanuatu',
+ 'Vanuatu region',
+ 'Venezuela',
+ 'Vietnam',
+ 'Wallis and Futuna',
+ 'West Chile Rise',
+ 'West of Australia',
+ 'West of Macquarie Island',
+ 'West of Vancouver Island',
+ 'West of the Galapagos Islands',
+ 'Western Australia',
+ 'Western Indian-Antarctic Ridge',
+ 'Yemen',
+ 'Zambia',
+ 'north of Ascension Island',
+ 'northern Mid-Atlantic Ridge',
+ 'south of Panama',
+ 'western Xizang']
 </pre></div>
 </div>
 </div>
 </div>
 </section>
 <section id="iterating-and-selecting-groups">
-<h3>Iterating and selecting groups<a class="headerlink" href="#iterating-and-selecting-groups" title="Permalink to this heading">#</a></h3>
+<h3>Iterating and selecting groups<a class="headerlink" href="#iterating-and-selecting-groups" title="Link to this heading">#</a></h3>
 <p>You can loop through the groups if you want.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">gb</span><span class="p">:</span>
     <span class="n">display</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;The key is &quot;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1">&quot;&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'The key is "</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1">"'</span><span class="p">)</span>
     <span class="k">break</span>
 </pre></div>
 </div>
@@ -1210,7 +1262,7 @@ The point of this lesson is to make you feel confident in using <code class="doc
     </tr>
   </tbody>
 </table>
-</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The key is &quot;&quot;
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The key is ""
 </pre></div>
 </div>
 </div>
@@ -1218,7 +1270,7 @@ The point of this lesson is to make you feel confident in using <code class="doc
 <p>And you can get a specific group by key.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gb</span><span class="o">.</span><span class="n">get_group</span><span class="p">(</span><span class="s1">&#39;Chile&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gb</span><span class="o">.</span><span class="n">get_group</span><span class="p">(</span><span class="s1">'Chile'</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1374,7 +1426,7 @@ The point of this lesson is to make you feel confident in using <code class="doc
 </section>
 </section>
 <section id="aggregation">
-<h2>Aggregation<a class="headerlink" href="#aggregation" title="Permalink to this heading">#</a></h2>
+<h2>Aggregation<a class="headerlink" href="#aggregation" title="Link to this heading">#</a></h2>
 <p>Now that we know how to create a <code class="docutils literal notranslate"><span class="pre">GroupBy</span></code> object, let’s learn how to do aggregation on it.</p>
 <p>One way us to use the <code class="docutils literal notranslate"><span class="pre">.aggregate</span></code> method, which accepts another function as its argument. The result is automatically combined into a new dataframe with the group key as the index.</p>
 <div class="cell docutils container">
@@ -1384,7 +1436,7 @@ The point of this lesson is to make you feel confident in using <code class="doc
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/2808193076.py:1: FutureWarning: The provided callable &lt;function max at 0x11a77df80&gt; is currently using DataFrameGroupBy.max. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;max&quot; instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/2808193076.py:1: FutureWarning: The provided callable &lt;function max at 0x11a77df80&gt; is currently using DataFrameGroupBy.max. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string "max" instead.
   gb.aggregate(np.max).head()
 </pre></div>
 </div>
@@ -1537,7 +1589,7 @@ The point of this lesson is to make you feel confident in using <code class="doc
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/2287653877.py:1: FutureWarning: The provided callable &lt;function max at 0x11a77df80&gt; is currently using SeriesGroupBy.max. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;max&quot; instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/2287653877.py:1: FutureWarning: The provided callable &lt;function max at 0x11a77df80&gt; is currently using SeriesGroupBy.max. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string "max" instead.
   gb.mag.aggregate(np.max).head()
 </pre></div>
 </div>
@@ -1559,7 +1611,7 @@ Name: mag, dtype: float64
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/2071493650.py:1: FutureWarning: The provided callable &lt;function max at 0x11a77df80&gt; is currently using SeriesGroupBy.max. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;max&quot; instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/2071493650.py:1: FutureWarning: The provided callable &lt;function max at 0x11a77df80&gt; is currently using SeriesGroupBy.max. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string "max" instead.
   gb.mag.aggregate(np.max).nlargest(10)
 </pre></div>
 </div>
@@ -1680,11 +1732,11 @@ Name: mag, dtype: float64
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/1381609224.py:1: FutureWarning: The provided callable &lt;function min at 0x11a77e0c0&gt; is currently using SeriesGroupBy.min. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;min&quot; instead.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/1381609224.py:1: FutureWarning: The provided callable &lt;function min at 0x11a77e0c0&gt; is currently using SeriesGroupBy.min. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string "min" instead.
   gb.mag.aggregate([np.min, np.max, np.mean]).head()
-/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/1381609224.py:1: FutureWarning: The provided callable &lt;function max at 0x11a77df80&gt; is currently using SeriesGroupBy.max. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;max&quot; instead.
+/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/1381609224.py:1: FutureWarning: The provided callable &lt;function max at 0x11a77df80&gt; is currently using SeriesGroupBy.max. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string "max" instead.
   gb.mag.aggregate([np.min, np.max, np.mean]).head()
-/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/1381609224.py:1: FutureWarning: The provided callable &lt;function mean at 0x11a77e980&gt; is currently using SeriesGroupBy.mean. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;mean&quot; instead.
+/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/1381609224.py:1: FutureWarning: The provided callable &lt;function mean at 0x11a77e980&gt; is currently using SeriesGroupBy.mean. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string "mean" instead.
   gb.mag.aggregate([np.min, np.max, np.mean]).head()
 </pre></div>
 </div>
@@ -1754,20 +1806,20 @@ Name: mag, dtype: float64
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gb</span><span class="o">.</span><span class="n">mag</span><span class="o">.</span><span class="n">aggregate</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">])</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="s1">&#39;mean&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;bar&#39;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gb</span><span class="o">.</span><span class="n">mag</span><span class="o">.</span><span class="n">aggregate</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">])</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="s1">'mean'</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'bar'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/3179219123.py:1: FutureWarning: The provided callable &lt;function min at 0x11a77e0c0&gt; is currently using SeriesGroupBy.min. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;min&quot; instead.
-  gb.mag.aggregate([np.min, np.max, np.mean]).nlargest(10, &#39;mean&#39;).plot(kind=&#39;bar&#39;)
-/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/3179219123.py:1: FutureWarning: The provided callable &lt;function max at 0x11a77df80&gt; is currently using SeriesGroupBy.max. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;max&quot; instead.
-  gb.mag.aggregate([np.min, np.max, np.mean]).nlargest(10, &#39;mean&#39;).plot(kind=&#39;bar&#39;)
-/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/3179219123.py:1: FutureWarning: The provided callable &lt;function mean at 0x11a77e980&gt; is currently using SeriesGroupBy.mean. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string &quot;mean&quot; instead.
-  gb.mag.aggregate([np.min, np.max, np.mean]).nlargest(10, &#39;mean&#39;).plot(kind=&#39;bar&#39;)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/3179219123.py:1: FutureWarning: The provided callable &lt;function min at 0x11a77e0c0&gt; is currently using SeriesGroupBy.min. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string "min" instead.
+  gb.mag.aggregate([np.min, np.max, np.mean]).nlargest(10, 'mean').plot(kind='bar')
+/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/3179219123.py:1: FutureWarning: The provided callable &lt;function max at 0x11a77df80&gt; is currently using SeriesGroupBy.max. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string "max" instead.
+  gb.mag.aggregate([np.min, np.max, np.mean]).nlargest(10, 'mean').plot(kind='bar')
+/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/3179219123.py:1: FutureWarning: The provided callable &lt;function mean at 0x11a77e980&gt; is currently using SeriesGroupBy.mean. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string "mean" instead.
+  gb.mag.aggregate([np.min, np.max, np.mean]).nlargest(10, 'mean').plot(kind='bar')
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel=&#39;country&#39;&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='country'&gt;
 </pre></div>
 </div>
 <img alt="../../_images/678677aa2e252d6a6a6e0692a94a4cdc8fe8b2d4801ad39046ca009251fc1eb4.png" src="../../_images/678677aa2e252d6a6a6e0692a94a4cdc8fe8b2d4801ad39046ca009251fc1eb4.png" />
@@ -1775,7 +1827,7 @@ Name: mag, dtype: float64
 </div>
 </section>
 <section id="transformation">
-<h2>Transformation<a class="headerlink" href="#transformation" title="Permalink to this heading">#</a></h2>
+<h2>Transformation<a class="headerlink" href="#transformation" title="Link to this heading">#</a></h2>
 <p>The key difference between aggregation and transformation is that aggregation returns a <em>smaller</em> object than the original, indexed by the group keys, while <em>transformation</em> returns an object with the same index (and same size) as the original object. Groupby + transformation is used when applying an operation that requires information about the whole group.</p>
 <p>In this example, we standardize the earthquakes in each country so that the distribution has zero mean and unit variance. We do this by first defining a function called <code class="docutils literal notranslate"><span class="pre">standardize</span></code> and then passing it to the <code class="docutils literal notranslate"><span class="pre">transform</span></code> method.</p>
 <p>I admit that I don’t know why you would want to do this. <code class="docutils literal notranslate"><span class="pre">transform</span></code> makes more sense to me in the context of time grouping operation. See below for another example.</p>
@@ -1803,7 +1855,7 @@ Name: mag, dtype: float64
 </div>
 </section>
 <section id="time-grouping">
-<h2>Time Grouping<a class="headerlink" href="#time-grouping" title="Permalink to this heading">#</a></h2>
+<h2>Time Grouping<a class="headerlink" href="#time-grouping" title="Link to this heading">#</a></h2>
 <p>We already saw how pandas has a strong built-in understanding of time. This capability is even more powerful in the context of <code class="docutils literal notranslate"><span class="pre">groupby</span></code>. With datasets indexed by a pandas <code class="docutils literal notranslate"><span class="pre">DateTimeIndex</span></code>, we can easily group and resample the data using common time units.</p>
 <p>To get started, let’s load the timeseries data we already explored in past lessons.</p>
 <div class="cell docutils container">
@@ -1811,23 +1863,23 @@ Name: mag, dtype: float64
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">urllib</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
-<span class="n">header_url</span> <span class="o">=</span> <span class="s1">&#39;ftp://ftp.ncdc.noaa.gov/pub/data/uscrn/products/daily01/HEADERS.txt&#39;</span>
+<span class="n">header_url</span> <span class="o">=</span> <span class="s1">'ftp://ftp.ncdc.noaa.gov/pub/data/uscrn/products/daily01/HEADERS.txt'</span>
 <span class="k">with</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">header_url</span><span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span>
-<span class="n">lines</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="n">headers</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">)</span>
+<span class="n">lines</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">headers</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">' '</span><span class="p">)</span>
 
-<span class="n">ftp_base</span> <span class="o">=</span> <span class="s1">&#39;ftp://ftp.ncdc.noaa.gov/pub/data/uscrn/products/daily01/&#39;</span>
+<span class="n">ftp_base</span> <span class="o">=</span> <span class="s1">'ftp://ftp.ncdc.noaa.gov/pub/data/uscrn/products/daily01/'</span>
 <span class="n">dframes</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">year</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2016</span><span class="p">,</span> <span class="mi">2019</span><span class="p">):</span>
-    <span class="n">data_url</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s1">/CRND0103-</span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s1">-NY_Millbrook_3_W.txt&#39;</span>               
+    <span class="n">data_url</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s1">/CRND0103-</span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s1">-NY_Millbrook_3_W.txt'</span>               
     <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ftp_base</span> <span class="o">+</span> <span class="n">data_url</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-                     <span class="n">names</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;\s+&#39;</span><span class="p">,</span>
+                     <span class="n">names</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'\s+'</span><span class="p">,</span>
                      <span class="n">na_values</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">9999.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">99.0</span><span class="p">])</span>
     <span class="n">dframes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
 
 <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">dframes</span><span class="p">)</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">&#39;LST_DATE&#39;</span><span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'LST_DATE'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -2038,7 +2090,7 @@ Name: mag, dtype: float64
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel=&#39;LST_DATE&#39;&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='LST_DATE'&gt;
 </pre></div>
 </div>
 <img alt="../../_images/18c8223f287eb57e4720f5ce73769cef5630427534085d285d45bc5fc5cfa734.png" src="../../_images/18c8223f287eb57e4720f5ce73769cef5630427534085d285d45bc5fc5cfa734.png" />
@@ -2416,9 +2468,9 @@ Name: mag, dtype: float64
 <p>We can apply more customized aggregations, as with any groupby operation. Below we keep the mean of the mean, max of the max, and min of the min for the temperature measurements.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">monthly_T_climatology</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span><span class="p">)</span><span class="o">.</span><span class="n">aggregate</span><span class="p">({</span><span class="s1">&#39;T_DAILY_MEAN&#39;</span><span class="p">:</span> <span class="s1">&#39;mean&#39;</span><span class="p">,</span>
-                                                              <span class="s1">&#39;T_DAILY_MAX&#39;</span><span class="p">:</span> <span class="s1">&#39;max&#39;</span><span class="p">,</span>
-                                                              <span class="s1">&#39;T_DAILY_MIN&#39;</span><span class="p">:</span> <span class="s1">&#39;min&#39;</span><span class="p">})</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">monthly_T_climatology</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span><span class="p">)</span><span class="o">.</span><span class="n">aggregate</span><span class="p">({</span><span class="s1">'T_DAILY_MEAN'</span><span class="p">:</span> <span class="s1">'mean'</span><span class="p">,</span>
+                                                              <span class="s1">'T_DAILY_MAX'</span><span class="p">:</span> <span class="s1">'max'</span><span class="p">,</span>
+                                                              <span class="s1">'T_DAILY_MIN'</span><span class="p">:</span> <span class="s1">'min'</span><span class="p">})</span>
 <span class="n">monthly_T_climatology</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -2490,12 +2542,12 @@ Name: mag, dtype: float64
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">monthly_T_climatology</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">monthly_T_climatology</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel=&#39;LST_DATE&#39;&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='LST_DATE'&gt;
 </pre></div>
 </div>
 <img alt="../../_images/0cdb3efb75a74d9edce0eb63c0a21766fdb36d6596328e1ab41a35e7a182b1eb.png" src="../../_images/0cdb3efb75a74d9edce0eb63c0a21766fdb36d6596328e1ab41a35e7a182b1eb.png" />
@@ -2504,35 +2556,35 @@ Name: mag, dtype: float64
 <p>If we want to do it on a finer scale, we can group by day of year.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">daily_T_climatology</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">dayofyear</span><span class="p">)</span><span class="o">.</span><span class="n">aggregate</span><span class="p">({</span><span class="s1">&#39;T_DAILY_MEAN&#39;</span><span class="p">:</span> <span class="s1">&#39;mean&#39;</span><span class="p">,</span>
-                                                            <span class="s1">&#39;T_DAILY_MAX&#39;</span><span class="p">:</span> <span class="s1">&#39;max&#39;</span><span class="p">,</span>
-                                                            <span class="s1">&#39;T_DAILY_MIN&#39;</span><span class="p">:</span> <span class="s1">&#39;min&#39;</span><span class="p">})</span>
-<span class="n">daily_T_climatology</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">marker</span><span class="o">=</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">daily_T_climatology</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">dayofyear</span><span class="p">)</span><span class="o">.</span><span class="n">aggregate</span><span class="p">({</span><span class="s1">'T_DAILY_MEAN'</span><span class="p">:</span> <span class="s1">'mean'</span><span class="p">,</span>
+                                                            <span class="s1">'T_DAILY_MAX'</span><span class="p">:</span> <span class="s1">'max'</span><span class="p">,</span>
+                                                            <span class="s1">'T_DAILY_MIN'</span><span class="p">:</span> <span class="s1">'min'</span><span class="p">})</span>
+<span class="n">daily_T_climatology</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">marker</span><span class="o">=</span><span class="s1">'.'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel=&#39;LST_DATE&#39;&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='LST_DATE'&gt;
 </pre></div>
 </div>
 <img alt="../../_images/f5a1e60d1a15cc306522de62656789d77b924092b971400f65b01405de36fb53.png" src="../../_images/f5a1e60d1a15cc306522de62656789d77b924092b971400f65b01405de36fb53.png" />
 </div>
 </div>
 <section id="calculating-anomalies">
-<h3>Calculating anomalies<a class="headerlink" href="#calculating-anomalies" title="Permalink to this heading">#</a></h3>
+<h3>Calculating anomalies<a class="headerlink" href="#calculating-anomalies" title="Link to this heading">#</a></h3>
 <p>A common mode of analysis in climate science is to remove the climatology from a signal to focus only on the “anomaly” values. This can be accomplished with transformation.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">standardize</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span><span class="o">/</span><span class="n">x</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
 
-<span class="n">anomaly</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span><span class="p">)[</span><span class="s1">&#39;T_DAILY_MEAN&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">standardize</span><span class="p">)</span>
-<span class="n">anomaly</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="s1">&#39;T_DAILY_MEAN&#39;</span><span class="p">)</span>
+<span class="n">anomaly</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span><span class="p">)[</span><span class="s1">'T_DAILY_MEAN'</span><span class="p">]</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">standardize</span><span class="p">)</span>
+<span class="n">anomaly</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="s1">'T_DAILY_MEAN'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel=&#39;LST_DATE&#39;&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='LST_DATE'&gt;
 </pre></div>
 </div>
 <img alt="../../_images/f9a9945f871326a8a4f077db0672c94d6431572a79dbca356448959976de0175.png" src="../../_images/f9a9945f871326a8a4f077db0672c94d6431572a79dbca356448959976de0175.png" />
@@ -2540,21 +2592,21 @@ Name: mag, dtype: float64
 </div>
 </section>
 <section id="resampling">
-<h3>Resampling<a class="headerlink" href="#resampling" title="Permalink to this heading">#</a></h3>
+<h3>Resampling<a class="headerlink" href="#resampling" title="Link to this heading">#</a></h3>
 <p>Another common operation is to change the resolution of a dataset by resampling in time. Pandas exposes this through the <a class="reference external" href="http://pandas.pydata.org/pandas-docs/stable/timeseries.html#resampling">resample</a> function. The resample periods are specified using pandas <a class="reference external" href="http://pandas.pydata.org/pandas-docs/stable/timeseries.html#offset-aliases">offset index</a> syntax.</p>
 <p>Below we resample the dataset by taking the mean over each month.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">&#39;M&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">numeric_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="s1">&#39;T_DAILY_MEAN&#39;</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">'M'</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">numeric_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="s1">'T_DAILY_MEAN'</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/4129696654.py:1: FutureWarning: &#39;M&#39; is deprecated and will be removed in a future version, please use &#39;ME&#39; instead.
-  df.resample(&#39;M&#39;).mean(numeric_only=True).plot(y=&#39;T_DAILY_MEAN&#39;, marker=&#39;o&#39;)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/4129696654.py:1: FutureWarning: 'M' is deprecated and will be removed in a future version, please use 'ME' instead.
+  df.resample('M').mean(numeric_only=True).plot(y='T_DAILY_MEAN', marker='o')
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel=&#39;LST_DATE&#39;&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='LST_DATE'&gt;
 </pre></div>
 </div>
 <img alt="../../_images/affa96dec80e2f31d6e3bb1ce4c9e29db4f1ab30e37a5d14427e79069f5c7000.png" src="../../_images/affa96dec80e2f31d6e3bb1ce4c9e29db4f1ab30e37a5d14427e79069f5c7000.png" />
@@ -2563,16 +2615,16 @@ Name: mag, dtype: float64
 <p>Just like with <code class="docutils literal notranslate"><span class="pre">groupby</span></code>, we can apply any aggregation function to our <code class="docutils literal notranslate"><span class="pre">resample</span></code> operation.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">&#39;M&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">numeric_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="s1">&#39;T_DAILY_MAX&#39;</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">'M'</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">numeric_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="s1">'T_DAILY_MAX'</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/2256691261.py:1: FutureWarning: &#39;M&#39; is deprecated and will be removed in a future version, please use &#39;ME&#39; instead.
-  df.resample(&#39;M&#39;).max(numeric_only=True).plot(y=&#39;T_DAILY_MAX&#39;, marker=&#39;o&#39;)
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/2256691261.py:1: FutureWarning: 'M' is deprecated and will be removed in a future version, please use 'ME' instead.
+  df.resample('M').max(numeric_only=True).plot(y='T_DAILY_MAX', marker='o')
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel=&#39;LST_DATE&#39;&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='LST_DATE'&gt;
 </pre></div>
 </div>
 <img alt="../../_images/3eeea19d795b66b889d742bb413ad9cc6a89e2d0104ae8bd6190a201677bcfb8.png" src="../../_images/3eeea19d795b66b889d742bb413ad9cc6a89e2d0104ae8bd6190a201677bcfb8.png" />
@@ -2580,17 +2632,17 @@ Name: mag, dtype: float64
 </div>
 </section>
 <section id="rolling-operations">
-<h3>Rolling Operations<a class="headerlink" href="#rolling-operations" title="Permalink to this heading">#</a></h3>
+<h3>Rolling Operations<a class="headerlink" href="#rolling-operations" title="Link to this heading">#</a></h3>
 <p>The final category of operations applies to “rolling windows”. (See <a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.rolling.html">rolling</a> documentation.) We specify a function to apply over a moving window along the index. We specify the size of the window and, optionally, the weights. We also use the keyword <code class="docutils literal notranslate"><span class="pre">centered</span></code> to tell pandas whether to center the operation around the midpoint of the window.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">T_DAILY_MEAN</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
-<span class="n">df</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">win_type</span><span class="o">=</span><span class="s1">&#39;triang&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">T_DAILY_MEAN</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">df</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">win_type</span><span class="o">=</span><span class="s1">'triang'</span><span class="p">)</span><span class="o">.</span><span class="n">T_DAILY_MEAN</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel=&#39;LST_DATE&#39;&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='LST_DATE'&gt;
 </pre></div>
 </div>
 <img alt="../../_images/af33d6347511c9213891557f7205f5191fe25c6220cdc45c3f6072cdfebc5ccd.png" src="../../_images/af33d6347511c9213891557f7205f5191fe25c6220cdc45c3f6072cdfebc5ccd.png" />
@@ -2655,15 +2707,17 @@ Name: mag, dtype: float64
             
             
               
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an-example">An Example</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-happened">What Happened?</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-groupby-method">The <code class="docutils literal notranslate"><span class="pre">groupby</span></code> method</a></li>
@@ -2727,8 +2781,8 @@ By Dan Westervelt
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
   <footer class="bd-footer">
   </footer>
