@@ -3,16 +3,20 @@ root: intro
 parts:
 - caption: About this Book
   chapters:
-  - file: LICENSE
+  - file: schedule
   - file: projects
+  - file: LICENSE
+
+# Parts and chapters below follow the order the course is taught.
+# If the order of the course changes, update schedule.md to match.
 
 - caption: The Interactive Computing Environment
   chapters:
   - file: lectures/environment/intro_to_jupyterlab
-  - file: lectures/environment/intro_to_unix
-  - file: assignments/intro_unix
   - file: lectures/environment/intro_to_git
   - file: assignments/files_markdown_git
+  - file: lectures/environment/intro_to_unix
+  - file: assignments/intro_unix
 #  - file: lectures/environment/python_environments
 #  - file: lectures/environment/binder
   - file: lectures/data
@@ -48,7 +52,7 @@ parts:
     - file: assignments/more_xarray
     - file: lectures/xarray/xarray_tips_and_tricks
 
-- caption: Geoscience Package
+- caption: Maps
   chapters:
   - file: lectures/mapping_cartopy
   - file: assignments/cartopy
@@ -58,10 +62,16 @@ parts:
   - file: lectures/models/intro_models
   - file: lectures/models/cmip
   - file: assignments/cmip
+
+- caption: Climate Libraries, Geospatial Data, and Timeseries
+  chapters:
+  - file: lectures/climate_libraries
+  - file: lectures/geopandas_timeseries
+
+# Not taught in class. Kept for students who want to go further.
+- caption: Additional Topics (Not Covered in Class)
+  chapters:
   - file: lectures/models/regridding
   - file: lectures/models/xgcm
-
-- caption: Big Data
-  chapters:
   - file: lectures/dask/intro
   - file: lectures/dask/dask_arrays

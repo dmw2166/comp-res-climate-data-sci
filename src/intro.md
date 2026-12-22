@@ -25,6 +25,7 @@ This course is a broad introduction to research computing and data science drawi
 This book is intended to introduce new graduate students to modern computing software, programming tools and best practices that are broadly applicable to the analysis and visualization of climate data.
 This includes an introduction to Unix, Git and Github, and basic programming in the open-source Python language.
 The bulk of the content is devoted to in-depth exploration of the numerical analysis and visualization packages which comprise the modern Scientific Python ecosystem, including Numpy, Scipy, Matplotlib, Pandas, Xarray, using real climate datasets.
+The later chapters apply these tools to maps, climate model output from CMIP6, vector geospatial data, timeseries analysis, and climate-specific libraries.
 
 ## Learning Goals
 
@@ -44,6 +45,9 @@ After completing all of the material, students should have the ability to:
 
 This course is designed for one weekly meeting, with at least half of the time in lecture in which the instructor presents the week's lecture, with students typing along. The remaining time is used as "collaborative time," during which the students work on their assignments, ask questions, and interact with their peers.
 A final project is an important capstone experience for a semester-long course.
+
+The chapters appear in the order they are taught. The {doc}`schedule` shows which chapters and which assignment go with each class meeting.
+The final part of the book, _Additional Topics_, is not covered in class.
 
 ## Course jupyterhub
 
