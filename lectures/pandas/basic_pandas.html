@@ -532,6 +532,14 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resampling">Resampling</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-second-example-air-quality-monitors">A Second Example: Air Quality Monitors</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#counting">Counting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#more-than-one-condition">More than one condition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting-and-the-top-n">Sorting and the top N</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-text">Working with text</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#histograms">Histograms</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -1603,7 +1611,7 @@ Name: temperature, dtype: int64
 <section id="reading-data-files-weather-station-data">
 <h2>Reading Data Files: Weather Station Data<a class="headerlink" href="#reading-data-files-weather-station-data" title="Link to this heading">#</a></h2>
 <p>In this example, we will use NOAA weather station data from <a class="reference external" href="https://www.ncdc.noaa.gov/">https://www.ncdc.noaa.gov/</a></p>
-<p>The details of files we are going to read are described in this <a class="reference internal" href="#ftp://ftp.ncdc.noaa.gov/pub/data/uscrn/products/daily01/README.txt"><span class="xref myst">README file</span></a>.</p>
+<p>The details of files we are going to read are described in this <a class="reference external" href="https://www.ncei.noaa.gov/pub/data/uscrn/products/daily01/README.txt">README file</a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pooch</span>
@@ -1627,7 +1635,7 @@ Name: temperature, dtype: int64
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span><span class="w"> </span>head<span class="w"> </span><span class="s1">'/Users/danielmw/Library/Caches/noaa-data/data.txt'</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span><span class="w"> </span>head<span class="w"> </span><span class="o">{</span>datafile<span class="o">}</span>
 </pre></div>
 </div>
 </div>
@@ -1880,7 +1888,7 @@ Name: temperature, dtype: int64
 </div></div></div>
 </div>
 <p>Great! It worked.</p>
-<p>If we look closely, we will see there are lots of -99 and -9999 values in the file. The <a class="reference internal" href="#ftp://ftp.ncdc.noaa.gov/pub/data/uscrn/products/daily01/README.txt"><span class="xref myst">README file</span></a> tells us that these are values used to represent missing data. Let’s tell this to pandas.</p>
+<p>If we look closely, we will see there are lots of -99 and -9999 values in the file. The <a class="reference external" href="https://www.ncei.noaa.gov/pub/data/uscrn/products/daily01/README.txt">README file</a> tells us that these are values used to represent missing data. Let’s tell this to pandas.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">datafile</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'\s+'</span><span class="p">,</span> <span class="n">na_values</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">9999.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">99.0</span><span class="p">])</span>
@@ -2353,6 +2361,10 @@ memory usage: 80.0+ KB
 </table>
 <p>5 rows × 27 columns</p>
 </div></div></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><code class="docutils literal notranslate"><span class="pre">read_csv</span></code> can also set the index as it reads the file, with the <code class="docutils literal notranslate"><span class="pre">index_col</span></code> argument: <code class="docutils literal notranslate"><span class="pre">pd.read_csv(datafile,</span> <span class="pre">...,</span> <span class="pre">parse_dates=[1],</span> <span class="pre">index_col='LST_DATE')</span></code>.</p>
 </div>
 <p>We can now access values by time:</p>
 <div class="cell docutils container">
@@ -3933,6 +3945,656 @@ Name: 2017-08-07 00:00:00, dtype: object
 <img alt="../../_images/ddce240b2132a4885126b1f1da0c72d34dc7c0102d6cbcc28610033c7451f378.png" src="../../_images/ddce240b2132a4885126b1f1da0c72d34dc7c0102d6cbcc28610033c7451f378.png" />
 </div>
 </div>
+</section>
+</section>
+<section id="a-second-example-air-quality-monitors">
+<h2>A Second Example: Air Quality Monitors<a class="headerlink" href="#a-second-example-air-quality-monitors" title="Link to this heading">#</a></h2>
+<p>The weather station file had one station and a time index. Many tables are not like that: each row is a separate record, and the questions are “how many of each kind?”, “which are the biggest?” and “which rows match?”.</p>
+<p>Here is a table of that kind, and you have seen it before. It is the AirNow file from the data assignment: every reading from every air quality monitor in North America for one hour, 2 pm in New York on June 7, 2023, when wildfire smoke covered the Northeast.</p>
+<p>The file has no header line and its columns are separated by <code class="docutils literal notranslate"><span class="pre">|</span></code>, so we tell <code class="docutils literal notranslate"><span class="pre">read_csv</span></code> both things and give the column names ourselves. <code class="docutils literal notranslate"><span class="pre">read_csv</span></code> can read straight from a web address.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">url</span> <span class="o">=</span> <span class="s1">'https://s3-us-west-1.amazonaws.com/files.airnowtech.org/airnow/2023/20230607/HourlyData_2023060718.dat'</span>
+<span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'date'</span><span class="p">,</span> <span class="s1">'time'</span><span class="p">,</span> <span class="s1">'site_id'</span><span class="p">,</span> <span class="s1">'site'</span><span class="p">,</span> <span class="s1">'tz'</span><span class="p">,</span> <span class="s1">'parameter'</span><span class="p">,</span> <span class="s1">'units'</span><span class="p">,</span> <span class="s1">'value'</span><span class="p">,</span> <span class="s1">'agency'</span><span class="p">]</span>
+
+<span class="n">air</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'|'</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">columns</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="s1">'site_id'</span><span class="p">:</span> <span class="nb">str</span><span class="p">})</span>
+<span class="n">air</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>date</th>
+      <th>time</th>
+      <th>site_id</th>
+      <th>site</th>
+      <th>tz</th>
+      <th>parameter</th>
+      <th>units</th>
+      <th>value</th>
+      <th>agency</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>06/07/23</td>
+      <td>18:00</td>
+      <td>000010601</td>
+      <td>Goose Bay</td>
+      <td>-4.0</td>
+      <td>OZONE</td>
+      <td>PPB</td>
+      <td>37.0</td>
+      <td>Canadian Air and Precipitation Monitoring Network</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>06/07/23</td>
+      <td>18:00</td>
+      <td>000020104</td>
+      <td>CHARLOTTETOWN</td>
+      <td>-4.0</td>
+      <td>NO</td>
+      <td>PPB</td>
+      <td>0.2</td>
+      <td>Canada-Prince Edward Island1</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>06/07/23</td>
+      <td>18:00</td>
+      <td>000020104</td>
+      <td>CHARLOTTETOWN</td>
+      <td>-4.0</td>
+      <td>NO2</td>
+      <td>PPB</td>
+      <td>0.0</td>
+      <td>Canada-Prince Edward Island1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>06/07/23</td>
+      <td>18:00</td>
+      <td>000020104</td>
+      <td>CHARLOTTETOWN</td>
+      <td>-4.0</td>
+      <td>OZONE</td>
+      <td>PPB</td>
+      <td>21.0</td>
+      <td>Canada-Prince Edward Island1</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>06/07/23</td>
+      <td>18:00</td>
+      <td>000020104</td>
+      <td>CHARLOTTETOWN</td>
+      <td>-4.0</td>
+      <td>PM2.5</td>
+      <td>UG/M3</td>
+      <td>1.2</td>
+      <td>Canada-Prince Edward Island1</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">len</span><span class="p">(</span><span class="n">air</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>7903
+</pre></div>
+</div>
+</div>
+</div>
+<section id="counting">
+<h3>Counting<a class="headerlink" href="#counting" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">unique</span></code> lists the different values in a column, and <code class="docutils literal notranslate"><span class="pre">nunique</span></code> counts them.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">air</span><span class="o">.</span><span class="n">parameter</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;ArrowStringArray&gt;
+[  'OZONE',      'NO',     'NO2',   'PM2.5',     'SO2',      'CO',     'NOX',
+    'PM10',    'TEMP',    'RHUM',     'RWD',     'RWS',      'WS',     'NOY',
+  'PRECIP',    'SRAD',     'PMC',      'WD',   'BARPR',      'BC',    'NO2Y',
+ 'UV-AETH',     'NH3']
+Length: 23, dtype: str
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">air</span><span class="o">.</span><span class="n">parameter</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>23
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">value_counts</span></code> counts how many rows have each value, biggest first. In the shell this took <code class="docutils literal notranslate"><span class="pre">cut</span> <span class="pre">|</span> <span class="pre">sort</span> <span class="pre">|</span> <span class="pre">uniq</span> <span class="pre">-c</span> <span class="pre">|</span> <span class="pre">sort</span> <span class="pre">-n</span> <span class="pre">-r</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">air</span><span class="o">.</span><span class="n">parameter</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>parameter
+OZONE    1372
+PM2.5    1286
+TEMP      710
+RWD       468
+RWS       455
+Name: count, dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+<p>The result is a Series, so it can be plotted directly.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">air</span><span class="o">.</span><span class="n">agency</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'barh'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: ylabel='agency'&gt;
+</pre></div>
+</div>
+<img alt="../../_images/cbc8b50d9604a8dbad914de129a0114d648dfc7b909d549802c4ad95a5637d3c.png" src="../../_images/cbc8b50d9604a8dbad914de129a0114d648dfc7b909d549802c4ad95a5637d3c.png" />
+</div>
+</div>
+</section>
+<section id="more-than-one-condition">
+<h3>More than one condition<a class="headerlink" href="#more-than-one-condition" title="Link to this heading">#</a></h3>
+<p>We saw that a condition inside square brackets picks out rows. Let’s keep only the PM2.5 readings (fine particles, the main pollutant in smoke). The <code class="docutils literal notranslate"><span class="pre">.copy()</span></code> makes <code class="docutils literal notranslate"><span class="pre">pm</span></code> a separate table that we can safely add columns to later.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pm</span> <span class="o">=</span> <span class="n">air</span><span class="p">[</span><span class="n">air</span><span class="o">.</span><span class="n">parameter</span> <span class="o">==</span> <span class="s1">'PM2.5'</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">pm</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1286
+</pre></div>
+</div>
+</div>
+</div>
+<p>To combine conditions, use <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> for “and” and <code class="docutils literal notranslate"><span class="pre">|</span></code> for “or”, and put <strong>each condition in parentheses</strong>. (The words <code class="docutils literal notranslate"><span class="pre">and</span></code> and <code class="docutils literal notranslate"><span class="pre">or</span></code> do not work here.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">air</span><span class="p">[(</span><span class="n">air</span><span class="o">.</span><span class="n">parameter</span> <span class="o">==</span> <span class="s1">'PM2.5'</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">air</span><span class="o">.</span><span class="n">value</span> <span class="o">&gt;</span> <span class="mi">350</span><span class="p">)]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>date</th>
+      <th>time</th>
+      <th>site_id</th>
+      <th>site</th>
+      <th>tz</th>
+      <th>parameter</th>
+      <th>units</th>
+      <th>value</th>
+      <th>agency</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>4556</th>
+      <td>06/07/23</td>
+      <td>18:00</td>
+      <td>360050110</td>
+      <td>Bronx - IS52</td>
+      <td>-5.0</td>
+      <td>PM2.5</td>
+      <td>UG/M3</td>
+      <td>358.3</td>
+      <td>New York Dept. of Environmental Conservation</td>
+    </tr>
+    <tr>
+      <th>4569</th>
+      <td>06/07/23</td>
+      <td>18:00</td>
+      <td>360470052</td>
+      <td>Bklyn - PS 314</td>
+      <td>-5.0</td>
+      <td>PM2.5</td>
+      <td>UG/M3</td>
+      <td>374.4</td>
+      <td>New York Dept. of Environmental Conservation</td>
+    </tr>
+    <tr>
+      <th>4570</th>
+      <td>06/07/23</td>
+      <td>18:00</td>
+      <td>360470118</td>
+      <td>Bklyn - PS274</td>
+      <td>-5.0</td>
+      <td>PM2.5</td>
+      <td>UG/M3</td>
+      <td>355.6</td>
+      <td>New York Dept. of Environmental Conservation</td>
+    </tr>
+    <tr>
+      <th>4583</th>
+      <td>06/07/23</td>
+      <td>18:00</td>
+      <td>360810124</td>
+      <td>Queens</td>
+      <td>-5.0</td>
+      <td>PM2.5</td>
+      <td>UG/M3</td>
+      <td>412.0</td>
+      <td>New York Dept. of Environmental Conservation</td>
+    </tr>
+    <tr>
+      <th>4591</th>
+      <td>06/07/23</td>
+      <td>18:00</td>
+      <td>361010003</td>
+      <td>Pinnacle State Park</td>
+      <td>-5.0</td>
+      <td>PM2.5</td>
+      <td>UG/M3</td>
+      <td>390.8</td>
+      <td>New York Dept. of Environmental Conservation</td>
+    </tr>
+    <tr>
+      <th>5281</th>
+      <td>06/07/23</td>
+      <td>18:00</td>
+      <td>420770004</td>
+      <td>Allentown</td>
+      <td>-5.0</td>
+      <td>PM2.5</td>
+      <td>UG/M3</td>
+      <td>378.9</td>
+      <td>Pennsylvania Dept. of Environmental Protection</td>
+    </tr>
+    <tr>
+      <th>5297</th>
+      <td>06/07/23</td>
+      <td>18:00</td>
+      <td>420950025</td>
+      <td>Freemansburg</td>
+      <td>-5.0</td>
+      <td>PM2.5</td>
+      <td>UG/M3</td>
+      <td>452.7</td>
+      <td>Pennsylvania Dept. of Environmental Protection</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="sorting-and-the-top-n">
+<h3>Sorting and the top N<a class="headerlink" href="#sorting-and-the-top-n" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">sort_values</span></code> sorts the whole table by a column.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pm</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">'value'</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>date</th>
+      <th>time</th>
+      <th>site_id</th>
+      <th>site</th>
+      <th>tz</th>
+      <th>parameter</th>
+      <th>units</th>
+      <th>value</th>
+      <th>agency</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>5297</th>
+      <td>06/07/23</td>
+      <td>18:00</td>
+      <td>420950025</td>
+      <td>Freemansburg</td>
+      <td>-5.0</td>
+      <td>PM2.5</td>
+      <td>UG/M3</td>
+      <td>452.7</td>
+      <td>Pennsylvania Dept. of Environmental Protection</td>
+    </tr>
+    <tr>
+      <th>4583</th>
+      <td>06/07/23</td>
+      <td>18:00</td>
+      <td>360810124</td>
+      <td>Queens</td>
+      <td>-5.0</td>
+      <td>PM2.5</td>
+      <td>UG/M3</td>
+      <td>412.0</td>
+      <td>New York Dept. of Environmental Conservation</td>
+    </tr>
+    <tr>
+      <th>4591</th>
+      <td>06/07/23</td>
+      <td>18:00</td>
+      <td>361010003</td>
+      <td>Pinnacle State Park</td>
+      <td>-5.0</td>
+      <td>PM2.5</td>
+      <td>UG/M3</td>
+      <td>390.8</td>
+      <td>New York Dept. of Environmental Conservation</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">nlargest</span></code> is a shortcut for “sort and take the top N”. For a DataFrame, you say how many rows and which column to rank by. There is an <code class="docutils literal notranslate"><span class="pre">nsmallest</span></code> too.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pm</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s1">'value'</span><span class="p">)[[</span><span class="s1">'site'</span><span class="p">,</span> <span class="s1">'value'</span><span class="p">,</span> <span class="s1">'agency'</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>site</th>
+      <th>value</th>
+      <th>agency</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>5297</th>
+      <td>Freemansburg</td>
+      <td>452.7</td>
+      <td>Pennsylvania Dept. of Environmental Protection</td>
+    </tr>
+    <tr>
+      <th>4583</th>
+      <td>Queens</td>
+      <td>412.0</td>
+      <td>New York Dept. of Environmental Conservation</td>
+    </tr>
+    <tr>
+      <th>4591</th>
+      <td>Pinnacle State Park</td>
+      <td>390.8</td>
+      <td>New York Dept. of Environmental Conservation</td>
+    </tr>
+    <tr>
+      <th>5281</th>
+      <td>Allentown</td>
+      <td>378.9</td>
+      <td>Pennsylvania Dept. of Environmental Protection</td>
+    </tr>
+    <tr>
+      <th>4569</th>
+      <td>Bklyn - PS 314</td>
+      <td>374.4</td>
+      <td>New York Dept. of Environmental Conservation</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="working-with-text">
+<h3>Working with text<a class="headerlink" href="#working-with-text" title="Link to this heading">#</a></h3>
+<p>Columns of text have a set of string methods under <code class="docutils literal notranslate"><span class="pre">.str</span></code>. They do to every row what the ordinary Python string methods do to one string.</p>
+<p><code class="docutils literal notranslate"><span class="pre">str.contains</span></code> tests each row, and gives a boolean Series that can be used to pick out rows.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ny</span> <span class="o">=</span> <span class="n">pm</span><span class="p">[</span><span class="n">pm</span><span class="o">.</span><span class="n">agency</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s1">'New York'</span><span class="p">)]</span>
+<span class="n">ny</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s1">'value'</span><span class="p">)[[</span><span class="s1">'site'</span><span class="p">,</span> <span class="s1">'value'</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>site</th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>4583</th>
+      <td>Queens</td>
+      <td>412.0</td>
+    </tr>
+    <tr>
+      <th>4591</th>
+      <td>Pinnacle State Park</td>
+      <td>390.8</td>
+    </tr>
+    <tr>
+      <th>4569</th>
+      <td>Bklyn - PS 314</td>
+      <td>374.4</td>
+    </tr>
+    <tr>
+      <th>4556</th>
+      <td>Bronx - IS52</td>
+      <td>358.3</td>
+    </tr>
+    <tr>
+      <th>4570</th>
+      <td>Bklyn - PS274</td>
+      <td>355.6</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">str.split</span></code> cuts each string into a list of pieces, and a second <code class="docutils literal notranslate"><span class="pre">.str</span></code> picks one piece out of each list: <code class="docutils literal notranslate"><span class="pre">.str[0]</span></code> is the first piece and <code class="docutils literal notranslate"><span class="pre">.str[-1]</span></code> the last. Many of the agency names look like “New York Dept. of Environmental Conservation”. Splitting at <code class="docutils literal notranslate"><span class="pre">'</span> <span class="pre">Dept'</span></code> and keeping the first piece leaves the state, which we store as a new column. (A name with no <code class="docutils literal notranslate"><span class="pre">'</span> <span class="pre">Dept'</span></code> in it is left whole.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pm</span><span class="p">[</span><span class="s1">'state'</span><span class="p">]</span> <span class="o">=</span> <span class="n">pm</span><span class="o">.</span><span class="n">agency</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">' Dept'</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">pm</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s1">'value'</span><span class="p">)[[</span><span class="s1">'site'</span><span class="p">,</span> <span class="s1">'agency'</span><span class="p">,</span> <span class="s1">'state'</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>site</th>
+      <th>agency</th>
+      <th>state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>5297</th>
+      <td>Freemansburg</td>
+      <td>Pennsylvania Dept. of Environmental Protection</td>
+      <td>Pennsylvania</td>
+    </tr>
+    <tr>
+      <th>4583</th>
+      <td>Queens</td>
+      <td>New York Dept. of Environmental Conservation</td>
+      <td>New York</td>
+    </tr>
+    <tr>
+      <th>4591</th>
+      <td>Pinnacle State Park</td>
+      <td>New York Dept. of Environmental Conservation</td>
+      <td>New York</td>
+    </tr>
+    <tr>
+      <th>5281</th>
+      <td>Allentown</td>
+      <td>Pennsylvania Dept. of Environmental Protection</td>
+      <td>Pennsylvania</td>
+    </tr>
+    <tr>
+      <th>4569</th>
+      <td>Bklyn - PS 314</td>
+      <td>New York Dept. of Environmental Conservation</td>
+      <td>New York</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="histograms">
+<h3>Histograms<a class="headerlink" href="#histograms" title="Link to this heading">#</a></h3>
+<p>A histogram shows how the values of one column are spread out.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pm</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: &gt;
+</pre></div>
+</div>
+<img alt="../../_images/58a8ac5983ea7a4715478332c2c2cbcd08ac688811f971573939fd7d8bc35af1.png" src="../../_images/58a8ac5983ea7a4715478332c2c2cbcd08ac688811f971573939fd7d8bc35af1.png" />
+</div>
+</div>
+<p>Nearly all the monitors are in the first few bars, and the monitors in the smoke are too few to see. A logarithmic axis fixes that. Here are both versions side by side; <code class="docutils literal notranslate"><span class="pre">ax=</span></code> says which panel to draw in.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">ncols</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="n">pm</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'PM2.5 (µg/m³)'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'number of monitors'</span><span class="p">)</span>
+
+<span class="n">pm</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">log</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'PM2.5 (µg/m³)'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'logarithmic y axis'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'logarithmic y axis')
+</pre></div>
+</div>
+<img alt="../../_images/450151711bd6137b5bbb9f2410d4fea3106117473945b61d5d6f8f92ab58a449.png" src="../../_images/450151711bd6137b5bbb9f2410d4fea3106117473945b61d5d6f8f92ab58a449.png" />
+</div>
+</div>
 <p>Next time we will dig deeper into resampling, rolling means, and grouping operations (groupby).</p>
 </section>
 </section>
@@ -4019,6 +4681,14 @@ Name: 2017-08-07 00:00:00, dtype: object
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-statistics">Quick Statistics</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-values">Plotting Values</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resampling">Resampling</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-second-example-air-quality-monitors">A Second Example: Air Quality Monitors</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#counting">Counting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#more-than-one-condition">More than one condition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting-and-the-top-n">Sorting and the top N</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-text">Working with text</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#histograms">Histograms</a></li>
 </ul>
 </li>
 </ul>

@@ -541,7 +541,9 @@
 <p>The cell below uses pandas to download the data and populate a bunch of numpy arrays (<code class="docutils literal notranslate"><span class="pre">t_daily_min</span></code>, <code class="docutils literal notranslate"><span class="pre">t_daily_max</span></code>, etc.) Run the cell and then use the numpy arrays to try to re-create the plot you see.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pooch</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pooch</span>
 <span class="n">POOCH</span> <span class="o">=</span> <span class="n">pooch</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
     <span class="n">path</span><span class="o">=</span><span class="n">pooch</span><span class="o">.</span><span class="n">os_cache</span><span class="p">(</span><span class="s2">"noaa-data"</span><span class="p">),</span>
     <span class="c1"># Use the figshare DOI</span>

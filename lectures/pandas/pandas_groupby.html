@@ -522,7 +522,10 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iterating-and-selecting-groups">Iterating and selecting groups</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aggregation">Aggregation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aggregation">Aggregation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-few-more-useful-tools">A few more useful tools</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transformation">Transformation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-grouping">Time Grouping</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#calculating-anomalies">Calculating anomalies</a></li>
@@ -1830,6 +1833,277 @@ Name: mag, dtype: float64
 <img alt="../../_images/678677aa2e252d6a6a6e0692a94a4cdc8fe8b2d4801ad39046ca009251fc1eb4.png" src="../../_images/678677aa2e252d6a6a6e0692a94a4cdc8fe8b2d4801ad39046ca009251fc1eb4.png" />
 </div>
 </div>
+<section id="a-few-more-useful-tools">
+<h3>A few more useful tools<a class="headerlink" href="#a-few-more-useful-tools" title="Link to this heading">#</a></h3>
+<p><strong>Different functions for different columns.</strong> Give <code class="docutils literal notranslate"><span class="pre">aggregate</span></code> a dictionary that says what to do with each column. The function <code class="docutils literal notranslate"><span class="pre">'first'</span></code> takes the first value in each group. It is the way to carry along a column that has the same value in every row of a group, such as a name.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gb</span><span class="o">.</span><span class="n">aggregate</span><span class="p">({</span><span class="s1">'mag'</span><span class="p">:</span> <span class="s1">'max'</span><span class="p">,</span> <span class="s1">'depth'</span><span class="p">:</span> <span class="s1">'mean'</span><span class="p">,</span> <span class="s1">'time'</span><span class="p">:</span> <span class="s1">'first'</span><span class="p">})</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>mag</th>
+      <th>depth</th>
+      <th>time</th>
+    </tr>
+    <tr>
+      <th>country</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>6.9</td>
+      <td>34.844970</td>
+      <td>2014-01-25 16:10:38.760</td>
+    </tr>
+    <tr>
+      <th>Afghanistan</th>
+      <td>5.6</td>
+      <td>146.416148</td>
+      <td>2014-01-24 18:22:42.800</td>
+    </tr>
+    <tr>
+      <th>Alaska</th>
+      <td>7.9</td>
+      <td>62.058990</td>
+      <td>2014-01-31 22:19:44.330</td>
+    </tr>
+    <tr>
+      <th>Albania</th>
+      <td>5.0</td>
+      <td>14.544167</td>
+      <td>2014-01-20 14:40:49.430</td>
+    </tr>
+    <tr>
+      <th>Algeria</th>
+      <td>5.5</td>
+      <td>12.519167</td>
+      <td>2014-02-22 19:30:34.450</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><strong>Counting different values.</strong> <code class="docutils literal notranslate"><span class="pre">nunique</span></code> counts how many <em>different</em> values there are, where <code class="docutils literal notranslate"><span class="pre">count</span></code> counts rows. Several kinds of magnitude are in use (the <code class="docutils literal notranslate"><span class="pre">magType</span></code> column). How many kinds were reported in each country?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gb</span><span class="o">.</span><span class="n">magType</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>country
+California     7
+Chile          6
+Mexico         6
+New Zealand    6
+Afghanistan    5
+Name: magType, dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+<p>It works without groupby too. How many countries are in the table?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">country</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>262
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Grouping by part of a date.</strong> Here <code class="docutils literal notranslate"><span class="pre">time</span></code> is an ordinary column, not the index. The parts of a datetime column (year, month, day, hour) are under <code class="docutils literal notranslate"><span class="pre">.dt</span></code>. You can group by the result directly: this is the number of earthquakes in each month of 2014.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">month</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>id
+usc000mqlp    1
+usc000mqln    1
+usc000mqls    1
+usc000mf1x    1
+usc000mqlm    1
+Name: time, dtype: int32
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">month</span><span class="p">)</span><span class="o">.</span><span class="n">mag</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>time
+1     1246
+2     1076
+3     1297
+4     1904
+5     1360
+6     1527
+7     1375
+8     1297
+9     1157
+10    1410
+11    1535
+12    1187
+Name: mag, dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Renaming columns.</strong> <code class="docutils literal notranslate"><span class="pre">rename</span></code> takes a dictionary of old and new names and returns a new DataFrame. (We do not keep the result here, so <code class="docutils literal notranslate"><span class="pre">df</span></code> is unchanged.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s1">'mag'</span><span class="p">:</span> <span class="s1">'magnitude'</span><span class="p">,</span> <span class="s1">'time'</span><span class="p">:</span> <span class="s1">'date_time'</span><span class="p">})</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>date_time</th>
+      <th>latitude</th>
+      <th>longitude</th>
+      <th>depth</th>
+      <th>magnitude</th>
+      <th>magType</th>
+      <th>nst</th>
+      <th>gap</th>
+      <th>dmin</th>
+      <th>rms</th>
+      <th>net</th>
+      <th>updated</th>
+      <th>place</th>
+      <th>type</th>
+      <th>country</th>
+    </tr>
+    <tr>
+      <th>id</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>usc000mqlp</th>
+      <td>2014-01-31 23:08:03.660</td>
+      <td>-4.9758</td>
+      <td>153.9466</td>
+      <td>110.18</td>
+      <td>4.2</td>
+      <td>mb</td>
+      <td>NaN</td>
+      <td>98.0</td>
+      <td>1.940</td>
+      <td>0.61</td>
+      <td>us</td>
+      <td>2014-04-08T01:43:19.000Z</td>
+      <td>115km ESE of Taron, Papua New Guinea</td>
+      <td>earthquake</td>
+      <td>Papua New Guinea</td>
+    </tr>
+    <tr>
+      <th>usc000mqln</th>
+      <td>2014-01-31 22:54:32.970</td>
+      <td>-28.1775</td>
+      <td>-177.9058</td>
+      <td>95.84</td>
+      <td>4.3</td>
+      <td>mb</td>
+      <td>NaN</td>
+      <td>104.0</td>
+      <td>1.063</td>
+      <td>1.14</td>
+      <td>us</td>
+      <td>2014-04-08T01:43:19.000Z</td>
+      <td>120km N of Raoul Island, New Zealand</td>
+      <td>earthquake</td>
+      <td>New Zealand</td>
+    </tr>
+    <tr>
+      <th>usc000mqls</th>
+      <td>2014-01-31 22:49:49.740</td>
+      <td>-23.1192</td>
+      <td>179.1174</td>
+      <td>528.34</td>
+      <td>4.4</td>
+      <td>mb</td>
+      <td>NaN</td>
+      <td>80.0</td>
+      <td>5.439</td>
+      <td>0.95</td>
+      <td>us</td>
+      <td>2014-04-08T01:43:19.000Z</td>
+      <td>South of the Fiji Islands</td>
+      <td>earthquake</td>
+      <td>South of the Fiji Islands</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
 </section>
 <section id="transformation">
 <h2>Transformation<a class="headerlink" href="#transformation" title="Link to this heading">#</a></h2>
@@ -1865,20 +2139,20 @@ Name: mag, dtype: float64
 <p>To get started, let’s load the timeseries data we already explored in past lessons.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">urllib</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">urllib.request</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
-<span class="n">header_url</span> <span class="o">=</span> <span class="s1">'ftp://ftp.ncdc.noaa.gov/pub/data/uscrn/products/daily01/HEADERS.txt'</span>
+<span class="n">header_url</span> <span class="o">=</span> <span class="s1">'https://www.ncei.noaa.gov/pub/data/uscrn/products/daily01/HEADERS.txt'</span>
 <span class="k">with</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">header_url</span><span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">)</span>
 <span class="n">lines</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
 <span class="n">headers</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">' '</span><span class="p">)</span>
 
-<span class="n">ftp_base</span> <span class="o">=</span> <span class="s1">'ftp://ftp.ncdc.noaa.gov/pub/data/uscrn/products/daily01/'</span>
+<span class="n">base_url</span> <span class="o">=</span> <span class="s1">'https://www.ncei.noaa.gov/pub/data/uscrn/products/daily01/'</span>
 <span class="n">dframes</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">year</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2016</span><span class="p">,</span> <span class="mi">2019</span><span class="p">):</span>
     <span class="n">data_url</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s1">/CRND0103-</span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s1">-NY_Millbrook_3_W.txt'</span>               
-    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ftp_base</span> <span class="o">+</span> <span class="n">data_url</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">base_url</span> <span class="o">+</span> <span class="n">data_url</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
                      <span class="n">names</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'\s+'</span><span class="p">,</span>
                      <span class="n">na_values</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">9999.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">99.0</span><span class="p">])</span>
     <span class="n">dframes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
@@ -2602,15 +2876,11 @@ Name: mag, dtype: float64
 <p>Below we resample the dataset by taking the mean over each month.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">'M'</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">numeric_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="s1">'T_DAILY_MEAN'</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">'MS'</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">numeric_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="s1">'T_DAILY_MEAN'</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/4129696654.py:1: FutureWarning: 'M' is deprecated and will be removed in a future version, please use 'ME' instead.
-  df.resample('M').mean(numeric_only=True).plot(y='T_DAILY_MEAN', marker='o')
-</pre></div>
-</div>
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='LST_DATE'&gt;
 </pre></div>
 </div>
@@ -2620,15 +2890,11 @@ Name: mag, dtype: float64
 <p>Just like with <code class="docutils literal notranslate"><span class="pre">groupby</span></code>, we can apply any aggregation function to our <code class="docutils literal notranslate"><span class="pre">resample</span></code> operation.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">'M'</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">numeric_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="s1">'T_DAILY_MAX'</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">'MS'</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">numeric_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="s1">'T_DAILY_MAX'</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/d3/z1hh03l929gdlgfh23vm9h0c0000gp/T/ipykernel_39243/2256691261.py:1: FutureWarning: 'M' is deprecated and will be removed in a future version, please use 'ME' instead.
-  df.resample('M').max(numeric_only=True).plot(y='T_DAILY_MAX', marker='o')
-</pre></div>
-</div>
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='LST_DATE'&gt;
 </pre></div>
 </div>
@@ -2730,7 +2996,10 @@ Name: mag, dtype: float64
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iterating-and-selecting-groups">Iterating and selecting groups</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aggregation">Aggregation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aggregation">Aggregation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-few-more-useful-tools">A few more useful tools</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transformation">Transformation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-grouping">Time Grouping</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#calculating-anomalies">Calculating anomalies</a></li>

@@ -552,6 +552,11 @@
 <h2>Part 1: Climate indices from CMIP6<a class="headerlink" href="#part-1-climate-indices-from-cmip6" title="Link to this heading">#</a></h2>
 <p>Using the CMIP6 data access workflow from the <a class="reference internal" href="../lectures/models/cmip.html"><span class="std std-doc">CMIP6 lecture</span></a>, pick a single model and the <code class="docutils literal notranslate"><span class="pre">historical</span></code> and <code class="docutils literal notranslate"><span class="pre">ssp585</span></code> experiments.</p>
 <p>Start with your imports and load the data.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The indices below are counted from <strong>daily</strong> data, so search with <code class="docutils literal notranslate"><span class="pre">table_id='day'</span></code>. You need daily minimum temperature (<code class="docutils literal notranslate"><span class="pre">tasmin</span></code>) for tropical nights and daily mean temperature (<code class="docutils literal notranslate"><span class="pre">tas</span></code>) for growing degree days. Not every model has both for both experiments: MPI-ESM1-2-LR, CanESM5 and MIROC6 do (member <code class="docutils literal notranslate"><span class="pre">r1i1p1f1</span></code>), and CESM2 does not. The lecture shows how to list the models that do.</p>
+<p>Daily data are large. Select the two periods you need (1980–2010 and 2070–2100) before you call <code class="docutils literal notranslate"><span class="pre">.load()</span></code>.</p>
+</div>
 <section id="compute-two-climate-indices">
 <h3>1.1 Compute two climate indices<a class="headerlink" href="#compute-two-climate-indices" title="Link to this heading">#</a></h3>
 <p>For both experiments, compute:</p>

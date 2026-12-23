@@ -534,7 +534,14 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weighted-reductions">Weighted Reductions</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-data-from-netcdf-files">Loading Data from netCDF Files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-data-from-netcdf-files">Loading Data from netCDF Files</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#looking-through-a-dataset">Looking through a Dataset</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparisons-and-where">Comparisons and <code class="docutils literal notranslate"><span class="pre">where</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#counting-with-sum">Counting with <code class="docutils literal notranslate"><span class="pre">sum</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an-area-weighted-global-mean">An area-weighted global mean</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cumsum-and-ones-like"><code class="docutils literal notranslate"><span class="pre">cumsum</span></code> and <code class="docutils literal notranslate"><span class="pre">ones_like</span></code></a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -11443,7 +11450,7 @@ Coordinates:
 <p>The ability to combine many smaller arrays into a single big Dataset is one of the main advantages of Xarray.
 To take advantage of this, we need to learn two operations that help us combine data:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">xr.contact</span></code>: to concatenate multiple arrays into one bigger array along their dimensions</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">xr.concat</span></code>: to concatenate multiple arrays into one bigger array along their dimensions</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">xr.merge</span></code>: to combine multiple different arrays into a dataset</p></li>
 </ul>
 <p>First let’s look at concat. Let’s re-combine the subsetted data from the previous step.</p>
@@ -16648,57 +16655,12 @@ We could imagine creating a weight array exponentially proportional to pressure 
 <p>Below we download and load some the NASA <a class="reference external" href="https://data.giss.nasa.gov/gistemp/">GISSTemp</a> global temperature anomaly dataset.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gistemp_file</span> <span class="o">=</span> <span class="n">pooch</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># NASA updates this file every month, so we do not check it against a fixed hash</span>
+<span class="n">gistemp_file</span> <span class="o">=</span> <span class="n">pooch</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span>
     <span class="s1">'https://data.giss.nasa.gov/pub/gistemp/gistemp1200_GHCNv4_ERSSTv5.nc.gz'</span><span class="p">,</span>
-    <span class="n">known_hash</span><span class="o">=</span><span class="s1">'52e5c2d0b601ccb5188301ca5247b0563c0000dc6086dffa8489e555a109f3d0'</span><span class="p">,</span>
+    <span class="n">known_hash</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">processor</span><span class="o">=</span><span class="n">pooch</span><span class="o">.</span><span class="n">Decompress</span><span class="p">(),</span>
 <span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Downloading data from 'https://data.giss.nasa.gov/pub/gistemp/gistemp1200_GHCNv4_ERSSTv5.nc.gz' to file '/Users/danielmw/Library/Caches/pooch/d87657ed105a8945c211515b79b884c2-gistemp1200_GHCNv4_ERSSTv5.nc.gz'.
-</pre></div>
-</div>
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">ValueError</span><span class="g g-Whitespace">                                </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">53</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">gistemp_file</span> <span class="o">=</span> <span class="n">pooch</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span>
-<span class="g g-Whitespace">      </span><span class="mi">2</span>     <span class="s1">'https://data.giss.nasa.gov/pub/gistemp/gistemp1200_GHCNv4_ERSSTv5.nc.gz'</span><span class="p">,</span>
-<span class="g g-Whitespace">      </span><span class="mi">3</span>     <span class="n">known_hash</span><span class="o">=</span><span class="s1">'52e5c2d0b601ccb5188301ca5247b0563c0000dc6086dffa8489e555a109f3d0'</span><span class="p">,</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span>     <span class="n">processor</span><span class="o">=</span><span class="n">pooch</span><span class="o">.</span><span class="n">Decompress</span><span class="p">(),</span>
-<span class="g g-Whitespace">      </span><span class="mi">5</span> <span class="p">)</span>
-
-<span class="nn">File /opt/anaconda3/lib/python3.13/site-packages/pooch/core.py:242,</span> in <span class="ni">retrieve</span><span class="nt">(url, known_hash, fname, path, processor, downloader, progressbar)</span>
-<span class="g g-Whitespace">    </span><span class="mi">239</span> <span class="k">if</span> <span class="n">downloader</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<span class="g g-Whitespace">    </span><span class="mi">240</span>     <span class="n">downloader</span> <span class="o">=</span> <span class="n">choose_downloader</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">progressbar</span><span class="o">=</span><span class="n">progressbar</span><span class="p">)</span>
-<span class="ne">--&gt; </span><span class="mi">242</span> <span class="n">stream_download</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">full_path</span><span class="p">,</span> <span class="n">known_hash</span><span class="p">,</span> <span class="n">downloader</span><span class="p">,</span> <span class="n">pooch</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">244</span> <span class="k">if</span> <span class="n">known_hash</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<span class="g g-Whitespace">    </span><span class="mi">245</span>     <span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">246</span>         <span class="s2">"SHA256 hash of downloaded file: </span><span class="si">%s</span><span class="se">\n</span><span class="s2">"</span>
-<span class="g g-Whitespace">    </span><span class="mi">247</span>         <span class="s2">"Use this value as the 'known_hash' argument of 'pooch.retrieve'"</span>
-   <span class="p">(</span><span class="o">...</span><span class="p">)</span>    <span class="mi">250</span>         <span class="n">file_hash</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">full_path</span><span class="p">)),</span>
-<span class="g g-Whitespace">    </span><span class="mi">251</span>     <span class="p">)</span>
-
-<span class="nn">File /opt/anaconda3/lib/python3.13/site-packages/pooch/core.py:824,</span> in <span class="ni">stream_download</span><span class="nt">(url, fname, known_hash, downloader, pooch, retry_if_failed)</span>
-<span class="g g-Whitespace">    </span><span class="mi">822</span> <span class="k">with</span> <span class="n">temporary_file</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">fname</span><span class="o">.</span><span class="n">parent</span><span class="p">))</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
-<span class="g g-Whitespace">    </span><span class="mi">823</span>     <span class="n">downloader</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">tmp</span><span class="p">,</span> <span class="n">pooch</span><span class="p">)</span>
-<span class="ne">--&gt; </span><span class="mi">824</span>     <span class="n">hash_matches</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="n">known_hash</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">fname</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
-<span class="g g-Whitespace">    </span><span class="mi">825</span>     <span class="n">shutil</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">fname</span><span class="p">))</span>
-<span class="g g-Whitespace">    </span><span class="mi">826</span> <span class="k">break</span>
-
-<span class="nn">File /opt/anaconda3/lib/python3.13/site-packages/pooch/hashes.py:182,</span> in <span class="ni">hash_matches</span><span class="nt">(fname, known_hash, strict, source)</span>
-<span class="g g-Whitespace">    </span><span class="mi">180</span>     <span class="k">if</span> <span class="n">source</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<span class="g g-Whitespace">    </span><span class="mi">181</span>         <span class="n">source</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
-<span class="ne">--&gt; </span><span class="mi">182</span>     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">183</span>         <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">algorithm</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2"> hash of downloaded file (</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">) does not match"</span>
-<span class="g g-Whitespace">    </span><span class="mi">184</span>         <span class="sa">f</span><span class="s2">" the known hash: expected </span><span class="si">{</span><span class="n">known_hash</span><span class="si">}</span><span class="s2"> but got </span><span class="si">{</span><span class="n">new_hash</span><span class="si">}</span><span class="s2">. Deleted"</span>
-<span class="g g-Whitespace">    </span><span class="mi">185</span>         <span class="s2">" download for safety. The downloaded file may have been corrupted or"</span>
-<span class="g g-Whitespace">    </span><span class="mi">186</span>         <span class="s2">" the known hash may be outdated."</span>
-<span class="g g-Whitespace">    </span><span class="mi">187</span>     <span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">188</span> <span class="k">return</span> <span class="n">matches</span>
-
-<span class="ne">ValueError</span>: SHA256 hash of downloaded file (d87657ed105a8945c211515b79b884c2-gistemp1200_GHCNv4_ERSSTv5.nc.gz) does not match the known hash: expected 52e5c2d0b601ccb5188301ca5247b0563c0000dc6086dffa8489e555a109f3d0 but got 2e703cd87cabfb35e3ccc01c7090019aa472c19d5536e51b321602542410bc0d. Deleted download for safety. The downloaded file may have been corrupted or the known hash may be outdated.
 </pre></div>
 </div>
 </div>
@@ -17167,6 +17129,150 @@ Attributes:
 <img alt="../../_images/da158dde5fb8f4c6c67010eb28997902b46655db50b3546e872fdddee34ccd28.png" src="../../_images/da158dde5fb8f4c6c67010eb28997902b46655db50b3546e872fdddee34ccd28.png" />
 </div>
 </div>
+<section id="looking-through-a-dataset">
+<h3>Looking through a Dataset<a class="headerlink" href="#looking-through-a-dataset" title="Link to this heading">#</a></h3>
+<p>A Dataset behaves like a dictionary of its variables, so you can loop over them. The metadata of each variable are in its <code class="docutils literal notranslate"><span class="pre">attrs</span></code>, which is an ordinary dictionary.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">ds</span><span class="o">.</span><span class="n">data_vars</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">ds</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>time_bnds {}
+tempanomaly {'long_name': 'Surface temperature anomaly', 'units': 'K', 'cell_methods': 'time: mean'}
+</pre></div>
+</div>
+</div>
+</div>
+<p>To line the output up in columns, give a width inside the f-string. <code class="docutils literal notranslate"><span class="pre">{name:&gt;15}</span></code> means “at least 15 characters wide, pushed to the right”.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">ds</span><span class="o">.</span><span class="n">data_vars</span><span class="p">:</span>
+    <span class="n">units</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'units'</span><span class="p">,</span> <span class="s1">'none'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s1">&gt;15</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="n">units</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>      time_bnds: none
+    tempanomaly: K
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="comparisons-and-where">
+<h3>Comparisons and <code class="docutils literal notranslate"><span class="pre">where</span></code><a class="headerlink" href="#comparisons-and-where" title="Link to this heading">#</a></h3>
+<p>Comparing a DataArray with a number gives a DataArray of <code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">False</span></code>.
+<code class="docutils literal notranslate"><span class="pre">where</span></code> uses one of these as a mask: it keeps the values where the condition is true and replaces the rest with NaN.
+Here are the places that were more than 2 degrees warmer than usual in the latest month.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">latest</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">tempanomaly</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">time</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">latest</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">latest</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.collections.QuadMesh at 0x15b778290&gt;
+</pre></div>
+</div>
+<img alt="../../_images/776ebc2fc8bade2a1300cb7a86956a465c0fc70cbe180cfb5934fd283cc6b779.png" src="../../_images/776ebc2fc8bade2a1300cb7a86956a465c0fc70cbe180cfb5934fd283cc6b779.png" />
+</div>
+</div>
+</section>
+<section id="counting-with-sum">
+<h3>Counting with <code class="docutils literal notranslate"><span class="pre">sum</span></code><a class="headerlink" href="#counting-with-sum" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">sum</span></code> works like <code class="docutils literal notranslate"><span class="pre">mean</span></code>. It is handy with booleans, because <code class="docutils literal notranslate"><span class="pre">True</span></code> counts as 1 and <code class="docutils literal notranslate"><span class="pre">False</span></code> as 0, so summing a condition counts how many times it is true.</p>
+<p><code class="docutils literal notranslate"><span class="pre">notnull()</span></code> is true wherever there is a value and false where data is missing. Summing it over latitude and longitude counts the grid boxes that have data in each month. The record starts with large gaps.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">has_data</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">tempanomaly</span><span class="o">.</span><span class="n">notnull</span><span class="p">()</span>
+<span class="n">has_data</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="p">(</span><span class="s1">'lat'</span><span class="p">,</span> <span class="s1">'lon'</span><span class="p">))</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'grid boxes with data (out of 16200)'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0, 0.5, 'grid boxes with data (out of 16200)')
+</pre></div>
+</div>
+<img alt="../../_images/843e1d7721a8eb005b43b16d544b3a42830cc5cae9505c46ba91790efabf3cc5.png" src="../../_images/843e1d7721a8eb005b43b16d544b3a42830cc5cae9505c46ba91790efabf3cc5.png" />
+</div>
+</div>
+</section>
+<section id="an-area-weighted-global-mean">
+<h3>An area-weighted global mean<a class="headerlink" href="#an-area-weighted-global-mean" title="Link to this heading">#</a></h3>
+<p>The global mean above treated every grid box the same. But the boxes are 2° by 2°, and a 2° box near the poles is much smaller than one at the equator. The area of a box is proportional to the cosine of its latitude, so that is the weight to use. (<code class="docutils literal notranslate"><span class="pre">np.cos</span></code> wants radians, hence <code class="docutils literal notranslate"><span class="pre">np.deg2rad</span></code>.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">lat</span><span class="p">))</span>
+<span class="n">weights</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'weight'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0, 0.5, 'weight')
+</pre></div>
+</div>
+<img alt="../../_images/8399626232262f443a6631ac56ab9cb243bf550a648a2a9217e18c70923bc6f3.png" src="../../_images/8399626232262f443a6631ac56ab9cb243bf550a648a2a9217e18c70923bc6f3.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">recent</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">tempanomaly</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="s1">'2015'</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+
+<span class="n">recent</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="p">(</span><span class="s1">'lon'</span><span class="p">,</span> <span class="s1">'lat'</span><span class="p">))</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s1">'unweighted'</span><span class="p">)</span>
+<span class="n">recent</span><span class="o">.</span><span class="n">weighted</span><span class="p">(</span><span class="n">weights</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="p">(</span><span class="s1">'lon'</span><span class="p">,</span> <span class="s1">'lat'</span><span class="p">))</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s1">'weighted by area'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.legend.Legend at 0x1749a5370&gt;
+</pre></div>
+</div>
+<img alt="../../_images/b8da565e558a77a4b464b5968f11fbdcddd4268763cd6a909c855552c39d1cba.png" src="../../_images/b8da565e558a77a4b464b5968f11fbdcddd4268763cd6a909c855552c39d1cba.png" />
+</div>
+</div>
+<p>The unweighted mean is too warm. It gives too much say to the Arctic, which is warming faster than the rest of the planet.</p>
+</section>
+<section id="cumsum-and-ones-like">
+<h3><code class="docutils literal notranslate"><span class="pre">cumsum</span></code> and <code class="docutils literal notranslate"><span class="pre">ones_like</span></code><a class="headerlink" href="#cumsum-and-ones-like" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">cumsum</span></code> is a running total along a dimension. The running total of the weights from south to north, divided by their total, is the fraction of the Earth’s surface that lies south of each latitude.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fraction</span> <span class="o">=</span> <span class="n">weights</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="s1">'lat'</span><span class="p">)</span> <span class="o">/</span> <span class="n">weights</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">fraction</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'fraction of the surface south of this latitude'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/e57bf75921c02fd570aace64f1108048f90c881613c135602ee54e030f453dd6.png" src="../../_images/e57bf75921c02fd570aace64f1108048f90c881613c135602ee54e030f453dd6.png" />
+</div>
+</div>
+<p>Half of the Earth’s surface is between 30°S and 30°N.</p>
+<p><code class="docutils literal notranslate"><span class="pre">xr.ones_like</span></code> makes an array full of ones with the same shape and coordinates as another array. Multiplying it by <code class="docutils literal notranslate"><span class="pre">weights</span></code> spreads the weights across every longitude, by broadcasting. This is a quick way to build a map of something that depends only on latitude.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">weights_2d</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">latest</span><span class="p">)</span> <span class="o">*</span> <span class="n">weights</span>
+<span class="n">weights_2d</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">cbar_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">'label'</span><span class="p">:</span> <span class="s1">'weight'</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.collections.QuadMesh at 0x161c4df70&gt;
+</pre></div>
+</div>
+<img alt="../../_images/7c43968e3567d339905e4c5866f5b85c980d4e7575dbd510b6fddbbb4cc1f097.png" src="../../_images/7c43968e3567d339905e4c5866f5b85c980d4e7575dbd510b6fddbbb4cc1f097.png" />
+</div>
+</div>
+</section>
 </section>
 </section>
 
@@ -17255,7 +17361,14 @@ Attributes:
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weighted-reductions">Weighted Reductions</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-data-from-netcdf-files">Loading Data from netCDF Files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-data-from-netcdf-files">Loading Data from netCDF Files</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#looking-through-a-dataset">Looking through a Dataset</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparisons-and-where">Comparisons and <code class="docutils literal notranslate"><span class="pre">where</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#counting-with-sum">Counting with <code class="docutils literal notranslate"><span class="pre">sum</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an-area-weighted-global-mean">An area-weighted global mean</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cumsum-and-ones-like"><code class="docutils literal notranslate"><span class="pre">cumsum</span></code> and <code class="docutils literal notranslate"><span class="pre">ones_like</span></code></a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
