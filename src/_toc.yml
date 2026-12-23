@@ -14,10 +14,10 @@ parts:
 - caption: The Interactive Computing Environment
   chapters:
   - file: lectures/environment/intro_to_jupyterlab
-  - file: lectures/environment/intro_to_git
-  - file: assignments/files_markdown_git
   - file: lectures/environment/intro_to_unix
   - file: assignments/intro_unix
+  - file: lectures/environment/intro_to_git
+  - file: assignments/files_markdown_git
 #  - file: lectures/environment/python_environments
 #  - file: lectures/environment/binder
   - file: lectures/data
