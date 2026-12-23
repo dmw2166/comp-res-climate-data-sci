@@ -7085,26 +7085,7 @@ This happens to work because <code class="docutils literal notranslate"><span cl
 <p>We can plot a satellite image easily on a map if we know its extent</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span><span class="w"> </span>wget<span class="w"> </span>https://lance-modis.eosdis.nasa.gov/imagery/gallery/2012270-0926/Miriam.A2012270.2050.2km.jpg
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>--2021-11-16 13:35:33--  https://lance-modis.eosdis.nasa.gov/imagery/gallery/2012270-0926/Miriam.A2012270.2050.2km.jpg
-Resolving lance-modis.eosdis.nasa.gov (lance-modis.eosdis.nasa.gov)... 198.118.194.28, 2001:4d0:241a:40c0::28
-Connecting to lance-modis.eosdis.nasa.gov (lance-modis.eosdis.nasa.gov)|198.118.194.28|:443... connected.
-HTTP request sent, awaiting response... 301 Moved Permanently
-Location: https://lance.modaps.eosdis.nasa.gov/imagery/gallery/2012270-0926/Miriam.A2012270.2050.2km.jpg [following]
---2021-11-16 13:35:33--  https://lance.modaps.eosdis.nasa.gov/imagery/gallery/2012270-0926/Miriam.A2012270.2050.2km.jpg
-Resolving lance.modaps.eosdis.nasa.gov (lance.modaps.eosdis.nasa.gov)... 198.118.194.28, 2001:4d0:241a:40c0::28
-Connecting to lance.modaps.eosdis.nasa.gov (lance.modaps.eosdis.nasa.gov)|198.118.194.28|:443... connected.
-HTTP request sent, awaiting response... 200 OK
-Length: 256220 (250K) [image/jpeg]
-Saving to: ‘Miriam.A2012270.2050.2km.jpg’
-
-Miriam.A2012270.205 100%[===================&gt;] 250.21K  --.-KB/s    in 0.1s    
-
-2021-11-16 13:35:34 (1.94 MB/s) - ‘Miriam.A2012270.2050.2km.jpg’ saved [256220/256220]
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span><span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>-O<span class="w"> </span>https://raw.githubusercontent.com/SciTools/cartopy/main/lib/cartopy/data/raster/sample/Miriam.A2012270.2050.2km.jpg
 </pre></div>
 </div>
 </div>

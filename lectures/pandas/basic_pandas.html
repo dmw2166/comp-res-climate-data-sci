@@ -1450,7 +1450,7 @@ Name: temperature, dtype: int64
 <p>We often want to modify values in a dataframe based on some rule. To modify values, we need to use <code class="docutils literal notranslate"><span class="pre">.loc</span></code> or <code class="docutils literal notranslate"><span class="pre">.iloc</span></code></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s1">'Earth'</span><span class="p">,</span> <span class="s1">'mass'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">5.98</span><span class="o">+</span><span class="mi">24</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s1">'Earth'</span><span class="p">,</span> <span class="s1">'mass'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">5.98e24</span>
 <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s1">'Venus'</span><span class="p">,</span> <span class="s1">'diameter'</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
 <span class="n">df</span>
 </pre></div>
@@ -1501,7 +1501,7 @@ Name: temperature, dtype: int64
     </tr>
     <tr>
       <th>Earth</th>
-      <td>2.998000e+01</td>
+      <td>5.980000e+24</td>
       <td>12756000.0</td>
       <td>23.9</td>
       <td>5493.285577</td>
@@ -1526,7 +1526,7 @@ Name: temperature, dtype: int64
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='mass', ylabel='diameter'&gt;
 </pre></div>
 </div>
-<img alt="../../_images/92ca2e623d46a7461eddf695d8920410fbb3605b62e55b9d36ac94b0152b9806.png" src="../../_images/92ca2e623d46a7461eddf695d8920410fbb3605b62e55b9d36ac94b0152b9806.png" />
+<img alt="../../_images/3d0ca52c7b8c51cfd58b3f0cd12850f84b1bff0a243375e040a0313b4f10cefb.png" src="../../_images/3d0ca52c7b8c51cfd58b3f0cd12850f84b1bff0a243375e040a0313b4f10cefb.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -1539,7 +1539,7 @@ Name: temperature, dtype: int64
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: &gt;
 </pre></div>
 </div>
-<img alt="../../_images/fe981b676a4e7364adaecb2d9fac6b315aefe3801e8ba8f5c50cb2a92e9d7ff3.png" src="../../_images/fe981b676a4e7364adaecb2d9fac6b315aefe3801e8ba8f5c50cb2a92e9d7ff3.png" />
+<img alt="../../_images/d31341fc9df09f50cc9c8fe2956b8644ec8c1f8d17855dbe65fac37fd506eb0e.png" src="../../_images/d31341fc9df09f50cc9c8fe2956b8644ec8c1f8d17855dbe65fac37fd506eb0e.png" />
 </div>
 </div>
 </section>
@@ -1714,7 +1714,7 @@ Name: temperature, dtype: int64
 <p>Pandas failed to identify the different columns. This is because it was expecting standard CSV (comma-separated values) file. In our file, instead, the values are separated by whitespace. And not a single whilespace–the amount of whitespace between values varies. We can tell pandas this using the <code class="docutils literal notranslate"><span class="pre">sep</span></code> keyword.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">datafile</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'\s+'</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">datafile</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="sa">r</span><span class="s1">'\s+'</span><span class="p">)</span>
 <span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -1891,7 +1891,7 @@ Name: temperature, dtype: int64
 <p>If we look closely, we will see there are lots of -99 and -9999 values in the file. The <a class="reference external" href="https://www.ncei.noaa.gov/pub/data/uscrn/products/daily01/README.txt">README file</a> tells us that these are values used to represent missing data. Let’s tell this to pandas.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">datafile</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'\s+'</span><span class="p">,</span> <span class="n">na_values</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">9999.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">99.0</span><span class="p">])</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">datafile</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="sa">r</span><span class="s1">'\s+'</span><span class="p">,</span> <span class="n">na_values</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">9999.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">99.0</span><span class="p">])</span>
 <span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -2115,7 +2115,7 @@ memory usage: 80.0+ KB
 <p>One problem here is that pandas did not recognize the <code class="docutils literal notranslate"><span class="pre">LDT_DATE</span></code> column as a date. Let’s help it.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">datafile</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'\s+'</span><span class="p">,</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">datafile</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="sa">r</span><span class="s1">'\s+'</span><span class="p">,</span>
                  <span class="n">na_values</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">9999.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">99.0</span><span class="p">],</span>
                  <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
 <span class="n">df</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
