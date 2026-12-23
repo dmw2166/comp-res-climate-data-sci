@@ -45,5 +45,7 @@ Now that you know how to create a git repository, you should create your assignm
 - Create a `Readme.md` markdown file that contains your name and a link to your "resume" repo.
 - Add the file and make your first commit
 - Push your repository to GitHub
-- On GitHub, go to "settings" -> "collaborators" and add `dmw2166` and `Shweta-3001` if you haven't already done so.
+- On GitHub, go to "settings" -> "collaborators" and add the instructor and both teaching assistants, if you haven't already done so:
+    - Prof. Westervelt: `dmw2166`
+    - Teaching assistants Emily Han and Milind Kudapa: their GitHub usernames are posted on CourseWorks
 - Push new commits to this repository whenever you are ready to hand in your assignments

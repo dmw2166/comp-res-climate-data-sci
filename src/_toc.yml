@@ -4,6 +4,7 @@ parts:
 - caption: About this Book
   chapters:
   - file: schedule
+  - file: jupyterhub
   - file: projects
   - file: LICENSE
 
