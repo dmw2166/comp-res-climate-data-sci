@@ -7,16 +7,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="Homework Assignment: Data Formats and Access" />
+<meta property="og:title" content="Assignment: Data Formats and Access" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://dmw2166.github.io/assignments/data_problems.html" />
 <meta property="og:site_name" content="Project name not set" />
-<meta property="og:description" content="Overview: This assignment focuses on accessing and exploring different types of climate data. You will learn to work with various data formats and sources. Code templates are provided- your job is ..." />
+<meta property="og:description" content="In lecture we saw that climate data come in a handful of structures (tabular, array, vector, unstructured), that they are stored either as text or as binary files, and that a reproducible workflow ..." />
 <meta property="og:image" content="https://dmw2166.github.io/comp-res-climate-data-sci/_static/eeds-logo.png" />
 <meta property="og:image:alt" content="Project name not set" />
-<meta name="description" content="Overview: This assignment focuses on accessing and exploring different types of climate data. You will learn to work with various data formats and sources. Code templates are provided- your job is ..." />
+<meta name="description" content="In lecture we saw that climate data come in a handful of structures (tabular, array, vector, unstructured), that they are stored either as text or as binary files, and that a reproducible workflow ..." />
 
-    <title>Homework Assignment: Data Formats and Access &#8212; Computing and Research Methods for Climate Data Science</title>
+    <title>Assignment: Data Formats and Access &#8212; Computing and Research Methods for Climate Data Science</title>
   
   
   
@@ -231,6 +231,7 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">About this Book</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../schedule.html">Course Schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../jupyterhub.html">Course JupyterHub</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../projects.html">Final Projects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../LICENSE.html">License for this book</a></li>
 </ul>
@@ -242,7 +243,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../lectures/environment/intro_to_unix.html">Intro to Unix</a></li>
 <li class="toctree-l1"><a class="reference internal" href="intro_unix.html">Assignment: Intro to Unix</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../lectures/data.html">All About Data</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Homework Assignment: Data Formats and Access</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Assignment: Data Formats and Access</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The Core Python Language</span></p>
 <ul class="nav bd-sidenav">
@@ -378,7 +379,7 @@
       
       
       
-      <li><a href="https://github.com/dmw2166/comp-res-climate-data-sci/edit/master/src/assignments/data_problems.ipynb" target="_blank"
+      <li><a href="https://github.com/dmw2166/comp-res-climate-data-sci/edit/master/src/assignments/data_problems.md" target="_blank"
    class="btn btn-sm btn-source-edit-button dropdown-item"
    title="Suggest edit"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -425,7 +426,7 @@
       
       
       
-      <li><a href="../_sources/assignments/data_problems.ipynb" target="_blank"
+      <li><a href="../_sources/assignments/data_problems.md" target="_blank"
    class="btn btn-sm btn-download-source-button dropdown-item"
    title="Download source file"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -435,7 +436,7 @@
 <span class="btn__icon-container">
   <i class="fas fa-file"></i>
   </span>
-<span class="btn__text-container">.ipynb</span>
+<span class="btn__text-container">.md</span>
 </a>
 </li>
       
@@ -501,7 +502,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Homework Assignment: Data Formats and Access</h1>
+    <h1>Assignment: Data Formats and Access</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -511,11 +512,16 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-install-required-packages">Setup: Install Required Packages</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-working-with-json-data">Part 1: Working with JSON Data</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2-downloading-files-with-python">Part 2: Downloading Files with Python</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-3-understanding-netcdf-metadata">Part 3: Understanding NetCDF Metadata</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-hand-in">What to hand in</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#commands-you-will-need">Commands you will need</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-a-text-table-with-a-header-co2-at-mauna-loa">Part 1. A text table with a header: CO₂ at Mauna Loa</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2-one-dataset-three-formats-hurricane-sandy-at-the-battery">Part 2. One dataset, three formats: Hurricane Sandy at The Battery</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-3-a-binary-array-file-sea-surface-temperature">Part 3. A binary array file: sea surface temperature</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-4-vector-data-country-boundaries">Part 4. Vector data: country boundaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-5-looking-before-you-download-remote-metadata">Part 5. Looking before you download: remote metadata</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-6-citing-data-persistent-identifiers">Part 6. Citing data: persistent identifiers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-7-your-data-inventory">Part 7. Your data inventory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-8-make-it-reproducible-and-hand-it-in">Part 8. Make it reproducible, and hand it in</a></li>
 </ul>
             </nav>
         </div>
@@ -527,177 +533,230 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="homework-assignment-data-formats-and-access">
-<h1>Homework Assignment: Data Formats and Access<a class="headerlink" href="#homework-assignment-data-formats-and-access" title="Link to this heading">#</a></h1>
-<section id="overview">
-<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
-<p>This assignment focuses on accessing and exploring different types of climate data. You will learn to work with various data formats and sources. <strong>Code templates are provided</strong> - your job is to fill in the gaps and extend the analysis.</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="assignment-data-formats-and-access">
+<h1>Assignment: Data Formats and Access<a class="headerlink" href="#assignment-data-formats-and-access" title="Link to this heading">#</a></h1>
+<p>In lecture we saw that climate data come in a handful of structures (tabular, array, vector, unstructured), that they are stored either as text or as binary files, and that a reproducible workflow fetches its data with code instead of with clicks.</p>
+<p>In this assignment you will track down five real datasets, look inside each one, and document what you find.
+You will use only tools you already know: the Unix shell, JupyterLab, Markdown, and Git.
+<strong>No Python is required.</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Part</p></th>
+<th class="head"><p>Dataset</p></th>
+<th class="head"><p>Provider</p></th>
+<th class="head"><p>What it teaches</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>1</p></td>
+<td><p>Monthly CO₂ at Mauna Loa</p></td>
+<td><p>NOAA Global Monitoring Laboratory</p></td>
+<td><p>A text table that carries its metadata in a header</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>2</p></td>
+<td><p>Water level at The Battery during Hurricane Sandy</p></td>
+<td><p>NOAA Tides and Currents</p></td>
+<td><p>A web API, and one dataset in three formats</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>3</p></td>
+<td><p>Sea surface temperature, July 2023 (ERSSTv5)</p></td>
+<td><p>NOAA NCEI</p></td>
+<td><p>A binary array file (NetCDF)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>4</p></td>
+<td><p>Country boundaries</p></td>
+<td><p>Natural Earth</p></td>
+<td><p>Vector data (a shapefile)</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>5</p></td>
+<td><p>Global precipitation (GPCP)</p></td>
+<td><p>NOAA Physical Sciences Laboratory</p></td>
+<td><p>Reading metadata without downloading the data</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="what-to-hand-in">
+<h2>What to hand in<a class="headerlink" href="#what-to-hand-in" title="Link to this heading">#</a></h2>
+<p>Create a folder called <code class="docutils literal notranslate"><span class="pre">data_formats</span></code> in your assignments repository. When you are done it should contain two files:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data_report.md</span></code>: your answers. For every question that you answered with a command, include the command and the answer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_data.sh</span></code>: a shell script that downloads every data file you used.</p></li>
+</ul>
+<p>Commit those two files and push them to GitHub. <strong>Do not commit the data files themselves.</strong></p>
 </section>
-<hr class="docutils" />
-<section id="setup-install-required-packages">
-<h2>Setup: Install Required Packages<a class="headerlink" href="#setup-install-required-packages" title="Link to this heading">#</a></h2>
-<p>Run this cell first:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># You may need to install these</span>
-<span class="c1"># pip install pooch requests</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<section id="commands-you-will-need">
+<h2>Commands you will need<a class="headerlink" href="#commands-you-will-need" title="Link to this heading">#</a></h2>
+<p>Most of these appeared in the Unix lecture and assignment. The ones marked <em>new</em> are explained here.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">head</span></code>, <code class="docutils literal notranslate"><span class="pre">tail</span></code>, <code class="docutils literal notranslate"><span class="pre">less</span></code>, <code class="docutils literal notranslate"><span class="pre">cat</span></code></p></td>
+<td><p>Look at the beginning, the end, or all of a text file</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wc</span> <span class="pre">-l</span></code></p></td>
+<td><p>Count lines</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grep</span></code></p></td>
+<td><p>Find lines that match a pattern. <code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-c</span></code> counts them and <code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-v</span></code> keeps the lines that do <em>not</em> match</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sort</span></code></p></td>
+<td><p>Sort lines. <code class="docutils literal notranslate"><span class="pre">sort</span> <span class="pre">-t,</span> <span class="pre">-k2</span> <span class="pre">-n</span></code> sorts numerically on the second comma-separated column</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code></p></td>
+<td><p>List files with their sizes in bytes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">unzip</span></code></p></td>
+<td><p>Unpack a zip archive. <code class="docutils literal notranslate"><span class="pre">unzip</span> <span class="pre">file.zip</span> <span class="pre">-d</span> <span class="pre">folder</span></code> unpacks it into <code class="docutils literal notranslate"><span class="pre">folder</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">curl</span></code> (<em>new</em>)</p></td>
+<td><p>Download from a URL. <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-O</span> <span class="pre">URL</span></code> saves the file under its own name, and <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-o</span> <span class="pre">name</span> <span class="pre">&quot;URL&quot;</span></code> saves it under a name you choose</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">file</span></code> (<em>new</em>)</p></td>
+<td><p>Guess what kind of file something is by looking at its contents</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ncdump</span> <span class="pre">-h</span></code> (<em>new</em>)</p></td>
+<td><p>Print the header (the metadata) of a NetCDF file</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Put quotes around any URL that contains <code class="docutils literal notranslate"><span class="pre">?</span></code> or <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>. Otherwise the shell will try to interpret those characters.</p>
+</section>
+<section id="part-1-a-text-table-with-a-header-co2-at-mauna-loa">
+<h2>Part 1. A text table with a header: CO₂ at Mauna Loa<a class="headerlink" href="#part-1-a-text-table-with-a-header-co2-at-mauna-loa" title="Link to this heading">#</a></h2>
+<p>The Mauna Loa record is the longest continuous measurement of atmospheric CO₂. NOAA publishes the monthly means as a plain text file:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv
+</pre></div>
+</div>
+<p>Download it with <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-O</span></code> and look at the top of it with <code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">-50</span></code>.</p>
+<ol class="arabic simple">
+<li><p>How many lines of the file are comments (lines that start with <code class="docutils literal notranslate"><span class="pre">#</span></code>)? How many lines are left once you remove them?</p></li>
+<li><p>Which line holds the column names, and what are the columns?</p></li>
+<li><p>What are the first and the most recent months in the record, and what was the monthly average CO₂ in each?</p></li>
+<li><p>In the earliest rows, the last three columns contain <code class="docutils literal notranslate"><span class="pre">-1</span></code>, <code class="docutils literal notranslate"><span class="pre">-9.99</span></code> and <code class="docutils literal notranslate"><span class="pre">-0.99</span></code>. What do those values mean? Quote the sentence in the header that tells you.</p></li>
+<li><p>Suppose you computed the average of the <code class="docutils literal notranslate"><span class="pre">sdev</span></code> column without reading the header. What would go wrong?</p></li>
+<li><p>According to the header, who should you contact about these data?</p></li>
+</ol>
+</section>
+<section id="part-2-one-dataset-three-formats-hurricane-sandy-at-the-battery">
+<h2>Part 2. One dataset, three formats: Hurricane Sandy at The Battery<a class="headerlink" href="#part-2-one-dataset-three-formats-hurricane-sandy-at-the-battery" title="Link to this heading">#</a></h2>
+<p>NOAA runs a tide gauge at The Battery, at the southern tip of Manhattan. Its data are served by an <em>API</em>: instead of a fixed file, you build a URL that describes what you want, and the server writes the file for you.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&amp;station=8518750&amp;begin_date=20121028&amp;end_date=20121031&amp;datum=MLLW&amp;units=metric&amp;time_zone=gmt&amp;format=json
+</pre></div>
+</div>
+<p>Everything after the <code class="docutils literal notranslate"><span class="pre">?</span></code> is a list of <code class="docutils literal notranslate"><span class="pre">name=value</span></code> settings joined by <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>. The documentation for the settings is at <a class="reference external" href="https://api.tidesandcurrents.noaa.gov/api/prod/">https://api.tidesandcurrents.noaa.gov/api/prod/</a>.</p>
+<ol class="arabic simple">
+<li><p>Download the data as JSON, and save it as <code class="docutils literal notranslate"><span class="pre">battery_sandy.json</span></code>. Remember the quotes around the URL.</p></li>
+<li><p>Look at the file with <code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">-c</span> <span class="pre">500</span> <span class="pre">battery_sandy.json</span></code>, then open it from the JupyterLab file browser, which shows JSON as a tree you can expand. What are the two top-level keys, and what does each one hold?</p></li>
+<li><p>Use the API documentation to find out what <code class="docutils literal notranslate"><span class="pre">t</span></code> and <code class="docutils literal notranslate"><span class="pre">v</span></code> are. What are the units of <code class="docutils literal notranslate"><span class="pre">v</span></code>, and what is it measured relative to? Which settings in the URL decided that?</p></li>
+<li><p>Change <strong>one</strong> setting in the URL to get the same data as CSV, and then as XML. Save them as <code class="docutils literal notranslate"><span class="pre">battery_sandy.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">battery_sandy.xml</span></code>.</p></li>
+<li><p>Compare the sizes of the three files with <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code>. They contain the same numbers. Why is the JSON file about twice the size of the CSV file?</p></li>
+<li><p>How many observations are there, and how many minutes apart are they?</p></li>
+<li><p>With a single line of shell commands on the CSV file, find the highest water level and the time it occurred. What was that in New York local time? (New York was 4 hours behind GMT on that date.)</p></li>
+<li><p>Which of the data structures from lecture best describes the JSON file? Which best describes the CSV file?</p></li>
+</ol>
+</section>
+<section id="part-3-a-binary-array-file-sea-surface-temperature">
+<h2>Part 3. A binary array file: sea surface temperature<a class="headerlink" href="#part-3-a-binary-array-file-sea-surface-temperature" title="Link to this heading">#</a></h2>
+<p>NOAA’s Extended Reconstructed Sea Surface Temperature (ERSSTv5) is a global gridded dataset. Each month is published as one NetCDF file. This is July 2023:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/netcdf/ersst.v5.202307.nc
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Download the file, then look at it with <code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">-c</span> <span class="pre">300</span></code>. What do you see, and why?</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">file</span></code> on it. What format does <code class="docutils literal notranslate"><span class="pre">file</span></code> report? (Current NetCDF files are written inside an HDF5 container, which is why the answer is not simply “NetCDF”. Both formats are in the <em>Array Data</em> section of the lecture.)</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">ncdump</span> <span class="pre">-h</span></code> on it to print the header, and answer from the header:</p>
+<ol class="arabic simple">
+<li><p>What are the dimensions, and how long is each one?</p></li>
+<li><p>What are the two data variables, what are their units, and what type of number is each stored as?</p></li>
+<li><p>What value marks a missing value (look for <code class="docutils literal notranslate"><span class="pre">_FillValue</span></code>)? Why would a sea surface temperature dataset have missing values at all?</p></li>
+<li><p>Which metadata conventions does the file follow?</p></li>
+<li><p>What is the license?</p></li>
+<li><p>What is the DOI of the dataset? You will need it in Part 6.</p></li>
+</ol>
+</li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">float</span></code> takes 4 bytes. Work out how many bytes the two data variables should take together, and compare your number with the size of the file from <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code>. What accounts for the difference?</p></li>
+</ol>
+<p>If <code class="docutils literal notranslate"><span class="pre">ncdump</span></code> is not installed, open a new notebook and run this cell instead. It prints the same information:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
+<span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="s1">'ersst.v5.202307.nc'</span><span class="p">)</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
 </pre></div>
 </div>
 </section>
-<hr class="docutils" />
-<section id="part-1-working-with-json-data">
-<h2>Part 1: Working with JSON Data<a class="headerlink" href="#part-1-working-with-json-data" title="Link to this heading">#</a></h2>
-<p>JSON (JavaScript Object Notation) is commonly used for web APIs. Many climate data services provide JSON outputs.</p>
-<p><strong>Provided Code:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
-<span class="c1"># Here's a sample JSON structure similar to what APIs return</span>
-<span class="n">sample_json</span> <span class="o">=</span> <span class="s1">'''</span>
-<span class="s1">{</span>
-<span class="s1">  "station": "USC00305800",</span>
-<span class="s1">  "name": "New York Central Park",</span>
-<span class="s1">  "location": {</span>
-<span class="s1">    "latitude": 40.7789,</span>
-<span class="s1">    "longitude": -73.9692</span>
-<span class="s1">  },</span>
-<span class="s1">  "observations": [</span>
-<span class="s1">    {"date": "2023-01-01", "temperature": 32, "precipitation": 0.0},</span>
-<span class="s1">    {"date": "2023-01-02", "temperature": 28, "precipitation": 0.5},</span>
-<span class="s1">    {"date": "2023-01-03", "temperature": 35, "precipitation": 0.0},</span>
-<span class="s1">    {"date": "2023-01-04", "temperature": 38, "precipitation": 0.2},</span>
-<span class="s1">    {"date": "2023-01-05", "temperature": 41, "precipitation": 0.0}</span>
-<span class="s1">  ]</span>
-<span class="s1">}</span>
-<span class="s1">'''</span>
-
-<span class="c1"># Parse the JSON</span>
-<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">sample_json</span><span class="p">)</span>
-
-<span class="c1"># Access nested data</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Station:"</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s1">'station'</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Location:"</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s1">'location'</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"First observation:"</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s1">'observations'</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+<section id="part-4-vector-data-country-boundaries">
+<h2>Part 4. Vector data: country boundaries<a class="headerlink" href="#part-4-vector-data-country-boundaries" title="Link to this heading">#</a></h2>
+<p>Natural Earth publishes free map data. Download the country boundaries:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>https://naturalearth.s3.amazonaws.com/110m_cultural/ne_110m_admin_0_countries.zip
 </pre></div>
 </div>
-<p><strong>Your Tasks:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Extract and print all dates and temperatures (8 points)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Date, Temperature"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">obs</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s1">'observations'</span><span class="p">]:</span>
-    <span class="c1"># YOUR CODE HERE: print date and temperature for each observation</span>
-    <span class="k">pass</span>
-
-<span class="c1"># 2. Calculate average temperature (8 points)</span>
-<span class="n">total_temp</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="c1"># YOUR CODE HERE: calculate average</span>
-
-<span class="n">avg_temp</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># Replace this</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Average temperature: </span><span class="si">{</span><span class="n">avg_temp</span><span class="si">}</span><span class="s2">°F"</span><span class="p">)</span>
-
-<span class="c1"># 3. Find days with precipitation (9 points)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Days with precipitation:"</span><span class="p">)</span>
-<span class="c1"># YOUR CODE HERE</span>
-</pre></div>
-</div>
-<p><strong>Now try with a real API :</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Use a real weather API (you may need to sign up for a free API key)</span>
-<span class="c1"># Example APIs: OpenWeatherMap, NOAA, Weather.gov</span>
-<span class="c1"># YOUR CODE HERE </span>
-</pre></div>
-</div>
+<ol class="arabic simple">
+<li><p>Unzip it into a folder called <code class="docutils literal notranslate"><span class="pre">countries</span></code> and list what is inside, with sizes.</p></li>
+<li><p>A “shapefile” is really several files that travel together. Run <code class="docutils literal notranslate"><span class="pre">file</span></code> on all of them. Which are text and which are binary?</p></li>
+<li><p>Print the <code class="docutils literal notranslate"><span class="pre">.prj</span></code> file with <code class="docutils literal notranslate"><span class="pre">cat</span></code>. What coordinate system are the boundaries stored in?</p></li>
+<li><p>Print the <code class="docutils literal notranslate"><span class="pre">.cpg</span></code> file. What does it tell you? (See the <em>Text Data</em> section of the lecture.)</p></li>
+<li><p>Which file is the largest? One of the files holds the shapes of the countries and another holds a table of information about each country, such as its name and population. Make a guess about which is which, and say what you based it on.</p></li>
+</ol>
 </section>
-<hr class="docutils" />
-<section id="part-2-downloading-files-with-python">
-<h2>Part 2: Downloading Files with Python<a class="headerlink" href="#part-2-downloading-files-with-python" title="Link to this heading">#</a></h2>
-<p>Pooch is a Python tool for downloading and caching data files.</p>
-<p><strong>Provided Code:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pooch</span>
-
-<span class="c1"># Set up Pooch to download a file</span>
-<span class="c1"># This example downloads a small air quality dataset</span>
-<span class="n">file_path</span> <span class="o">=</span> <span class="n">pooch</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span>
-    <span class="n">url</span><span class="o">=</span><span class="s2">"https://github.com/pandas-dev/pandas/raw/main/doc/data/air_quality_no2.csv"</span><span class="p">,</span>
-    <span class="n">known_hash</span><span class="o">=</span><span class="kc">None</span>
-<span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">"File downloaded to:"</span><span class="p">,</span> <span class="n">file_path</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"File exists:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">file_path</span><span class="p">))</span>
+<section id="part-5-looking-before-you-download-remote-metadata">
+<h2>Part 5. Looking before you download: remote metadata<a class="headerlink" href="#part-5-looking-before-you-download-remote-metadata" title="Link to this heading">#</a></h2>
+<p>Some servers let a program read part of a dataset without downloading the whole file. The protocol is called OPeNDAP, and it starts with metadata. This is the monthly precipitation analysis from the Global Precipitation Climatology Project (GPCP):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>https://psl.noaa.gov/thredds/dodsC/Datasets/gpcp/precip.mon.mean.nc
 </pre></div>
 </div>
-<p><strong>Your Tasks:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-
-<span class="c1"># 1. Verify the file was downloaded (5 points)</span>
-<span class="c1"># Check the file size</span>
-<span class="n">file_size</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getsize</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"File size: </span><span class="si">{</span><span class="n">file_size</span><span class="si">}</span><span class="s2"> bytes"</span><span class="p">)</span>
-
-<span class="c1"># YOUR CODE HERE: open the file and count how many lines it has</span>
-<span class="n">line_count</span> <span class="o">=</span> <span class="mi">0</span> 
-
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of lines: </span><span class="si">{</span><span class="n">line_count</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
-<span class="c1"># 2. Download another file (10 points)</span>
-<span class="c1"># Find a climate dataset online using the sources we talked about in lecture</span>
-<span class="c1"># Download it using Pooch</span>
-
-<span class="c1"># YOUR CODE HERE:</span>
-<span class="c1"># my_url = "..."</span>
-<span class="c1"># my_file = pooch.retrieve(url=my_url, known_hash=None)  # hash optional for first try</span>
-<span class="c1"># Print info about your downloaded file</span>
-
-<span class="c1"># 3. Create a data inventory (5 points)</span>
-<span class="c1"># List all the files you've downloaded in this assignment</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Data Inventory:"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"1. meteorites.csv - NASA meteorite landings"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"2. air_quality_no2.csv - Air quality NO2 measurements"</span><span class="p">)</span>
-<span class="c1"># YOUR CODE HERE: add your file from task 2</span>
-</pre></div>
-</div>
+<p>Do not download this file. Add <code class="docutils literal notranslate"><span class="pre">.dds</span></code> to the end of the URL and fetch that with <code class="docutils literal notranslate"><span class="pre">curl</span></code> (no <code class="docutils literal notranslate"><span class="pre">-O</span></code>, so that it prints to the screen).</p>
+<ol class="arabic simple">
+<li><p>What is the main variable, and what are its dimensions and their lengths?</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Float32</span></code> means 4 bytes per value. How many megabytes would the main variable take if you downloaded all of it? How many bytes did you download to find that out? (Pipe the output of <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-s</span></code> into <code class="docutils literal notranslate"><span class="pre">wc</span> <span class="pre">-c</span></code>.)</p></li>
+<li><p>Now add <code class="docutils literal notranslate"><span class="pre">.das</span></code> instead of <code class="docutils literal notranslate"><span class="pre">.dds</span></code> and read the result with <code class="docutils literal notranslate"><span class="pre">less</span></code>. What are the units of the main variable, what is the title of the dataset, and what value marks missing data?</p></li>
+<li><p>Time is stored as a plain number. What are its units?</p></li>
+<li><p>In one sentence: why is it useful to be able to read the metadata before deciding whether to download a dataset?</p></li>
+</ol>
 </section>
-<hr class="docutils" />
-<section id="part-3-understanding-netcdf-metadata">
-<h2>Part 3: Understanding NetCDF Metadata<a class="headerlink" href="#part-3-understanding-netcdf-metadata" title="Link to this heading">#</a></h2>
-<p>NetCDF is a common format for climate data. Even without loading the full dataset, we can examine its metadata using HTTP requests.</p>
-<p><strong>Provided Code:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
-
-<span class="c1"># OPeNDAP provides metadata in different formats</span>
-<span class="c1"># We'll get basic info about a climate dataset</span>
-
-<span class="n">base_url</span> <span class="o">=</span> <span class="s2">"http://iridl.ldeo.columbia.edu/expert/SOURCES/.NOAA/.NCEP/.CPC/.UNIFIED_PRCP/.GAUGE_BASED/.GLOBAL/.v1p0/.Monthly/.RETRO/.rain/dods"</span>
-
-<span class="c1"># Get DDS (Dataset Descriptor Structure) - describes the structure</span>
-<span class="n">dds_url</span> <span class="o">=</span> <span class="n">base_url</span> <span class="o">+</span> <span class="s2">".dds"</span>
-<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">dds_url</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Dataset Structure:"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="p">[:</span><span class="mi">500</span><span class="p">])</span>  <span class="c1"># Print first 500 characters</span>
+<section id="part-6-citing-data-persistent-identifiers">
+<h2>Part 6. Citing data: persistent identifiers<a class="headerlink" href="#part-6-citing-data-persistent-identifiers" title="Link to this heading">#</a></h2>
+<p>A DOI is a permanent identifier for a dataset or a paper. Use the DOI you found in Part 3.</p>
+<ol class="arabic">
+<li><p>A DOI can hand you a formatted citation. Run this command, with the DOI in place of the dots, and paste the result into your report:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span> curl -LH "Accept: text/x-bibliography; style=apa" https://doi.org/...
 </pre></div>
 </div>
-<p><strong>Your Tasks:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Identify dimensions and variables (5 points)</span>
-<span class="c1"># Look at the DDS output above and answer:</span>
-<span class="c1"># - What are the dimension names?</span>
-<span class="c1"># - What is the main variable name?</span>
-<span class="c1"># - Write your answers in a markdown cell</span>
-
-<span class="c1"># 2. Get data attributes (5 points)</span>
-<span class="c1"># DAS (Dataset Attribute Structure) contains metadata</span>
-<span class="n">das_url</span> <span class="o">=</span> <span class="n">base_url</span> <span class="o">+</span> <span class="s2">".das"</span>
-<span class="c1"># YOUR CODE HERE: make a request to das_url and print first 1000 characters</span>
-
-<span class="c1"># 3. Document what you learned (5 points)</span>
-<span class="c1"># In a markdown cell, write:</span>
-<span class="c1"># - What does this dataset contain?</span>
-<span class="c1"># - What time period does it cover?</span>
-<span class="c1"># - What geographic region does it cover?</span>
-<span class="c1"># - What are the units of the main variable?</span>
-<span class="c1"># Find this info in the DAS output</span>
-</pre></div>
+</li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-sI</span> <span class="pre">https://doi.org/...</span></code> and find the line that starts with <code class="docutils literal notranslate"><span class="pre">location</span></code>. Where does the DOI point today?</p></li>
+<li><p>In one sentence: why should a paper cite the DOI and not the web address you found in question 2?</p></li>
+<li><p>Of the five datasets in this assignment, which was the hardest to find a citation or a license for? Which FAIR principle from lecture does that fall short of?</p></li>
+</ol>
+</section>
+<section id="part-7-your-data-inventory">
+<h2>Part 7. Your data inventory<a class="headerlink" href="#part-7-your-data-inventory" title="Link to this heading">#</a></h2>
+<p>In <code class="docutils literal notranslate"><span class="pre">data_report.md</span></code>, make a Markdown table with one row for each of the five datasets and these columns:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Dataset</p></th>
+<th class="head"><p>Provider</p></th>
+<th class="head"><p>Format</p></th>
+<th class="head"><p>Text or binary</p></th>
+<th class="head"><p>Structure</p></th>
+<th class="head"><p>Size</p></th>
+<th class="head"><p>Where the metadata live</p></th>
+</tr>
+</thead>
+</table>
 </div>
-<hr class="docutils" />
+<p><em>Structure</em> is one of the types from lecture: tabular, array, vector, or unstructured. For Part 5, give the size you calculated.</p>
+<p>Then add a sixth row for a dataset that <strong>you</strong> find. Choose something you might want to use in your final project. The <a class="reference internal" href="../projects.html"><span class="doc">Final Projects</span></a> page lists places to look. Give its URL in your report. If the file is smaller than 50 MB, download it and inspect it with the tools from this assignment. If it is larger, fill in the row from its documentation.</p>
+</section>
+<section id="part-8-make-it-reproducible-and-hand-it-in">
+<h2>Part 8. Make it reproducible, and hand it in<a class="headerlink" href="#part-8-make-it-reproducible-and-hand-it-in" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Put every download command you used into <code class="docutils literal notranslate"><span class="pre">get_data.sh</span></code>, in order, including the <code class="docutils literal notranslate"><span class="pre">unzip</span></code>. Use <code class="docutils literal notranslate"><span class="pre">#</span></code> comments to say which part each command belongs to.</p></li>
+<li><p>Test it. Make a new empty folder, copy only <code class="docutils literal notranslate"><span class="pre">get_data.sh</span></code> into it, run <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">get_data.sh</span></code>, and check that all the files arrive.</p></li>
+<li><p>Commit <code class="docutils literal notranslate"><span class="pre">data_report.md</span></code> and <code class="docutils literal notranslate"><span class="pre">get_data.sh</span></code> to your assignments repository and push. Run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> first to make sure that you are not adding any data files.</p></li>
+</ol>
 </section>
 </section>
 
@@ -710,16 +769,16 @@
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "conda-base-py"
+            mode: "python"
         },
         kernelOptions: {
-            name: "conda-base-py",
+            name: "python3",
             path: "./assignments"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'conda-base-py'</script>
+    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -767,11 +826,16 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-install-required-packages">Setup: Install Required Packages</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-working-with-json-data">Part 1: Working with JSON Data</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2-downloading-files-with-python">Part 2: Downloading Files with Python</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-3-understanding-netcdf-metadata">Part 3: Understanding NetCDF Metadata</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-hand-in">What to hand in</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#commands-you-will-need">Commands you will need</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-a-text-table-with-a-header-co2-at-mauna-loa">Part 1. A text table with a header: CO₂ at Mauna Loa</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2-one-dataset-three-formats-hurricane-sandy-at-the-battery">Part 2. One dataset, three formats: Hurricane Sandy at The Battery</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-3-a-binary-array-file-sea-surface-temperature">Part 3. A binary array file: sea surface temperature</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-4-vector-data-country-boundaries">Part 4. Vector data: country boundaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-5-looking-before-you-download-remote-metadata">Part 5. Looking before you download: remote metadata</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-6-citing-data-persistent-identifiers">Part 6. Citing data: persistent identifiers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-7-your-data-inventory">Part 7. Your data inventory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-8-make-it-reproducible-and-hand-it-in">Part 8. Make it reproducible, and hand it in</a></li>
 </ul>
   </nav></div>
 

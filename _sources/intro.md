@@ -49,15 +49,6 @@ A final project is an important capstone experience for a semester-long course.
 The chapters appear in the order they are taught. The {doc}`schedule` shows which chapters and which assignment go with each class meeting.
 The final part of the book, _Additional Topics_, is not covered in class.
 
-## Course jupyterhub
+## Course JupyterHub
 
-We have a jupyterhub for the course in which you should do all of your assignments and take your notes. You should have received an email from Dr. Gus Correa, Systems programmer and Administrator at LDEO (Prof. Westervelt's home institution within Columbia University). The physical server is called "chopin" and lives at LDEO. 
-
-You can login to the JupyterHub running on chopin, with your username and password (provided by email to you),
-by pointing your laptop browser to [https://chopin.ldeo.columbia.edu:8441/jupyterhub/]
-
-Everyone is given a home directory has a quota of 10GB, and your work directory /data9/G5053/work/your_username has a quota of 50GB. Code can go in the home directories, which are backed up, but large datasets should go in the work directory. 
-
-Please remember to actively log out of the jupyterhub when you are done using it. It is not enough to simply close the browser or close your laptop screen. 
-
-
+All assignments are done on the course JupyterHub. See {doc}`jupyterhub` for how to log in, where to put your files, and how to log out.
