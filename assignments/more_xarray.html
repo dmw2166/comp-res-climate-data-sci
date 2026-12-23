@@ -542,7 +542,11 @@
 <p>Start by importing Numpy, Matplotlib, and Xarray. Set the default figure size to (12, 6).</p>
 <section id="reproduce-the-sst-curve-from-the-figure-below">
 <h2>1. Reproduce the SST curve from the figure below<a class="headerlink" href="#reproduce-the-sst-curve-from-the-figure-below" title="Link to this heading">#</a></h2>
-<p>Use the <code class="docutils literal notranslate"><span class="pre">sst.mnmean.nc</span></code> file that we worked with in class, located at <a class="reference external" href="https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.ersst.v5/sst.mnmean.nc">https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.ersst.v5/sst.mnmean.nc</a>.</p>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">sst.mnmean.nc</span></code> file that we worked with in class. A copy is on chopin at</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>/data9/G5053Spring2026/data/danielmw/sst.mnmean.nc
+</pre></div>
+</div>
+<p>Open it by giving that path to <code class="docutils literal notranslate"><span class="pre">xr.open_dataset</span></code>. (If you are not working on chopin, the same file can be opened from NOAA at <a class="reference external" href="https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.ersst.v5/sst.mnmean.nc">https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.ersst.v5/sst.mnmean.nc</a>.)</p>
 <p>You don’t have to match the stylistic details, or use different colors above and below zero, just the “3mth running mean” curve.</p>
 <p><img alt="enso" src="https://www.ncdc.noaa.gov/monitoring-content/teleconnections/eln-f-pg.gif" /></p>
 <p>Load the data as an Xarray dataset. Drop the <code class="docutils literal notranslate"><span class="pre">time_bnds</span></code> variable as we did in class and trim the data to 1950 onward for this assignment.</p>
