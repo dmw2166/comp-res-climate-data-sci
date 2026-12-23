@@ -5,6 +5,7 @@ parts:
   chapters:
   - file: schedule
   - file: jupyterhub
+  - file: ai_policy
   - file: projects
   - file: LICENSE
 
