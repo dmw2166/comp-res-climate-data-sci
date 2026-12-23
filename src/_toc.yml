@@ -16,8 +16,10 @@ parts:
   chapters:
   - file: lectures/environment/intro_to_jupyterlab
   - file: lectures/environment/intro_to_unix
+  - file: lectures/environment/unix_data_files
   - file: assignments/intro_unix
   - file: lectures/environment/intro_to_git
+  - file: lectures/environment/intro_to_markdown
   - file: assignments/files_markdown_git
 #  - file: lectures/environment/python_environments
 #  - file: lectures/environment/binder

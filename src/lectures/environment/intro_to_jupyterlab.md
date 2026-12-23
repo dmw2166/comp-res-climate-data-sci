@@ -22,7 +22,8 @@ semester as we use it in our weekly lectures and assignments.
 ## Markdown
 
 Throughout the course, we will write rich text documents using Markdown.
-Here are some useful references on Markdown syntax.
+The {doc}`intro_to_markdown` chapter shows the syntax you will need, with examples.
+Here are some further references.
 
 - [Official Markdown Documentation](https://daringfireball.net/projects/markdown/)
 - [Markdown Guide / Basic Syntax](https://www.markdownguide.org/basic-syntax) -

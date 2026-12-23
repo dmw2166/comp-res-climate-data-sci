@@ -63,19 +63,50 @@ Revert a file to an earlier version:
 
 The recommended way to move code in and out of a remote hub is via git / GitHub.
 You should clone your project repo from the terminal and use git pull / git push to update and push changes.
-In order to push data to GitHub from the hub, you will need to set up GitHub authentication. To do this, we will need to generate an SSH key and connect it with github. Within your home directory tracked by git on Chopin, run: 
+In order to push data to GitHub from the hub, you will need to set up GitHub authentication. To do this, we will need to generate an SSH key and connect it with github. You only do this once. In a terminal on Chopin, run:
 
 ```
-ssh-keygen -t rsa -b 4096 -C dmw2166@Columbia.edu
+ssh-keygen -t rsa -b 4096 -C dmw2166@Columbia.edu
 ```
 but replace the email address with yours associated with git.
+Press Enter at each question to accept the default file name and an empty passphrase.
 
-We then need to give Github our public key under Settings and SSH and GPG keys on github.com
+This makes two files in the hidden directory `~/.ssh`: a private key, `id_rsa`, which never leaves chopin, and a public key, `id_rsa.pub`, which you give to GitHub.
+Print the public key:
+
+```
+cat ~/.ssh/id_rsa.pub
+```
+
+Copy the whole line that is printed, from `ssh-rsa` to your email address.
+On github.com, click your picture at the top right, then Settings, then "SSH and GPG keys", then "New SSH key". Paste the line into the "Key" box and save.
+
+Check that it worked:
+
+```
+ssh -T git@github.com
+```
+
+The first time, you are asked whether to continue connecting; type `yes`. You should then see `Hi <your username>! You've successfully authenticated`.
 
 You should do your github work on the course Jupyterhub on Chopin.
 
 
 ## Collaborating with Git and Github
+
+There are two ways to connect a repository on chopin with one on GitHub.
+
+**If the repository already exists on GitHub**, make a copy of it on chopin with `git clone`.
+On the repository's page on GitHub, click the green "Code" button, choose "SSH", and copy the address. Then:
+
+```
+cd ~
+git clone git@github.com:<your username>/<repository name>.git
+```
+
+This makes a new directory with the name of the repository, already connected to GitHub.
+
+**If the repository only exists on chopin** (you made it with `git init`):
 
 * Create a new repository on GitHub
 * Follow the instructions and run `git remote add origin <repo url>` on your local repo
@@ -94,6 +125,10 @@ You should do your github work on the course Jupyterhub on Chopin.
 * make your changes and stage them with `git add`,
 * commit your changes with `git commit -m`, and
 * upload the changes to GitHub with` git push origin main`
+  ```{note}
+  `main` is the name of the branch. Older versions of git call the first branch `master` instead, and then `git push origin main` fails with "src refspec main does not match any".
+  Rename the branch once with `git branch -M main` and push again.
+  ```
 * update your local repo with `git pull origin main`
 
 All of the above commands are available from our course's cloud-based JupyterHub.
