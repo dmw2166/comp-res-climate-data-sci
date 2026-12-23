@@ -7,8 +7,8 @@ Review the chapters listed for a class alongside that week's lecture.
 
 | Class | Topic | Chapters | Assignment posted |
 |:-----:|-------|----------|-------------------|
-| 1 | Introduction: what are data science and big data, and why research computing matters | (slides, on CourseWorks) | Sign up for GitHub |
-| 2 | JupyterLab and the Unix shell | {doc}`JupyterLab <lectures/environment/intro_to_jupyterlab>`, {doc}`Unix <lectures/environment/intro_to_unix>` | {doc}`Unix <assignments/intro_unix>` |
+| 1 | Introduction: what are data science and big data, and why research computing matters; JupyterLab | (slides, on CourseWorks), {doc}`JupyterLab <lectures/environment/intro_to_jupyterlab>` | None. In class: sign up for GitHub |
+| 2 | The Unix shell | {doc}`Unix <lectures/environment/intro_to_unix>` | {doc}`Unix <assignments/intro_unix>` |
 | 3 | Git and GitHub | {doc}`Git <lectures/environment/intro_to_git>` | {doc}`Files, Markdown, and Git <assignments/files_markdown_git>` |
 | 4 | All about data: climate data types, formats, and access | {doc}`All About Data <lectures/data>` | {doc}`Data formats and access <assignments/data_problems>` |
 | 5 | Python fundamentals: data structures, loops, functions, classes | {doc}`Python Fundamentals <lectures/core_python/python_fundamentals>`, {doc}`Functions and Classes <lectures/core_python/functions_classes>`, {doc}`Organization and Packaging <lectures/core_python/organization_and_packaging>` | {doc}`Python basics and functions <assignments/python_basics_and_functions>` |

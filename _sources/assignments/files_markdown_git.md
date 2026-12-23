@@ -41,7 +41,7 @@ To "hand in" this part of the assignment, put a link to your assignments reposit
 
 Now that you know how to create a git repository, you should create your assignments repository.
 
-- Clone the assignments repository that you created in Assignment 0 onto chopin
+- Clone the assignments repository that you created on GitHub in the first class onto chopin
 - Create a `Readme.md` markdown file that contains your name and a link to your "resume" repo.
 - Add the file and make your first commit
 - Make a folder called `unix` inside the repository and copy your `answers.txt` from the Unix assignment into it. Add it and commit it.
