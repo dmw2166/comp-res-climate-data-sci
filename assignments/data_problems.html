@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://dmw2166.github.io/assignments/data_problems.html" />
 <meta property="og:site_name" content="Project name not set" />
-<meta property="og:description" content="In lecture we saw that climate data come in a handful of structures (tabular, array, vector, unstructured), that they are stored either as text or as binary files, and that a reproducible workflow ..." />
+<meta property="og:description" content="On June 7, 2023, smoke from wildfires in Quebec drifted south over the northeastern United States. The sky over New York City turned orange, and for a few hours the city had the worst air quality o..." />
 <meta property="og:image" content="https://dmw2166.github.io/comp-res-climate-data-sci/_static/eeds-logo.png" />
 <meta property="og:image:alt" content="Project name not set" />
-<meta name="description" content="In lecture we saw that climate data come in a handful of structures (tabular, array, vector, unstructured), that they are stored either as text or as binary files, and that a reproducible workflow ..." />
+<meta name="description" content="On June 7, 2023, smoke from wildfires in Quebec drifted south over the northeastern United States. The sky over New York City turned orange, and for a few hours the city had the worst air quality o..." />
 
     <title>Assignment: Data Formats and Access &#8212; Computing and Research Methods for Climate Data Science</title>
   
@@ -515,14 +515,13 @@
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-hand-in">What to hand in</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#commands-you-will-need">Commands you will need</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-a-text-table-with-a-header-co2-at-mauna-loa">Part 1. A text table with a header: CO₂ at Mauna Loa</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2-one-dataset-three-formats-hurricane-sandy-at-the-battery">Part 2. One dataset, three formats: Hurricane Sandy at The Battery</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-3-a-binary-array-file-sea-surface-temperature">Part 3. A binary array file: sea surface temperature</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-4-vector-data-country-boundaries">Part 4. Vector data: country boundaries</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-5-looking-before-you-download-remote-metadata">Part 5. Looking before you download: remote metadata</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-6-citing-data-persistent-identifiers">Part 6. Citing data: persistent identifiers</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-7-your-data-inventory">Part 7. Your data inventory</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-8-make-it-reproducible-and-hand-it-in">Part 8. Make it reproducible, and hand it in</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-a-table-air-quality-monitors">Part 1. A table: air quality monitors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2-shapes-where-the-smoke-was">Part 2. Shapes: where the smoke was</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-3-a-picture-the-smoke-from-space">Part 3. A picture: the smoke from space</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-4-a-catalog-finding-satellite-data">Part 4. A catalog: finding satellite data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-5-a-grid-the-weather-that-steered-the-smoke">Part 5. A grid: the weather that steered the smoke</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-6-scout-a-dataset-for-your-final-project">Part 6. Scout a dataset for your final project</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-7-make-it-reproducible">Part 7. Make it reproducible</a></li>
 </ul>
             </nav>
         </div>
@@ -536,59 +535,67 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="assignment-data-formats-and-access">
 <h1>Assignment: Data Formats and Access<a class="headerlink" href="#assignment-data-formats-and-access" title="Link to this heading">#</a></h1>
-<p>In lecture we saw that climate data come in a handful of structures (tabular, array, vector, unstructured), that they are stored either as text or as binary files, and that a reproducible workflow fetches its data with code instead of with clicks.</p>
-<p>In this assignment you will track down five real datasets, look inside each one, and document what you find.
-You will use only tools you already know: the Unix shell, JupyterLab, Markdown, and Git.
-<strong>No Python is required.</strong></p>
+<p>On June 7, 2023, smoke from wildfires in Quebec drifted south over the northeastern United States.
+The sky over New York City turned orange, and for a few hours the city had the worst air quality of any major city in the world.</p>
+<p>In the <a class="reference internal" href="../lectures/data.html"><span class="doc">lecture</span></a> we followed Hurricane Sandy through five datasets, each a different kind of data.
+In this assignment you do the same for the smoke.
+You will fetch five real datasets, work out what is in each one, and use them to describe what happened that day.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head text-center"><p>Part</p></th>
-<th class="head"><p>Dataset</p></th>
+<th class="head"><p>What it shows</p></th>
+<th class="head"><p>Kind of data</p></th>
+<th class="head"><p>Format</p></th>
 <th class="head"><p>Provider</p></th>
-<th class="head"><p>What it teaches</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td class="text-center"><p>1</p></td>
-<td><p>Monthly CO₂ at Mauna Loa</p></td>
-<td><p>NOAA Global Monitoring Laboratory</p></td>
-<td><p>A text table that carries its metadata in a header</p></td>
+<td><p>Air pollution measured on the ground, hour by hour</p></td>
+<td><p>Table</p></td>
+<td><p>Delimited text</p></td>
+<td><p>EPA AirNow</p></td>
 </tr>
 <tr class="row-odd"><td class="text-center"><p>2</p></td>
-<td><p>Water level at The Battery during Hurricane Sandy</p></td>
-<td><p>NOAA Tides and Currents</p></td>
-<td><p>A web API, and one dataset in three formats</p></td>
+<td><p>Where analysts saw smoke</p></td>
+<td><p>Shapes (vector)</p></td>
+<td><p>Shapefile</p></td>
+<td><p>NOAA Hazard Mapping System</p></td>
 </tr>
 <tr class="row-even"><td class="text-center"><p>3</p></td>
-<td><p>Sea surface temperature, July 2023 (ERSSTv5)</p></td>
-<td><p>NOAA NCEI</p></td>
-<td><p>A binary array file (NetCDF)</p></td>
+<td><p>The smoke seen from space</p></td>
+<td><p>Image (raster)</p></td>
+<td><p>JPEG and PNG</p></td>
+<td><p>NASA</p></td>
 </tr>
 <tr class="row-odd"><td class="text-center"><p>4</p></td>
-<td><p>Country boundaries</p></td>
-<td><p>Natural Earth</p></td>
-<td><p>Vector data (a shapefile)</p></td>
+<td><p>Which satellite data files cover New York that day</p></td>
+<td><p>Nested records</p></td>
+<td><p>JSON</p></td>
+<td><p>NASA</p></td>
 </tr>
 <tr class="row-even"><td class="text-center"><p>5</p></td>
-<td><p>Global precipitation (GPCP)</p></td>
+<td><p>The weather pattern that steered the smoke</p></td>
+<td><p>Grid (array)</p></td>
+<td><p>NetCDF</p></td>
 <td><p>NOAA Physical Sciences Laboratory</p></td>
-<td><p>Reading metadata without downloading the data</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p><strong>No Python is needed.</strong> Everything is done in a terminal on the course JupyterHub with commands from the Unix lecture and the data lecture.</p>
 <section id="what-to-hand-in">
 <h2>What to hand in<a class="headerlink" href="#what-to-hand-in" title="Link to this heading">#</a></h2>
-<p>Create a folder called <code class="docutils literal notranslate"><span class="pre">data_formats</span></code> in your assignments repository. When you are done it should contain two files:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">data_report.md</span></code>: your answers. For every question that you answered with a command, include the command and the answer.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">get_data.sh</span></code>: a shell script that downloads every data file you used.</p></li>
-</ul>
-<p>Commit those two files and push them to GitHub. <strong>Do not commit the data files themselves.</strong></p>
+<p>Make a folder called <code class="docutils literal notranslate"><span class="pre">data_formats</span></code> in your assignments repository and work in it. Hand in three things by pushing them to GitHub:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data_report.md</span></code>: your answers, written in Markdown, with a heading for each part. For every question whose answer comes from a command, show the command as well as the answer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">smoke_20230607.jpg</span></code> and the picture you make yourself in Part 3, both shown in your report.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_data.sh</span></code>: a script that downloads every data file used here (Part 7).</p></li>
+</ol>
+<p>Do not commit any other data file. Part 7 shows how to keep them out of Git.</p>
 </section>
 <section id="commands-you-will-need">
 <h2>Commands you will need<a class="headerlink" href="#commands-you-will-need" title="Link to this heading">#</a></h2>
-<p>Most of these appeared in the Unix lecture and assignment. The ones marked <em>new</em> are explained here.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Command</p></th>
@@ -596,167 +603,187 @@ You will use only tools you already know: the Unix shell, JupyterLab, Markdown, 
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">head</span></code>, <code class="docutils literal notranslate"><span class="pre">tail</span></code>, <code class="docutils literal notranslate"><span class="pre">less</span></code>, <code class="docutils literal notranslate"><span class="pre">cat</span></code></p></td>
-<td><p>Look at the beginning, the end, or all of a text file</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-O</span> <span class="pre">URL</span></code></p></td>
+<td><p>Download a file and keep its name</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wc</span> <span class="pre">-l</span></code></p></td>
-<td><p>Count lines</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-o</span> <span class="pre">name</span> <span class="pre">&quot;URL&quot;</span></code></p></td>
+<td><p>Download a file and save it as <code class="docutils literal notranslate"><span class="pre">name</span></code>. Put the URL in quotes if it contains <code class="docutils literal notranslate"><span class="pre">?</span></code> or <code class="docutils literal notranslate"><span class="pre">&amp;</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grep</span></code></p></td>
-<td><p>Find lines that match a pattern. <code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-c</span></code> counts them and <code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-v</span></code> keeps the lines that do <em>not</em> match</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-s</span> <span class="pre">URL</span></code></p></td>
+<td><p>Print what is at a URL on the screen instead of saving it (<code class="docutils literal notranslate"><span class="pre">-s</span></code> hides the progress meter)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sort</span></code></p></td>
-<td><p>Sort lines. <code class="docutils literal notranslate"><span class="pre">sort</span> <span class="pre">-t,</span> <span class="pre">-k2</span> <span class="pre">-n</span></code> sorts numerically on the second comma-separated column</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wc</span> <span class="pre">-c</span> <span class="pre">file</span></code></p></td>
+<td><p>Size of a file in bytes</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code></p></td>
-<td><p>List files with their sizes in bytes</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">file</span> <span class="pre">name</span></code></p></td>
+<td><p>Guess what kind of file this is</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">unzip</span></code></p></td>
-<td><p>Unpack a zip archive. <code class="docutils literal notranslate"><span class="pre">unzip</span> <span class="pre">file.zip</span> <span class="pre">-d</span> <span class="pre">folder</span></code> unpacks it into <code class="docutils literal notranslate"><span class="pre">folder</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">head</span></code>, <code class="docutils literal notranslate"><span class="pre">tail</span></code>, <code class="docutils literal notranslate"><span class="pre">wc</span> <span class="pre">-l</span></code>, <code class="docutils literal notranslate"><span class="pre">grep</span></code>, <code class="docutils literal notranslate"><span class="pre">cut</span></code>, <code class="docutils literal notranslate"><span class="pre">sort</span></code>, <code class="docutils literal notranslate"><span class="pre">uniq</span> <span class="pre">-c</span></code></p></td>
+<td><p>From the Unix lecture</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">curl</span></code> (<em>new</em>)</p></td>
-<td><p>Download from a URL. <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-O</span> <span class="pre">URL</span></code> saves the file under its own name, and <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-o</span> <span class="pre">name</span> <span class="pre">&quot;URL&quot;</span></code> saves it under a name you choose</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">unzip</span> <span class="pre">name.zip</span> <span class="pre">-d</span> <span class="pre">folder</span></code></p></td>
+<td><p>Unpack a zip file into a folder</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">file</span></code> (<em>new</em>)</p></td>
-<td><p>Guess what kind of file something is by looking at its contents</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">strings</span> <span class="pre">file</span></code></p></td>
+<td><p>Print whatever readable text is inside a binary file</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ncdump</span> <span class="pre">-h</span></code> (<em>new</em>)</p></td>
-<td><p>Print the header (the metadata) of a NetCDF file</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">json.tool</span> <span class="pre">in.json</span> <span class="pre">out.json</span></code></p></td>
+<td><p>Rewrite a JSON file with indentation so that it can be read</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ncdump</span> <span class="pre">-h</span> <span class="pre">file.nc</span></code></p></td>
+<td><p>Print the header of a NetCDF file</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Put quotes around any URL that contains <code class="docutils literal notranslate"><span class="pre">?</span></code> or <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>. Otherwise the shell will try to interpret those characters.</p>
+<p>Most questions need one command, or a few joined with <code class="docutils literal notranslate"><span class="pre">|</span></code>.</p>
 </section>
-<section id="part-1-a-text-table-with-a-header-co2-at-mauna-loa">
-<h2>Part 1. A text table with a header: CO₂ at Mauna Loa<a class="headerlink" href="#part-1-a-text-table-with-a-header-co2-at-mauna-loa" title="Link to this heading">#</a></h2>
-<p>The Mauna Loa record is the longest continuous measurement of atmospheric CO₂. NOAA publishes the monthly means as a plain text file:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv
+<hr class="docutils" />
+<section id="part-1-a-table-air-quality-monitors">
+<h2>Part 1. A table: air quality monitors<a class="headerlink" href="#part-1-a-table-air-quality-monitors" title="Link to this heading">#</a></h2>
+<p>AirNow is the system that collects readings from air quality monitors across North America every hour.
+It publishes one file per hour. This is the file for 18:00 on June 7, 2023:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">s3</span><span class="o">-</span><span class="n">us</span><span class="o">-</span><span class="n">west</span><span class="o">-</span><span class="mf">1.</span><span class="n">amazonaws</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">files</span><span class="o">.</span><span class="n">airnowtech</span><span class="o">.</span><span class="n">org</span><span class="o">/</span><span class="n">airnow</span><span class="o">/</span><span class="mi">2023</span><span class="o">/</span><span class="mi">20230607</span><span class="o">/</span><span class="n">HourlyData_2023060718</span><span class="o">.</span><span class="n">dat</span>
 </pre></div>
 </div>
-<p>Download it with <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-O</span></code> and look at the top of it with <code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">-50</span></code>.</p>
-<ol class="arabic simple">
-<li><p>How many lines of the file are comments (lines that start with <code class="docutils literal notranslate"><span class="pre">#</span></code>)? How many lines are left once you remove them?</p></li>
-<li><p>Which line holds the column names, and what are the columns?</p></li>
-<li><p>What are the first and the most recent months in the record, and what was the monthly average CO₂ in each?</p></li>
-<li><p>In the earliest rows, the last three columns contain <code class="docutils literal notranslate"><span class="pre">-1</span></code>, <code class="docutils literal notranslate"><span class="pre">-9.99</span></code> and <code class="docutils literal notranslate"><span class="pre">-0.99</span></code>. What do those values mean? Quote the sentence in the header that tells you.</p></li>
-<li><p>Suppose you computed the average of the <code class="docutils literal notranslate"><span class="pre">sdev</span></code> column without reading the header. What would go wrong?</p></li>
-<li><p>According to the header, who should you contact about these data?</p></li>
-</ol>
-</section>
-<section id="part-2-one-dataset-three-formats-hurricane-sandy-at-the-battery">
-<h2>Part 2. One dataset, three formats: Hurricane Sandy at The Battery<a class="headerlink" href="#part-2-one-dataset-three-formats-hurricane-sandy-at-the-battery" title="Link to this heading">#</a></h2>
-<p>NOAA runs a tide gauge at The Battery, at the southern tip of Manhattan. Its data are served by an <em>API</em>: instead of a fixed file, you build a URL that describes what you want, and the server writes the file for you.</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&amp;station=8518750&amp;begin_date=20121028&amp;end_date=20121031&amp;datum=MLLW&amp;units=metric&amp;time_zone=gmt&amp;format=json
-</pre></div>
-</div>
-<p>Everything after the <code class="docutils literal notranslate"><span class="pre">?</span></code> is a list of <code class="docutils literal notranslate"><span class="pre">name=value</span></code> settings joined by <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>. The documentation for the settings is at <a class="reference external" href="https://api.tidesandcurrents.noaa.gov/api/prod/">https://api.tidesandcurrents.noaa.gov/api/prod/</a>.</p>
-<ol class="arabic simple">
-<li><p>Download the data as JSON, and save it as <code class="docutils literal notranslate"><span class="pre">battery_sandy.json</span></code>. Remember the quotes around the URL.</p></li>
-<li><p>Look at the file with <code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">-c</span> <span class="pre">500</span> <span class="pre">battery_sandy.json</span></code>, then open it from the JupyterLab file browser, which shows JSON as a tree you can expand. What are the two top-level keys, and what does each one hold?</p></li>
-<li><p>Use the API documentation to find out what <code class="docutils literal notranslate"><span class="pre">t</span></code> and <code class="docutils literal notranslate"><span class="pre">v</span></code> are. What are the units of <code class="docutils literal notranslate"><span class="pre">v</span></code>, and what is it measured relative to? Which settings in the URL decided that?</p></li>
-<li><p>Change <strong>one</strong> setting in the URL to get the same data as CSV, and then as XML. Save them as <code class="docutils literal notranslate"><span class="pre">battery_sandy.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">battery_sandy.xml</span></code>.</p></li>
-<li><p>Compare the sizes of the three files with <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code>. They contain the same numbers. Why is the JSON file about twice the size of the CSV file?</p></li>
-<li><p>How many observations are there, and how many minutes apart are they?</p></li>
-<li><p>With a single line of shell commands on the CSV file, find the highest water level and the time it occurred. What was that in New York local time? (New York was 4 hours behind GMT on that date.)</p></li>
-<li><p>Which of the data structures from lecture best describes the JSON file? Which best describes the CSV file?</p></li>
-</ol>
-</section>
-<section id="part-3-a-binary-array-file-sea-surface-temperature">
-<h2>Part 3. A binary array file: sea surface temperature<a class="headerlink" href="#part-3-a-binary-array-file-sea-surface-temperature" title="Link to this heading">#</a></h2>
-<p>NOAA’s Extended Reconstructed Sea Surface Temperature (ERSSTv5) is a global gridded dataset. Each month is published as one NetCDF file. This is July 2023:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/netcdf/ersst.v5.202307.nc
-</pre></div>
-</div>
-<ol class="arabic simple">
-<li><p>Download the file, then look at it with <code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">-c</span> <span class="pre">300</span></code>. What do you see, and why?</p></li>
-<li><p>Run <code class="docutils literal notranslate"><span class="pre">file</span></code> on it. What format does <code class="docutils literal notranslate"><span class="pre">file</span></code> report? (Current NetCDF files are written inside an HDF5 container, which is why the answer is not simply “NetCDF”. Both formats are in the <em>Array Data</em> section of the lecture.)</p></li>
-<li><p>Run <code class="docutils literal notranslate"><span class="pre">ncdump</span> <span class="pre">-h</span></code> on it to print the header, and answer from the header:</p>
-<ol class="arabic simple">
-<li><p>What are the dimensions, and how long is each one?</p></li>
-<li><p>What are the two data variables, what are their units, and what type of number is each stored as?</p></li>
-<li><p>What value marks a missing value (look for <code class="docutils literal notranslate"><span class="pre">_FillValue</span></code>)? Why would a sea surface temperature dataset have missing values at all?</p></li>
-<li><p>Which metadata conventions does the file follow?</p></li>
-<li><p>What is the license?</p></li>
-<li><p>What is the DOI of the dataset? You will need it in Part 6.</p></li>
-</ol>
-</li>
-<li><p>A <code class="docutils literal notranslate"><span class="pre">float</span></code> takes 4 bytes. Work out how many bytes the two data variables should take together, and compare your number with the size of the file from <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code>. What accounts for the difference?</p></li>
-</ol>
-<p>If <code class="docutils literal notranslate"><span class="pre">ncdump</span></code> is not installed, open a new notebook and run this cell instead. It prints the same information:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
-<span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="s1">'ersst.v5.202307.nc'</span><span class="p">)</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
-</pre></div>
-</div>
-</section>
-<section id="part-4-vector-data-country-boundaries">
-<h2>Part 4. Vector data: country boundaries<a class="headerlink" href="#part-4-vector-data-country-boundaries" title="Link to this heading">#</a></h2>
-<p>Natural Earth publishes free map data. Download the country boundaries:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>https://naturalearth.s3.amazonaws.com/110m_cultural/ne_110m_admin_0_countries.zip
-</pre></div>
-</div>
-<ol class="arabic simple">
-<li><p>Unzip it into a folder called <code class="docutils literal notranslate"><span class="pre">countries</span></code> and list what is inside, with sizes.</p></li>
-<li><p>A “shapefile” is really several files that travel together. Run <code class="docutils literal notranslate"><span class="pre">file</span></code> on all of them. Which are text and which are binary?</p></li>
-<li><p>Print the <code class="docutils literal notranslate"><span class="pre">.prj</span></code> file with <code class="docutils literal notranslate"><span class="pre">cat</span></code>. What coordinate system are the boundaries stored in?</p></li>
-<li><p>Print the <code class="docutils literal notranslate"><span class="pre">.cpg</span></code> file. What does it tell you? (See the <em>Text Data</em> section of the lecture.)</p></li>
-<li><p>Which file is the largest? One of the files holds the shapes of the countries and another holds a table of information about each country, such as its name and population. Make a guess about which is which, and say what you based it on.</p></li>
-</ol>
-</section>
-<section id="part-5-looking-before-you-download-remote-metadata">
-<h2>Part 5. Looking before you download: remote metadata<a class="headerlink" href="#part-5-looking-before-you-download-remote-metadata" title="Link to this heading">#</a></h2>
-<p>Some servers let a program read part of a dataset without downloading the whole file. The protocol is called OPeNDAP, and it starts with metadata. This is the monthly precipitation analysis from the Global Precipitation Climatology Project (GPCP):</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>https://psl.noaa.gov/thredds/dodsC/Datasets/gpcp/precip.mon.mean.nc
-</pre></div>
-</div>
-<p>Do not download this file. Add <code class="docutils literal notranslate"><span class="pre">.dds</span></code> to the end of the URL and fetch that with <code class="docutils literal notranslate"><span class="pre">curl</span></code> (no <code class="docutils literal notranslate"><span class="pre">-O</span></code>, so that it prints to the screen).</p>
-<ol class="arabic simple">
-<li><p>What is the main variable, and what are its dimensions and their lengths?</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Float32</span></code> means 4 bytes per value. How many megabytes would the main variable take if you downloaded all of it? How many bytes did you download to find that out? (Pipe the output of <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-s</span></code> into <code class="docutils literal notranslate"><span class="pre">wc</span> <span class="pre">-c</span></code>.)</p></li>
-<li><p>Now add <code class="docutils literal notranslate"><span class="pre">.das</span></code> instead of <code class="docutils literal notranslate"><span class="pre">.dds</span></code> and read the result with <code class="docutils literal notranslate"><span class="pre">less</span></code>. What are the units of the main variable, what is the title of the dataset, and what value marks missing data?</p></li>
-<li><p>Time is stored as a plain number. What are its units?</p></li>
-<li><p>In one sentence: why is it useful to be able to read the metadata before deciding whether to download a dataset?</p></li>
-</ol>
-</section>
-<section id="part-6-citing-data-persistent-identifiers">
-<h2>Part 6. Citing data: persistent identifiers<a class="headerlink" href="#part-6-citing-data-persistent-identifiers" title="Link to this heading">#</a></h2>
-<p>A DOI is a permanent identifier for a dataset or a paper. Use the DOI you found in Part 3.</p>
 <ol class="arabic">
-<li><p>A DOI can hand you a formatted citation. Run this command, with the DOI in place of the dots, and paste the result into your report:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span> curl -LH "Accept: text/x-bibliography; style=apa" https://doi.org/...
-</pre></div>
+<li><p>Download the file and look at the first few lines. How many lines does it have? What character separates the columns?</p></li>
+<li><p>Nothing in the file says what the columns mean. The description is in a separate document, the <a class="reference external" href="https://docs.airnowapi.org/docs/HourlyDataFactSheet.pdf">Hourly Data Fact Sheet</a>. Use it to list what each of the nine columns holds. In what time zone are the date and time, and what time was 18:00 on the clock in New York?</p></li>
+<li><p>Each row is one measurement of one quantity at one monitor. How many different pollutants and weather variables are in the file? Which has the most rows? How many rows are measurements of <code class="docutils literal notranslate"><span class="pre">PM2.5</span></code> (fine particles, the main pollutant in smoke)?</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The sixth column holds the name of what was measured, and <code class="docutils literal notranslate"><span class="pre">cut</span> <span class="pre">-d'|'</span> <span class="pre">-f6</span></code> pulls it out.
+To keep only the PM2.5 rows, search for <code class="docutils literal notranslate"><span class="pre">'|PM2.5|'</span></code> with the bars included, so that you match that column and nothing else.</p>
 </div>
 </li>
-<li><p>Run <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-sI</span> <span class="pre">https://doi.org/...</span></code> and find the line that starts with <code class="docutils literal notranslate"><span class="pre">location</span></code>. Where does the DOI point today?</p></li>
-<li><p>In one sentence: why should a paper cite the DOI and not the web address you found in question 2?</p></li>
-<li><p>Of the five datasets in this assignment, which was the hardest to find a citation or a license for? Which FAIR principle from lecture does that fall short of?</p></li>
+<li><p>Which monitor in the whole file had the highest PM2.5, and what was the reading? Which monitor in New York City was highest? The US health standard for PM2.5, averaged over a day, is 35 µg/m³. How many times higher was the New York City reading?</p></li>
+<li><p>Now look at the <em>lowest</em> PM2.5 readings. What is strange about them? Find what the fact sheet says about this. If you were calculating an average, would you delete these rows? Explain your reasoning.</p></li>
+<li><p>One file is one hour. To follow a single monitor through the day you have to look in many files. This loop reads six of them without saving any, and keeps only the PM2.5 line for the Queens monitor:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>hour<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="m">14</span><span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="m">18</span><span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="m">22</span>
+<span class="k">do</span>
+<span class="w">    </span>curl<span class="w"> </span>-s<span class="w"> </span>https://s3-us-west-1.amazonaws.com/files.airnowtech.org/airnow/2023/20230607/HourlyData_20230607<span class="nv">$hour</span>.dat<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'|Queens|'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'|PM2.5|'</span>
+<span class="k">done</span>
+</pre></div>
+</div>
+<p>Run it, then change the list of hours to find the hour with the highest reading. Describe in two or three sentences what happened in Queens that afternoon, giving times as they were on the clock in New York.</p>
+</li>
+<li><p>The fact sheet calls these data “preliminary”. What does that mean, and where does it say you should go for the official record?</p></li>
 </ol>
 </section>
-<section id="part-7-your-data-inventory">
-<h2>Part 7. Your data inventory<a class="headerlink" href="#part-7-your-data-inventory" title="Link to this heading">#</a></h2>
-<p>In <code class="docutils literal notranslate"><span class="pre">data_report.md</span></code>, make a Markdown table with one row for each of the five datasets and these columns:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Dataset</p></th>
-<th class="head"><p>Provider</p></th>
-<th class="head"><p>Format</p></th>
-<th class="head"><p>Text or binary</p></th>
-<th class="head"><p>Structure</p></th>
-<th class="head"><p>Size</p></th>
-<th class="head"><p>Where the metadata live</p></th>
-</tr>
-</thead>
-</table>
+<hr class="docutils" />
+<section id="part-2-shapes-where-the-smoke-was">
+<h2>Part 2. Shapes: where the smoke was<a class="headerlink" href="#part-2-shapes-where-the-smoke-was" title="Link to this heading">#</a></h2>
+<p>Every day, analysts at NOAA look at satellite images and draw outlines around the smoke they can see.
+The outlines for June 7, 2023 are here:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">satepsanone</span><span class="o">.</span><span class="n">nesdis</span><span class="o">.</span><span class="n">noaa</span><span class="o">.</span><span class="n">gov</span><span class="o">/</span><span class="n">pub</span><span class="o">/</span><span class="n">FIRE</span><span class="o">/</span><span class="n">web</span><span class="o">/</span><span class="n">HMS</span><span class="o">/</span><span class="n">Smoke_Polygons</span><span class="o">/</span><span class="n">Shapefile</span><span class="o">/</span><span class="mi">2023</span><span class="o">/</span><span class="mi">06</span><span class="o">/</span><span class="n">hms_smoke20230607</span><span class="o">.</span><span class="n">zip</span>
+</pre></div>
 </div>
-<p><em>Structure</em> is one of the types from lecture: tabular, array, vector, or unstructured. For Part 5, give the size you calculated.</p>
-<p>Then add a sixth row for a dataset that <strong>you</strong> find. Choose something you might want to use in your final project. The <a class="reference internal" href="../projects.html"><span class="doc">Final Projects</span></a> page lists places to look. Give its URL in your report. If the file is smaller than 50 MB, download it and inspect it with the tools from this assignment. If it is larger, fill in the row from its documentation.</p>
+<ol class="arabic">
+<li><p>Download the file and unzip it into a folder called <code class="docutils literal notranslate"><span class="pre">hms</span></code>. List the files with their sizes. In one line each, say what each file is for.</p></li>
+<li><p>One of the files is plain text. Print it. What coordinate system are the outlines in?</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">file</span></code> on the <code class="docutils literal notranslate"><span class="pre">.dbf</span></code> file. How many records does it report? What is one record, in this dataset?</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">strings</span> <span class="pre">-n</span> <span class="pre">3</span></code> on the <code class="docutils literal notranslate"><span class="pre">.dbf</span></code> file and look at the first six lines. (<code class="docutils literal notranslate"><span class="pre">-n</span> <span class="pre">3</span></code> asks for any run of three or more readable characters.) What are the names of the columns in the attribute table? One of the values looks like <code class="docutils literal notranslate"><span class="pre">2023158</span> <span class="pre">1310</span></code>. What do you think it means? (June 7 is the 158th day of the year.)</p></li>
+<li><p>Each outline is labeled with how thick the smoke looked: <code class="docutils literal notranslate"><span class="pre">Light</span></code>, <code class="docutils literal notranslate"><span class="pre">Medium</span></code> or <code class="docutils literal notranslate"><span class="pre">Heavy</span></code>. Count how many outlines there are of each.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-a</span> <span class="pre">-o</span> <span class="pre">Heavy</span> <span class="pre">file</span></code> prints the word <code class="docutils literal notranslate"><span class="pre">Heavy</span></code> once for every time it appears, even in a binary file. Count the lines.</p>
+</div>
+</li>
+<li><p>Name one thing these outlines can tell you that the monitors in Part 1 cannot, and one thing the monitors can tell you that the outlines cannot.</p></li>
+</ol>
 </section>
-<section id="part-8-make-it-reproducible-and-hand-it-in">
-<h2>Part 8. Make it reproducible, and hand it in<a class="headerlink" href="#part-8-make-it-reproducible-and-hand-it-in" title="Link to this heading">#</a></h2>
+<hr class="docutils" />
+<section id="part-3-a-picture-the-smoke-from-space">
+<h2>Part 3. A picture: the smoke from space<a class="headerlink" href="#part-3-a-picture-the-smoke-from-space" title="Link to this heading">#</a></h2>
+<p>NASA’s Worldview service will make a picture of any part of the Earth on any day. This address asks for the northeastern United States and eastern Canada on June 7, 2023:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&amp;TIME=2023-06-07&amp;BBOX=36,-86,52,-64&amp;CRS=EPSG:4326&amp;LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&amp;WIDTH=1100&amp;HEIGHT=800&amp;FORMAT=image/jpeg
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">BBOX</span></code> is the box to show, given as south, west, north, east. <code class="docutils literal notranslate"><span class="pre">WIDTH</span></code> and <code class="docutils literal notranslate"><span class="pre">HEIGHT</span></code> are in pixels.</p>
 <ol class="arabic simple">
-<li><p>Put every download command you used into <code class="docutils literal notranslate"><span class="pre">get_data.sh</span></code>, in order, including the <code class="docutils literal notranslate"><span class="pre">unzip</span></code>. Use <code class="docutils literal notranslate"><span class="pre">#</span></code> comments to say which part each command belongs to.</p></li>
-<li><p>Test it. Make a new empty folder, copy only <code class="docutils literal notranslate"><span class="pre">get_data.sh</span></code> into it, run <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">get_data.sh</span></code>, and check that all the files arrive.</p></li>
-<li><p>Commit <code class="docutils literal notranslate"><span class="pre">data_report.md</span></code> and <code class="docutils literal notranslate"><span class="pre">get_data.sh</span></code> to your assignments repository and push. Run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> first to make sure that you are not adding any data files.</p></li>
+<li><p>Download the picture as <code class="docutils literal notranslate"><span class="pre">smoke_20230607.jpg</span></code> and open it in JupyterLab by double-clicking it in the file browser. Put it in your report (<code class="docutils literal notranslate"><span class="pre">![](smoke_20230607.jpg)</span></code>). Describe what you see. Where is the smoke, and where does it seem to be coming from? What is the large white swirl?</p></li>
+<li><p>Change the date to get the pictures for June 5, 6 and 8. On which days can you see the smoke clearly? What makes it hard to see on the others?</p></li>
+<li><p>Ask for the June 7 picture again with <code class="docutils literal notranslate"><span class="pre">FORMAT=image/png</span></code>. How big is each file, in bytes? The two pictures have the same number of pixels, so why is one so much larger?</p></li>
+<li><p>Now make a picture of your own. Change <code class="docutils literal notranslate"><span class="pre">TIME</span></code> and <code class="docutils literal notranslate"><span class="pre">BBOX</span></code> to show a place and a day that mean something to you: your home town, a storm, a fire, a dust storm, a volcanic eruption. The layer used above goes back to late 2015. For earlier dates, back to 2000, change <code class="docutils literal notranslate"><span class="pre">LAYERS</span></code> to <code class="docutils literal notranslate"><span class="pre">MODIS_Terra_CorrectedReflectance_TrueColor</span></code>. Put the picture in your report, with the address you used and a sentence about what it shows.</p></li>
+<li><p>Suppose you wanted to know how many micrograms of smoke were in each cubic meter of air over New York. Could you work that out from this picture? What does a picture store, and what would you need instead?</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="part-4-a-catalog-finding-satellite-data">
+<h2>Part 4. A catalog: finding satellite data<a class="headerlink" href="#part-4-a-catalog-finding-satellite-data" title="Link to this heading">#</a></h2>
+<p>The picture in Part 3 is only a picture. The measurements behind it are in data files, and NASA has hundreds of millions of them.
+You find the ones you want by asking a catalog. This address asks NASA’s catalog for every file of one satellite aerosol product (a measurement of how much haze is in the air) that covers New York on June 7, 2023:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://cmr.earthdata.nasa.gov/search/granules.json?short_name=AERDB_L2_VIIRS_SNPP&amp;temporal=2023-06-07T00:00:00Z,2023-06-07T23:59:59Z&amp;bounding_box=-76,39,-72,42
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Save the answer as <code class="docutils literal notranslate"><span class="pre">granules.json</span></code> and make a readable copy with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">json.tool</span></code>. Open the readable copy in JupyterLab. How is the file organized? How many data files (NASA calls them “granules”) did the catalog find?</p></li>
+<li><p>For the first granule, find the time it starts and ends, its size, and the address it can be downloaded from. The size has no units in the file. What do you think they are?</p></li>
+<li><p>Try to download that first granule with <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-L</span> <span class="pre">-O</span></code> followed by its address. Then look at what you got, with <code class="docutils literal notranslate"><span class="pre">wc</span> <span class="pre">-c</span></code>, <code class="docutils literal notranslate"><span class="pre">file</span></code> and <code class="docutils literal notranslate"><span class="pre">cat</span></code>. What happened, and why? (You do not need to fix it.)</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="part-5-a-grid-the-weather-that-steered-the-smoke">
+<h2>Part 5. A grid: the weather that steered the smoke<a class="headerlink" href="#part-5-a-grid-the-weather-that-steered-the-smoke" title="Link to this heading">#</a></h2>
+<p>Smoke goes where the wind takes it. On June 7 a slow-moving low pressure system sat over Nova Scotia, and the winds circling it carried the smoke from Quebec straight down to New York.
+Meteorologists look at this with maps of the “500 hPa height”: the altitude at which the air pressure is 500 hPa, which is about 5.5 km up.</p>
+<p>NOAA has this for every day of 2023, at 17 pressure levels, in one file:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">psl</span><span class="o">.</span><span class="n">noaa</span><span class="o">.</span><span class="n">gov</span><span class="o">/</span><span class="n">thredds</span><span class="o">/</span><span class="n">dodsC</span><span class="o">/</span><span class="n">Datasets</span><span class="o">/</span><span class="n">ncep</span><span class="o">.</span><span class="n">reanalysis</span><span class="o">.</span><span class="n">dailyavgs</span><span class="o">/</span><span class="n">pressure</span><span class="o">/</span><span class="n">hgt</span><span class="mf">.2023</span><span class="o">.</span><span class="n">nc</span>
+</pre></div>
+</div>
+<ol class="arabic">
+<li><p>Do not download it. Instead, add <code class="docutils literal notranslate"><span class="pre">.dds</span></code> to the end of the address and print the result with <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-s</span></code>. What are the dimensions of the variable <code class="docutils literal notranslate"><span class="pre">hgt</span></code>? How many numbers is that? Each one takes 4 bytes, so how big would the data be, in megabytes?</p></li>
+<li><p>We only want one level on one day. This address asks the server to cut that piece out and send it as a small NetCDF file:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://psl.noaa.gov/thredds/ncss/grid/Datasets/ncep.reanalysis.dailyavgs/pressure/hgt.2023.nc?var=hgt&amp;time=2023-06-07T00:00:00Z&amp;vertCoord=500&amp;accept=netcdf
+</pre></div>
+</div>
+<p>Download it as <code class="docutils literal notranslate"><span class="pre">hgt500_20230607.nc</span></code>. How big is it? Roughly what fraction is that of your answer to question 1?</p>
+</li>
+<li><p>Print the header with <code class="docutils literal notranslate"><span class="pre">ncdump</span> <span class="pre">-h</span></code>. What are the units of <code class="docutils literal notranslate"><span class="pre">hgt</span></code> and of <code class="docutils literal notranslate"><span class="pre">level</span></code>? What value marks missing data? What does the <code class="docutils literal notranslate"><span class="pre">platform</span></code> attribute say, and what does that tell you about where these numbers come from?</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">ncdump</span></code> is not found, open a Python console in JupyterLab and run
+<code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">xarray</span> <span class="pre">as</span> <span class="pre">xr;</span> <span class="pre">xr.open_dataset(&quot;hgt500_20230607.nc&quot;).info()</span></code>, which prints the same header.</p>
+</div>
+</li>
+<li><p>Look at the <code class="docutils literal notranslate"><span class="pre">title</span></code> in the global attributes. Something about it is wrong. What is it? Now run <code class="docutils literal notranslate"><span class="pre">ncdump</span> <span class="pre">-t</span> <span class="pre">-v</span> <span class="pre">time</span> <span class="pre">hgt500_20230607.nc</span></code> and look at the last few lines. Which do you believe, and what is the lesson?</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="part-6-scout-a-dataset-for-your-final-project">
+<h2>Part 6. Scout a dataset for your final project<a class="headerlink" href="#part-6-scout-a-dataset-for-your-final-project" title="Link to this heading">#</a></h2>
+<p>Your <a class="reference internal" href="../projects.html"><span class="doc">final project</span></a> needs a dataset, and now is a good time to start looking.
+Find one dataset that you might use. It can come from the list of archives at the end of the lecture or from anywhere else, as long as it is about climate, weather or the environment. It does not commit you to anything.</p>
+<p>Write a short “data card” for it in your report, with these headings:</p>
+<ul class="simple">
+<li><p><strong>Name and provider</strong></p></li>
+<li><p><strong>What it measures</strong>, and how (station, satellite, reanalysis, model)</p></li>
+<li><p><strong>Kind of data and format</strong> (table, grid, vector or raster; CSV, NetCDF and so on)</p></li>
+<li><p><strong>Coverage</strong>: what region, what years, how often, at what resolution</p></li>
+<li><p><strong>Size</strong>: of one file, and roughly of the whole dataset</p></li>
+<li><p><strong>How to get it</strong>: download, API, OPeNDAP or cloud storage, and whether you need an account. Give the address of one file, or the command that fetches it.</p></li>
+<li><p><strong>Where the metadata are</strong></p></li>
+<li><p><strong>License and citation</strong>: what you are allowed to do with it, and how the provider asks to be cited. If it has a DOI, give it.</p></li>
+<li><p><strong>One question</strong> you could try to answer with it</p></li>
+</ul>
+<p>If you can download one file without an account, do it and show the output of <code class="docutils literal notranslate"><span class="pre">file</span></code>, and of <code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">-5</span></code> (for text) or <code class="docutils literal notranslate"><span class="pre">ncdump</span> <span class="pre">-h</span></code> (for NetCDF).</p>
+</section>
+<hr class="docutils" />
+<section id="part-7-make-it-reproducible">
+<h2>Part 7. Make it reproducible<a class="headerlink" href="#part-7-make-it-reproducible" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p>Write a shell script, <code class="docutils literal notranslate"><span class="pre">get_data.sh</span></code>, that downloads every file you used in Parts 1 to 5: the AirNow file, the smoke outlines (unzipped into <code class="docutils literal notranslate"><span class="pre">hms</span></code>), the June 7 picture, <code class="docutils literal notranslate"><span class="pre">granules.json</span></code> and the 500 hPa file. Put a comment above each command saying what the file is.</p></li>
+<li><p>Test it. Make an empty folder somewhere else, copy the script into it, run it with <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">get_data.sh</span></code>, and check that all the files arrive.</p></li>
+<li><p>Git should hold your report, your two pictures and your script, and not the data. Create a file called <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> in your <code class="docutils literal notranslate"><span class="pre">data_formats</span></code> folder containing these four lines. Git will then ignore any file that matches them:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">*.</span><span class="n">dat</span>
+<span class="o">*.</span><span class="n">zip</span>
+<span class="o">*.</span><span class="n">nc</span>
+<span class="n">hms</span><span class="o">/</span>
+</pre></div>
+</div>
+<p>Add <code class="docutils literal notranslate"><span class="pre">granules.json</span></code> and your readable copy of it to the list as well.</p>
+</li>
+<li><p>Commit <code class="docutils literal notranslate"><span class="pre">data_report.md</span></code>, <code class="docutils literal notranslate"><span class="pre">get_data.sh</span></code>, <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> and your two pictures, and push. Run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> first and check that no data file is about to be committed. Then open your repository on GitHub and check that the report displays properly, pictures included.</p></li>
 </ol>
 </section>
 </section>
@@ -829,14 +856,13 @@ You will use only tools you already know: the Unix shell, JupyterLab, Markdown, 
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-hand-in">What to hand in</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#commands-you-will-need">Commands you will need</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-a-text-table-with-a-header-co2-at-mauna-loa">Part 1. A text table with a header: CO₂ at Mauna Loa</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2-one-dataset-three-formats-hurricane-sandy-at-the-battery">Part 2. One dataset, three formats: Hurricane Sandy at The Battery</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-3-a-binary-array-file-sea-surface-temperature">Part 3. A binary array file: sea surface temperature</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-4-vector-data-country-boundaries">Part 4. Vector data: country boundaries</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-5-looking-before-you-download-remote-metadata">Part 5. Looking before you download: remote metadata</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-6-citing-data-persistent-identifiers">Part 6. Citing data: persistent identifiers</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-7-your-data-inventory">Part 7. Your data inventory</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-8-make-it-reproducible-and-hand-it-in">Part 8. Make it reproducible, and hand it in</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-a-table-air-quality-monitors">Part 1. A table: air quality monitors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2-shapes-where-the-smoke-was">Part 2. Shapes: where the smoke was</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-3-a-picture-the-smoke-from-space">Part 3. A picture: the smoke from space</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-4-a-catalog-finding-satellite-data">Part 4. A catalog: finding satellite data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-5-a-grid-the-weather-that-steered-the-smoke">Part 5. A grid: the weather that steered the smoke</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-6-scout-a-dataset-for-your-final-project">Part 6. Scout a dataset for your final project</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-7-make-it-reproducible">Part 7. Make it reproducible</a></li>
 </ul>
   </nav></div>
 
