@@ -1471,7 +1471,8 @@ You can try it by hand. Add <code class="docutils literal notranslate"><span cla
 </div>
 </div>
 </div>
-<p>Then you can ask for one small piece. Here we ask for a single number: the pressure on day 302 of the year (October 29), at the 20th latitude and 114th longitude of the grid, which is the grid point nearest New York.</p>
+<p>Then you can ask for one small piece. Here we ask for a single number: the pressure on October 29 at the grid point nearest New York.
+The three numbers in square brackets are positions along time, latitude and longitude, counted from zero: <code class="docutils literal notranslate"><span class="pre">[302]</span></code> is October 29, <code class="docutils literal notranslate"><span class="pre">[20]</span></code> is 40°N and <code class="docutils literal notranslate"><span class="pre">[114]</span></code> is 285°E.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>curl<span class="w"> </span>-s<span class="w"> </span>-g<span class="w"> </span><span class="s2">"https://psl.noaa.gov/thredds/dodsC/Datasets/ncep.reanalysis.dailyavgs/surface/slp.2012.nc.ascii?slp[302][20][114]"</span>

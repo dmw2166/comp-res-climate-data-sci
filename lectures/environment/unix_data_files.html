@@ -711,7 +711,8 @@ grep "1998" GLB_Ts_dSST.csv
 </div>
 </div>
 </div>
-<p>That found the row for 1998. But be careful: <code class="docutils literal notranslate"><span class="pre">grep</span></code> matches the pattern <em>anywhere</em> on the line.</p>
+<p>That found the row for 1998. But be careful: <code class="docutils literal notranslate"><span class="pre">grep</span></code> matches the pattern <em>anywhere</em> on the line, and a <code class="docutils literal notranslate"><span class="pre">.</span></code> in a pattern stands for <em>any one character</em>.
+Let’s look for an annual mean of 1.28.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
@@ -726,6 +727,8 @@ grep "1.28" GLB_Ts_dSST.csv
 </div>
 </div>
 </div>
+<p>We got 2024, and also 1928: the pattern matched in the year column, with the <code class="docutils literal notranslate"><span class="pre">.</span></code> standing for the <code class="docutils literal notranslate"><span class="pre">9</span></code>.
+(To mean an actual dot, put a backslash in front of it: <code class="docutils literal notranslate"><span class="pre">&quot;1\.28&quot;</span></code>.)</p>
 <p>To say “the line must <em>start</em> with this”, put <code class="docutils literal notranslate"><span class="pre">^</span></code> at the front of the pattern. So <code class="docutils literal notranslate"><span class="pre">&quot;^2024,&quot;</span></code> means the year 2024 and nothing else.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
