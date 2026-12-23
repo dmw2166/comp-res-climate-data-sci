@@ -526,7 +526,11 @@
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#manipulating-array-dimensions">Manipulating array dimensions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#broadcasting">Broadcasting</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reduction-operations">Reduction Operations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reduction-operations">Reduction Operations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#more-kinds-of-plots">More kinds of plots</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#missing-data">Missing data</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-files">Data Files</a></li>
 </ul>
             </nav>
@@ -1569,6 +1573,50 @@ He we use <code class="docutils literal notranslate"><span class="pre">pcolormes
 <img alt="../../_images/2ef5a12b948c2eead9327d682b1822899f7e690bead7e36cf1cd4c5d18970051.png" src="../../_images/2ef5a12b948c2eead9327d682b1822899f7e690bead7e36cf1cd4c5d18970051.png" />
 </div>
 </div>
+<p>So far the axes of these plots show the <em>index</em> of each point (0 to 99 and 0 to 49). To put the real coordinates on the axes, give <code class="docutils literal notranslate"><span class="pre">pcolormesh</span></code> the x and y arrays as well. <code class="docutils literal notranslate"><span class="pre">colorbar</span></code> adds a scale for the colors, and <code class="docutils literal notranslate"><span class="pre">xlabel</span></code>, <code class="docutils literal notranslate"><span class="pre">ylabel</span></code> and <code class="docutils literal notranslate"><span class="pre">title</span></code> label the plot.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'y'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'sin(x) cos(y/2)'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'sin(x) cos(y/2)')
+</pre></div>
+</div>
+<img alt="../../_images/1cd813af0ed8179f1b1ae1bb323a2a5f00565d560601a9fc7cace6dce1fb01ea.png" src="../../_images/1cd813af0ed8179f1b1ae1bb323a2a5f00565d560601a9fc7cace6dce1fb01ea.png" />
+</div>
+</div>
+<p>Numpy has all the usual mathematical functions, and they work on whole arrays at once: <code class="docutils literal notranslate"><span class="pre">np.sqrt</span></code>, <code class="docutils literal notranslate"><span class="pre">np.exp</span></code>, <code class="docutils literal notranslate"><span class="pre">np.log</span></code>, <code class="docutils literal notranslate"><span class="pre">np.sin</span></code>, <code class="docutils literal notranslate"><span class="pre">np.arctan2</span></code> and many more.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">16</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([1., 2., 3., 4.])
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># arctan2(y, x) is the angle, in radians, of the point (x, y) from the x axis</span>
+<span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mi">4</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(np.float64(0.7853981633974483), 0.7853981633974483)
+</pre></div>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="manipulating-array-dimensions">
@@ -1876,6 +1924,104 @@ There are many different reduction operations. Here we will look at some of the 
 <img alt="../../_images/331d165497bfde6aa1ad9740893fc3dd35160d930724b5bcea8a187515471104.png" src="../../_images/331d165497bfde6aa1ad9740893fc3dd35160d930724b5bcea8a187515471104.png" />
 </div>
 </div>
+<section id="more-kinds-of-plots">
+<h3>More kinds of plots<a class="headerlink" href="#more-kinds-of-plots" title="Link to this heading">#</a></h3>
+<p>If you give <code class="docutils literal notranslate"><span class="pre">plot</span></code> a 2D array, it draws one line for each column. Here are ten of the 100 columns of <code class="docutils literal notranslate"><span class="pre">g</span></code>, each plotted against <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">g</span><span class="p">[:,</span> <span class="p">::</span><span class="mi">10</span><span class="p">],</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'g'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'y'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Ten columns of g'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'Ten columns of g')
+</pre></div>
+</div>
+<img alt="../../_images/32f2554f9302326cb4ba14cee8494d8613e06a5ee6080cc93a7a1f4d203034b0.png" src="../../_images/32f2554f9302326cb4ba14cee8494d8613e06a5ee6080cc93a7a1f4d203034b0.png" />
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">errorbar</span></code> draws a line with error bars. <code class="docutils literal notranslate"><span class="pre">xerr</span></code> gives horizontal bars and <code class="docutils literal notranslate"><span class="pre">yerr</span></code> vertical ones. Here the bars show the standard deviation of <code class="docutils literal notranslate"><span class="pre">g</span></code> along each row.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">g_xstd</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">errorbar</span><span class="p">(</span><span class="n">g_xmean</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">xerr</span><span class="o">=</span><span class="n">g_xstd</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'mean of g (bars: standard deviation)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'y'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0, 0.5, 'y')
+</pre></div>
+</div>
+<img alt="../../_images/1cbd01334642549521b4be51c3cdfb245bce44e25e94e4fc5d8d00499c5b38b8.png" src="../../_images/1cbd01334642549521b4be51c3cdfb245bce44e25e94e4fc5d8d00499c5b38b8.png" />
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">scatter</span></code> draws separate points instead of a line.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">g_xmean</span><span class="p">,</span> <span class="n">g_xstd</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'mean of each row'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'standard deviation of each row'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0, 0.5, 'standard deviation of each row')
+</pre></div>
+</div>
+<img alt="../../_images/e044f1dd35e25a14d7ca8835576c33afa4de94f4db6a481f10b3a1e860ed1710.png" src="../../_images/e044f1dd35e25a14d7ca8835576c33afa4de94f4db6a481f10b3a1e860ed1710.png" />
+</div>
+</div>
+</section>
+<section id="missing-data">
+<h3>Missing data<a class="headerlink" href="#missing-data" title="Link to this heading">#</a></h3>
+<p>Real data has gaps. Numpy marks a missing value with the special number <code class="docutils literal notranslate"><span class="pre">np.nan</span></code> (“not a number”). Any calculation that touches a <code class="docutils literal notranslate"><span class="pre">nan</span></code> gives <code class="docutils literal notranslate"><span class="pre">nan</span></code> back.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">h</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">h</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:</span><span class="mi">10</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>     <span class="c1"># pretend ten values are missing</span>
+<span class="n">h</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(nan)
+</pre></div>
+</div>
+</div>
+</div>
+<p>The functions <code class="docutils literal notranslate"><span class="pre">np.nanmean</span></code>, <code class="docutils literal notranslate"><span class="pre">np.nanstd</span></code>, <code class="docutils literal notranslate"><span class="pre">np.nanmax</span></code> and so on skip the missing values. They take an <code class="docutils literal notranslate"><span class="pre">axis</span></code> argument like the ordinary versions.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(-0.617843364290011)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># the mean of each row, skipping missing values (first five rows shown)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)[:</span><span class="mi">5</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([-4.83551686e-17, -6.33443302e-02, -1.26428365e-01, -1.88992879e-01,
+       -2.50780780e-01])
+</pre></div>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="data-files">
 <h2>Data Files<a class="headerlink" href="#data-files" title="Link to this heading">#</a></h2>
@@ -1981,7 +2127,11 @@ Later we will learn about NetCDF, the recommended way to store climate data.</p>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#manipulating-array-dimensions">Manipulating array dimensions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#broadcasting">Broadcasting</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reduction-operations">Reduction Operations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reduction-operations">Reduction Operations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#more-kinds-of-plots">More kinds of plots</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#missing-data">Missing data</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-files">Data Files</a></li>
 </ul>
   </nav></div>

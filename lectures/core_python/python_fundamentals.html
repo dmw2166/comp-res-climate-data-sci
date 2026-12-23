@@ -792,6 +792,32 @@ False
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># integer division: divide and throw away the remainder</span>
+<span class="mi">7</span> <span class="o">//</span> <span class="mi">2</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># the remainder itself (the "modulo" operator)</span>
+<span class="mi">7</span> <span class="o">%</span> <span class="mi">2</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># built in complex number support</span>
 <span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="mi">2</span><span class="n">j</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span><span class="o">-</span><span class="mi">4</span><span class="n">j</span><span class="p">)</span>
 </pre></div>
@@ -888,6 +914,23 @@ False
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Positive Number
 Huge number!
+</pre></div>
+</div>
+</div>
+</div>
+<p>To test whether two things are equal, use <code class="docutils literal notranslate"><span class="pre">==</span></code> (two equals signs). A single <code class="docutils literal notranslate"><span class="pre">=</span></code> assigns a value to a variable; it does not compare.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">unit</span> <span class="o">=</span> <span class="s1">'celsius'</span>
+<span class="k">if</span> <span class="n">unit</span> <span class="o">==</span> <span class="s1">'celsius'</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'metric'</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'not metric'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>metric
 </pre></div>
 </div>
 </div>
@@ -1155,6 +1198,19 @@ middle, skipping every other item [10, 12, 14]
 </div>
 </div>
 </div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># "in" works on strings too: is this letter in the word?</span>
+<span class="s1">'w'</span> <span class="ow">in</span> <span class="s1">'snow'</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
+</pre></div>
+</div>
+</div>
+</div>
 <p>Lists are not meant for math! They don’t have a datatype.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1198,6 +1254,25 @@ first: 1 second: 11
 first: 2 second: 12
 first: 3 second: 13
 first: 4 second: 14
+</pre></div>
+</div>
+</div>
+</div>
+<p>A very common pattern is a loop with an <code class="docutils literal notranslate"><span class="pre">if</span></code> inside it, to pick out the items you want. Start with an empty list and <code class="docutils literal notranslate"><span class="pre">append</span></code> each item that passes the test.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">temps</span> <span class="o">=</span> <span class="p">[</span><span class="mf">12.5</span><span class="p">,</span> <span class="mf">31.0</span><span class="p">,</span> <span class="mf">28.4</span><span class="p">,</span> <span class="mf">35.2</span><span class="p">,</span> <span class="mf">19.9</span><span class="p">]</span>
+
+<span class="n">hot</span> <span class="o">=</span> <span class="p">[]</span>                  <span class="c1"># an empty list</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">temps</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">t</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">:</span>
+        <span class="n">hot</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>     <span class="c1"># add t to the end of the list</span>
+<span class="n">hot</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[31.0, 35.2]
 </pre></div>
 </div>
 </div>
@@ -1375,6 +1450,24 @@ height (6, 0)
 age 40
 height (6, 0)
 99 ninety nine
+</pre></div>
+</div>
+</div>
+</div>
+<p>The loop-with-an-<code class="docutils literal notranslate"><span class="pre">if</span></code> pattern works on dictionaries as well.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">elevation</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'Denver'</span><span class="p">:</span> <span class="mi">1609</span><span class="p">,</span> <span class="s1">'New York'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'Mexico City'</span><span class="p">:</span> <span class="mi">2240</span><span class="p">,</span> <span class="s1">'Miami'</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
+
+<span class="k">for</span> <span class="n">city</span><span class="p">,</span> <span class="n">meters</span> <span class="ow">in</span> <span class="n">elevation</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">meters</span> <span class="o">&gt;</span> <span class="mi">1000</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">city</span><span class="p">,</span> <span class="s1">'is high up'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Denver is high up
+Mexico City is high up
 </pre></div>
 </div>
 </div>
