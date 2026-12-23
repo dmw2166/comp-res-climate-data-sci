@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://dmw2166.github.io/assignments/cmip.html" />
 <meta property="og:site_name" content="Project name not set" />
-<meta property="og:description" content="Global temperatures are increasing due to the effects of anthropogenic greenhouse gas emissions. This has many potentially disastrous consequences for many people around the world. One of the conce..." />
-<meta property="og:image" content="https://user-images.githubusercontent.com/14314623/210852697-83d3e1f6-d7fa-416b-a6d0-b830a9a76f08.png" />
-<meta property="og:image:alt" content="Screen Shot 2023-01-04 at 9.00.44 PM.png" />
-<meta name="description" content="Global temperatures are increasing due to the effects of anthropogenic greenhouse gas emissions. This has many potentially disastrous consequences for many people around the world. One of the conce..." />
+<meta property="og:description" content="Global temperatures are increasing due to the effects of anthropogenic greenhouse gas emissions. This has many potentially disastrous consequences for people around the world. One of the concerns i..." />
+<meta property="og:image" content="https://dmw2166.github.io/comp-res-climate-data-sci/_static/eeds-logo.png" />
+<meta property="og:image:alt" content="Project name not set" />
+<meta name="description" content="Global temperatures are increasing due to the effects of anthropogenic greenhouse gas emissions. This has many potentially disastrous consequences for people around the world. One of the concerns i..." />
 
     <title>Assignment: Calculate wet bulb temperature for CMIP6 models &#8212; Computing and Research Methods for Climate Data Science</title>
   
@@ -68,6 +68,8 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'assignments/cmip';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="canonical" href="https://dmw2166.github.io/comp-res-climate-data-sci/assignments/cmip.html" />
@@ -161,6 +163,10 @@
     </div>
   
 
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
   
 </div>
 
@@ -290,6 +296,7 @@
 
 
 
+<li class="toctree-l1"><a class="reference internal" href="climate_libraries_geopandas.html">Assignment: Climate Libraries, GeoPandas, and Timeseries</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Additional Topics (Not Covered in Class)</span></p>
 <ul class="nav bd-sidenav">
@@ -483,7 +490,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -499,6 +508,21 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background-wet-bulb-temperature">Background: wet bulb temperature</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#set-up-and-open-the-cmip6-catalog">1. Set up and open the CMIP6 catalog</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#find-and-load-temperature-and-relative-humidity">2. Find and load temperature and relative humidity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#write-a-function-for-wet-bulb-temperature">3. Write a function for wet bulb temperature</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-a-timeseries-of-extreme-wet-bulb-temperature">4. Plot a timeseries of extreme wet bulb temperature</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-the-future-scenarios">5. Load the future scenarios</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-the-historical-and-future-experiments">6. Compare the historical and future experiments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#map-where-the-extremes-occur">7. Map where the extremes occur</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -510,53 +534,92 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="assignment-calculate-wet-bulb-temperature-for-cmip6-models">
 <h1>Assignment: Calculate wet bulb temperature for CMIP6 models<a class="headerlink" href="#assignment-calculate-wet-bulb-temperature-for-cmip6-models" title="Link to this heading">#</a></h1>
-<p>Global temperatures are increasing due to the effects of anthropogenic greenhouse gas emissions. This has many potentially disastrous consequences for many people around the world. One of the concerns is that in hot and humid climates, depending on the humidity and increase in temperature could lead to fatal conditions.
-One way to quantify the combined effect of temperature and humidity for human health is the wet bulb temperature (WBT), which can be approximated as:</p>
-<p><img alt="Screen Shot 2023-01-04 at 9.00.44 PM.png" src="https://user-images.githubusercontent.com/14314623/210852697-83d3e1f6-d7fa-416b-a6d0-b830a9a76f08.png" /></p>
-<p><a class="reference external" href="https://journals.ametsoc.org/view/journals/apme/50/11/jamc-d-11-0143.1.xml">source</a></p>
-<p><a class="reference external" href="https://en.wikipedia.org/wiki/Wet-bulb_temperature#:~:text=Wet%2Dbulb%20temperature%20and%20health,-See%20also%3A%20Effects&amp;amp;text=A%20sustained%20wet%2Dbulb%20temperature,to%20gaining%20heat%20from%20it.">“The wet-bulb temperature is the lowest temperature that can be reached under current ambient conditions by the evaporation of water only”</a>. Simply put, if the wet bulb temperature gets too high, the evaporation of sweat can not cool the human body sufficiently.</p>
-<p>A sustained wet bulb temperature &gt;35C is likely to be fatal, but lower WBT can also be dangerous depending on other external factors (e.g. solar radiation and insufficient air flow). From <a class="reference external" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7209987/">Raymond et al. 2020</a>: “for example, regions affected by the deadly 2003 European and 2010 Russian heat waves experienced TW values no greater than 28°C”</p>
+<p>Global temperatures are increasing due to the effects of anthropogenic greenhouse gas emissions. This has many potentially disastrous consequences for people around the world. One of the concerns is that in hot and humid climates, the combination of rising temperature and humidity could lead to fatal conditions.</p>
 <p>This exercise aims to practice working with the CMIP6 cloud archive by computing the wet bulb temperature from available variables and summarizing the results in timeseries plots.</p>
+<section id="background-wet-bulb-temperature">
+<h2>Background: wet bulb temperature<a class="headerlink" href="#background-wet-bulb-temperature" title="Link to this heading">#</a></h2>
+<p>One way to quantify the combined effect of temperature and humidity for human health is the wet bulb temperature (WBT), which can be approximated as:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+T_w = {} &amp; T \arctan\left[0.151977\,(RH + 8.313659)^{1/2}\right] \\
+&amp; + \arctan(T + RH) - \arctan(RH - 1.676331) \\
+&amp; + 0.00391838\,RH^{3/2} \arctan(0.023101\,RH) - 4.686035
+\end{aligned}
+\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(T\)</span> is the air temperature in °C and <span class="math notranslate nohighlight">\(RH\)</span> is the relative humidity in percent (<a class="reference external" href="https://journals.ametsoc.org/view/journals/apme/50/11/jamc-d-11-0143.1.xml">source</a>).</p>
 <blockquote>
-<div><p>Lets start by importing matplotlib, xarray, numpy, and combined_preprocessing from xmip.preprocessing. Set the default figure size to (12, 6).</p>
+<div><p><a class="reference external" href="https://en.wikipedia.org/wiki/Wet-bulb_temperature#:~:text=Wet%2Dbulb%20temperature%20and%20health,-See%20also%3A%20Effects&amp;amp;text=A%20sustained%20wet%2Dbulb%20temperature,to%20gaining%20heat%20from%20it.">“The wet-bulb temperature is the lowest temperature that can be reached under current ambient conditions by the evaporation of water only.”</a></p>
 </div></blockquote>
+<p>Simply put, if the wet bulb temperature gets too high, the evaporation of sweat cannot cool the human body sufficiently.</p>
+<p>A sustained wet bulb temperature above 35°C is likely to be fatal, but lower WBT can also be dangerous depending on other external factors (e.g. solar radiation and insufficient air flow). From <a class="reference external" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7209987/">Raymond et al. 2020</a>:</p>
 <blockquote>
-<div><p>Then load the intake-esm collection for CMIP6 data on Google Cloud Storage (you can use xmip, as we did in the lecture, or set this up according to the <a class="reference external" href="http://gallery.pangeo.io/repos/pangeo-gallery/cmip6/intake_ESM_example.html">pangeo instructions</a>). The result should be the same.</p>
+<div><p>“for example, regions affected by the deadly 2003 European and 2010 Russian heat waves experienced TW values no greater than 28°C”</p>
 </div></blockquote>
+</section>
+<section id="set-up-and-open-the-cmip6-catalog">
+<h2>1. Set up and open the CMIP6 catalog<a class="headerlink" href="#set-up-and-open-the-cmip6-catalog" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Import matplotlib, xarray, numpy, and <code class="docutils literal notranslate"><span class="pre">combined_preprocessing</span></code> from <code class="docutils literal notranslate"><span class="pre">xmip.preprocessing</span></code>.</p></li>
+<li><p>Set the default figure size to (12, 6).</p></li>
+<li><p>Load the intake-esm collection for CMIP6 data on Google Cloud Storage. You can use xmip, as we did in the lecture, or set this up according to the <a class="reference external" href="http://gallery.pangeo.io/repos/pangeo-gallery/cmip6/intake_ESM_example.html">Pangeo instructions</a>. The result should be the same.</p></li>
+</ul>
+</section>
+<section id="find-and-load-temperature-and-relative-humidity">
+<h2>2. Find and load temperature and relative humidity<a class="headerlink" href="#find-and-load-temperature-and-relative-humidity" title="Link to this heading">#</a></h2>
+<p>The ingredients we need for wet bulb temperature are surface temperature and relative humidity.</p>
+<p><strong>Find the variables.</strong> Look them up in the <a class="reference external" href="https://docs.google.com/spreadsheets/d/1UUtoz6Ofyjlpx5LdqhKcwHFz2SGoTQV2_yekHyMfL9Y/edit#gid=1221485271">spreadsheet</a> from the lecture. You can enter multiple variables in the search query like so: <code class="docutils literal notranslate"><span class="pre">.search(...,</span> <span class="pre">variable_id=['a',</span> <span class="pre">'b'],</span> <span class="pre">...)</span></code>.</p>
+<p><strong>Search the catalog</strong> for those variables, with:</p>
+<ul class="simple">
+<li><p>the <code class="docutils literal notranslate"><span class="pre">'historical'</span></code> experiment</p></li>
+<li><p>the native model grid</p></li>
+<li><p>monthly output</p></li>
+<li><p>three models (<code class="docutils literal notranslate"><span class="pre">['NorESM2-MM',</span> <span class="pre">'MPI-ESM1-2-LR',</span> <span class="pre">'CanESM5']</span></code> are recommended, but feel free to explore)</p></li>
+<li><p>a single member (<code class="docutils literal notranslate"><span class="pre">'r1i1p1f1'</span></code>) for starters</p></li>
+</ul>
+<p><strong>Load the data</strong> into a dictionary of xarray datasets like we did in the lecture.</p>
+<p><em>Check out some more models/members later if you are curious!</em></p>
+</section>
+<section id="write-a-function-for-wet-bulb-temperature">
+<h2>3. Write a function for wet bulb temperature<a class="headerlink" href="#write-a-function-for-wet-bulb-temperature" title="Link to this heading">#</a></h2>
+<p>Write a function that calculates wet bulb temperature from temperature and relative humidity, according to the formula above.</p>
 <blockquote>
-<div><p>The ingredients we need for wet bulb temperature are surface temperature and relative humidity.</p>
+<div><p>🚨 <strong>Watch the units</strong> and convert if necessary! You can always check the units by looking at the metadata of a variable (<code class="docutils literal notranslate"><span class="pre">ds['your_variable'].attrs['units']</span></code>).</p>
 </div></blockquote>
-<blockquote>
-<div><p>Find the relevant variables using the <a class="reference external" href="https://docs.google.com/spreadsheets/d/1UUtoz6Ofyjlpx5LdqhKcwHFz2SGoTQV2_yekHyMfL9Y/edit#gid=1221485271">spreadheet</a> from the lecture. You can enter multiple variables in the search query like so: <code class="docutils literal notranslate"><span class="pre">.search(...,</span> <span class="pre">variable_id=['a',</span> <span class="pre">'b'],</span> <span class="pre">...)</span></code>.</p>
-</div></blockquote>
-<blockquote>
-<div><p>Select a subset of the variables, the <code class="docutils literal notranslate"><span class="pre">'historical'</span></code> experiment, the native model grid, monthly output, thres models (<code class="docutils literal notranslate"><span class="pre">['NorESM2-MM',</span> <span class="pre">'MPI-ESM1-2-LR',</span> <span class="pre">'CanESM5']</span></code> are recommended but feel free to explore), and a single member (<code class="docutils literal notranslate"><span class="pre">'r1i1p1f1'</span></code>) for starters. <em>Check out some more models/members later if you are curious!</em></p>
-</div></blockquote>
-<blockquote>
-<div><p>Then load the data into a dictionary of xarray datasets like we did in the lecture.</p>
-</div></blockquote>
-<blockquote>
-<div><p>Now lets calculate the wet bulb temperature according to the formula above. Write a function that calculates wet bulb temperature from temperature and humidity.</p>
-</div></blockquote>
-<blockquote>
-<div><p>🚨 Watch the units and convert if necessary! You can always check the units by looking at the metadata of a variable (<code class="docutils literal notranslate"><span class="pre">ds['your_variable'].attrs['units]</span></code>).</p>
-</div></blockquote>
-<blockquote>
-<div><p>A good test to see if your function is doint the right thing is to calculate the example from the <a class="reference external" href="https://journals.ametsoc.org/view/journals/apme/50/11/jamc-d-11-0143.1.xml">paper</a>: For relative humidity of 50% and temperature of 20C, we expect ~13.7C for the wet bulb temperature.</p>
-</div></blockquote>
-<blockquote>
-<div><p>To get an idea of the extremes globally lets compute the 90th percentile (<code class="docutils literal notranslate"><span class="pre">xarray.DataArray.quantile()</span></code> is your friend) of wet bulb temperature at every timesteps and then compute the annual average of that and plot is as a timeseries for each model.</p>
-</div></blockquote>
-<blockquote>
-<div><p>What we are really interested in is to see how these extreme WBT are going to evolve in the future. Lets use your new CMIP6 skills to get some more data!
-Make another query to get two of the future scenario experiments (<code class="docutils literal notranslate"><span class="pre">ssp585</span></code> and <code class="docutils literal notranslate"><span class="pre">ssp245</span></code>- the ‘worst case’ and ‘middle of the road’ scenarios) for the same models and load them into separate dataset_dictionaries.</p>
-</div></blockquote>
-<blockquote>
-<div><p>Plot the same quantity as before (90th percentile in space and annual maximum) for each model and all 3 experiments to see how each model predicts wet bulb temperature extremes until the end of the century. Use color/linestyle/lineweight to separate the experiments.</p>
-</div></blockquote>
-<blockquote>
-<div><p>As a final step, lets look where these extremes occur. Plot a map of an annual average from 2099-2100 for each model and scenario. Make sure to restrict the colormap to + 30 to see where extremes occur</p>
-</div></blockquote>
+<p><strong>Test your function.</strong> A good test to see if your function is doing the right thing is to calculate the example from the <a class="reference external" href="https://journals.ametsoc.org/view/journals/apme/50/11/jamc-d-11-0143.1.xml">paper</a>: for a relative humidity of 50% and a temperature of 20°C, we expect about 13.7°C for the wet bulb temperature.</p>
+</section>
+<section id="plot-a-timeseries-of-extreme-wet-bulb-temperature">
+<h2>4. Plot a timeseries of extreme wet bulb temperature<a class="headerlink" href="#plot-a-timeseries-of-extreme-wet-bulb-temperature" title="Link to this heading">#</a></h2>
+<p>To get an idea of the extremes globally:</p>
+<ol class="arabic simple">
+<li><p>Compute the 90th percentile of wet bulb temperature at every timestep (<code class="docutils literal notranslate"><span class="pre">xarray.DataArray.quantile()</span></code> is your friend).</p></li>
+<li><p>Compute the annual average of that.</p></li>
+<li><p>Plot it as a timeseries for each model.</p></li>
+</ol>
+</section>
+<section id="load-the-future-scenarios">
+<h2>5. Load the future scenarios<a class="headerlink" href="#load-the-future-scenarios" title="Link to this heading">#</a></h2>
+<p>What we are really interested in is to see how these extreme WBT values are going to evolve in the future. Let’s use your new CMIP6 skills to get some more data!</p>
+<p>Make another query to get two of the future scenario experiments for the same models:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ssp585</span></code>, the “worst case” scenario</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ssp245</span></code>, the “middle of the road” scenario</p></li>
+</ul>
+<p>Load them into separate dataset dictionaries.</p>
+</section>
+<section id="compare-the-historical-and-future-experiments">
+<h2>6. Compare the historical and future experiments<a class="headerlink" href="#compare-the-historical-and-future-experiments" title="Link to this heading">#</a></h2>
+<p>Plot the same quantity as in part 4 for each model and all three experiments, to see how each model predicts wet bulb temperature extremes until the end of the century.</p>
+<p>Use color, linestyle, or line weight to separate the experiments.</p>
+</section>
+<section id="map-where-the-extremes-occur">
+<h2>7. Map where the extremes occur<a class="headerlink" href="#map-where-the-extremes-occur" title="Link to this heading">#</a></h2>
+<p>As a final step, let’s look at where these extremes occur.</p>
+<ul class="simple">
+<li><p>Plot a map of the annual average from 2099–2100 for each model and scenario.</p></li>
+<li><p>Restrict the colormap to values above 30°C to see where the extremes occur.</p></li>
+</ul>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -613,6 +676,30 @@ Make another query to get two of the future scenario experiments (<code class="d
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background-wet-bulb-temperature">Background: wet bulb temperature</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#set-up-and-open-the-cmip6-catalog">1. Set up and open the CMIP6 catalog</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#find-and-load-temperature-and-relative-humidity">2. Find and load temperature and relative humidity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#write-a-function-for-wet-bulb-temperature">3. Write a function for wet bulb temperature</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-a-timeseries-of-extreme-wet-bulb-temperature">4. Plot a timeseries of extreme wet bulb temperature</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-the-future-scenarios">5. Load the future scenarios</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-the-historical-and-future-experiments">6. Compare the historical and future experiments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#map-where-the-extremes-occur">7. Map where the extremes occur</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

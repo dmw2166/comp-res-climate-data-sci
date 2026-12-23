@@ -19,7 +19,7 @@ Review the chapters listed for a class alongside that week's lecture.
 | 10 | Gridded data: Xarray fundamentals | {doc}`Xarray <lectures/xarray/xarray_intro>`, {doc}`Xarray Fundamentals <lectures/xarray/xarray>` | {doc}`Xarray fundamentals <assignments/basic_xarray>`; final project description (see {doc}`Final Projects <projects>`) |
 | 11 | More Xarray and maps: interpolation, groupby, map projections | {doc}`Xarray, part 2 <lectures/xarray/xarray-part2>`, {doc}`Maps with Cartopy <lectures/mapping_cartopy>`, {doc}`Xarray Tips and Tricks <lectures/xarray/xarray_tips_and_tricks>` | {doc}`More Xarray <assignments/more_xarray>`; practice: {doc}`Maps <assignments/cartopy>` |
 | 12 | Climate model data: CMIP6 | {doc}`Model Output <lectures/models/intro_models>`, {doc}`CMIP6 <lectures/models/cmip>` | Practice: {doc}`CMIP6 <assignments/cmip>` |
-| 13 | Climate-specific libraries, vector geospatial data, and timeseries analysis | {doc}`xclim, xesmf, and MetPy <lectures/climate_libraries>`, {doc}`GeoPandas and Timeseries <lectures/geopandas_timeseries>` | Final project work time |
+| 13 | Climate-specific libraries, vector geospatial data, and timeseries analysis | {doc}`xclim, xesmf, and MetPy <lectures/climate_libraries>`, {doc}`GeoPandas and Timeseries <lectures/geopandas_timeseries>` | Practice: {doc}`Climate Libraries, GeoPandas, and Timeseries <assignments/climate_libraries_geopandas>`; final project work time |
 | 14 | Final project presentations | {doc}`Final Projects <projects>` | |
 
 ## Chapters not covered in class

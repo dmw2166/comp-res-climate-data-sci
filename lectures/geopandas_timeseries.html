@@ -75,7 +75,7 @@
     <link rel="canonical" href="https://dmw2166.github.io/comp-res-climate-data-sci/lectures/geopandas_timeseries.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Model validation: Comparing a state estimate to observations" href="models/regridding.html" />
+    <link rel="next" title="Assignment: Climate Libraries, GeoPandas, and Timeseries" href="../assignments/climate_libraries_geopandas.html" />
     <link rel="prev" title="Climate-Specific Python Libraries: xclim, xesmf, and MetPy" href="climate_libraries.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -296,6 +296,7 @@
 
 
 
+<li class="toctree-l1"><a class="reference internal" href="../assignments/climate_libraries_geopandas.html">Assignment: Climate Libraries, GeoPandas, and Timeseries</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Additional Topics (Not Covered in Class)</span></p>
 <ul class="nav bd-sidenav">
@@ -545,7 +546,7 @@
 </li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#final-notes">Final notes</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-reading">Further reading</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-small-assignment-idea">A small assignment idea</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assignment">Assignment</a></li>
 </ul>
 </li>
 </ul>
@@ -1675,16 +1676,9 @@ Hamed-Rao modified Mann-Kendall (autocorr-aware):
 <li><p>pymannkendall: <a class="github reference external" href="https://github.com/mmhs013/pymannkendall">mmhs013/pymannkendall</a></p></li>
 </ul>
 </section>
-<section id="a-small-assignment-idea">
-<h2>A small assignment idea<a class="headerlink" href="#a-small-assignment-idea" title="Link to this heading">#</a></h2>
-<p>For the final project bridge: pick one US state. Use GeoPandas + ERA5 (Open-Meteo) data to:</p>
-<ol class="arabic simple">
-<li><p>Plot a 40-year timeseries of annual mean temperature averaged over your state</p></li>
-<li><p>Compute the linear trend with proper effective-sample-size-adjusted p-value</p></li>
-<li><p>Compute the same trend using Mann-Kendall — do you reach the same conclusion?</p></li>
-<li><p>Make a choropleth map showing how the warming rate compares across all 48 contiguous states (you’d need to fetch data for each state’s centroid; or use a gridded dataset and aggregate)</p></li>
-</ol>
-<p>The skills practiced cover most of what’s been taught: pandas, xarray, matplotlib, cartopy, and now GeoPandas + statistics.</p>
+<section id="assignment">
+<h2>Assignment<a class="headerlink" href="#assignment" title="Link to this heading">#</a></h2>
+<p>The assignment for this lecture is Part 2 of <a class="reference internal" href="../assignments/climate_libraries_geopandas.html"><span class="std std-doc">Assignment: Climate Libraries, GeoPandas, and Timeseries</span></a>.</p>
 </section>
 </section>
 
@@ -1728,11 +1722,11 @@ Hamed-Rao modified Mann-Kendall (autocorr-aware):
       </div>
     </a>
     <a class="right-next"
-       href="models/regridding.html"
+       href="../assignments/climate_libraries_geopandas.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Model validation: Comparing a state estimate to observations</p>
+        <p class="prev-next-title">Assignment: Climate Libraries, GeoPandas, and Timeseries</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1787,7 +1781,7 @@ Hamed-Rao modified Mann-Kendall (autocorr-aware):
 </li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#final-notes">Final notes</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-reading">Further reading</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-small-assignment-idea">A small assignment idea</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assignment">Assignment</a></li>
 </ul>
 </li>
 </ul>
