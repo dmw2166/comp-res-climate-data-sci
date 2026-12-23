@@ -14,8 +14,11 @@ The physical server is called "chopin" and lives at LDEO.
 
 | Location | Quota | Use it for |
 |----------|:-----:|------------|
-| Your home directory | 10 GB | Code and notebooks. Home directories are backed up. |
-| `/data9/G5053/work/your_username` | 50 GB | Large datasets |
+| `/home/your_username` (your home directory) | 10 GB | Code and notebooks. Home directories are backed up. |
+| `/data9/G5053/work/your_username` (your work directory) | 50 GB | Large datasets |
+
+In both paths, replace `your_username` with your own username.
+In the terminal, your home directory can also be written as `~`, so `cd ~` takes you there from anywhere, and `~/assignments` means the `assignments` folder inside your home directory.
 
 ## Logging out
 
