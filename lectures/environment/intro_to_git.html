@@ -73,7 +73,7 @@
     <link rel="canonical" href="https://dmw2166.github.io/comp-res-climate-data-sci/lectures/environment/intro_to_git.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Assignment: Files, Git, and Github" href="../../assignments/files_markdown_git.html" />
+    <link rel="next" title="Intro to Markdown" href="intro_to_markdown.html" />
     <link rel="prev" title="Assignment: Intro to Unix" href="../../assignments/intro_unix.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -240,8 +240,10 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="intro_to_jupyterlab.html">Intro to JupyterLab</a></li>
 <li class="toctree-l1"><a class="reference internal" href="intro_to_unix.html">Intro to Unix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="unix_data_files.html">Unix for Data Files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assignments/intro_unix.html">Assignment: Intro to Unix</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Intro to Git for Version Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro_to_markdown.html">Intro to Markdown</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assignments/files_markdown_git.html">Assignment: Files, Git, and Github</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../data.html">All About Data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../assignments/data_problems.html">Assignment: Data Formats and Access</a></li>
@@ -587,16 +589,37 @@ git diff      # view file content differences
 <h2>Using Git / GitHub from remote JupyterHub<a class="headerlink" href="#using-git-github-from-remote-jupyterhub" title="Link to this heading">#</a></h2>
 <p>The recommended way to move code in and out of a remote hub is via git / GitHub.
 You should clone your project repo from the terminal and use git pull / git push to update and push changes.
-In order to push data to GitHub from the hub, you will need to set up GitHub authentication. To do this, we will need to generate an SSH key and connect it with github. Within your home directory tracked by git on Chopin, run:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span><span class="o">-</span><span class="n">keygen</span> <span class="o">-</span><span class="n">t</span> <span class="n">rsa</span> <span class="o">-</span><span class="n">b</span> <span class="mi">4096</span> <span class="o">-</span><span class="n">C</span> <span class="n">dmw2166</span><span class="nd">@Columbia</span><span class="o">.</span><span class="n">edu</span>
+In order to push data to GitHub from the hub, you will need to set up GitHub authentication. To do this, we will need to generate an SSH key and connect it with github. You only do this once. In a terminal on Chopin, run:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span><span class="o">-</span><span class="n">keygen</span> <span class="o">-</span><span class="n">t</span> <span class="n">rsa</span> <span class="o">-</span><span class="n">b</span> <span class="mi">4096</span> <span class="o">-</span><span class="n">C</span> <span class="n">dmw2166</span><span class="nd">@Columbia</span><span class="o">.</span><span class="n">edu</span>
 </pre></div>
 </div>
-<p>but replace the email address with yours associated with git.</p>
-<p>We then need to give Github our public key under Settings and SSH and GPG keys on <a class="reference external" href="http://github.com">github.com</a></p>
+<p>but replace the email address with yours associated with git.
+Press Enter at each question to accept the default file name and an empty passphrase.</p>
+<p>This makes two files in the hidden directory <code class="docutils literal notranslate"><span class="pre">~/.ssh</span></code>: a private key, <code class="docutils literal notranslate"><span class="pre">id_rsa</span></code>, which never leaves chopin, and a public key, <code class="docutils literal notranslate"><span class="pre">id_rsa.pub</span></code>, which you give to GitHub.
+Print the public key:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span> <span class="o">~/.</span><span class="n">ssh</span><span class="o">/</span><span class="n">id_rsa</span><span class="o">.</span><span class="n">pub</span>
+</pre></div>
+</div>
+<p>Copy the whole line that is printed, from <code class="docutils literal notranslate"><span class="pre">ssh-rsa</span></code> to your email address.
+On <a class="reference external" href="http://github.com">github.com</a>, click your picture at the top right, then Settings, then “SSH and GPG keys”, then “New SSH key”. Paste the line into the “Key” box and save.</p>
+<p>Check that it worked:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span> <span class="o">-</span><span class="n">T</span> <span class="n">git</span><span class="nd">@github</span><span class="o">.</span><span class="n">com</span>
+</pre></div>
+</div>
+<p>The first time, you are asked whether to continue connecting; type <code class="docutils literal notranslate"><span class="pre">yes</span></code>. You should then see <code class="docutils literal notranslate"><span class="pre">Hi</span> <span class="pre">&lt;your</span> <span class="pre">username&gt;!</span> <span class="pre">You've</span> <span class="pre">successfully</span> <span class="pre">authenticated</span></code>.</p>
 <p>You should do your github work on the course Jupyterhub on Chopin.</p>
 </section>
 <section id="collaborating-with-git-and-github">
 <h2>Collaborating with Git and Github<a class="headerlink" href="#collaborating-with-git-and-github" title="Link to this heading">#</a></h2>
+<p>There are two ways to connect a repository on chopin with one on GitHub.</p>
+<p><strong>If the repository already exists on GitHub</strong>, make a copy of it on chopin with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code>.
+On the repository’s page on GitHub, click the green “Code” button, choose “SSH”, and copy the address. Then:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~</span>
+<span class="n">git</span> <span class="n">clone</span> <span class="n">git</span><span class="nd">@github</span><span class="o">.</span><span class="n">com</span><span class="p">:</span><span class="o">&lt;</span><span class="n">your</span> <span class="n">username</span><span class="o">&gt;/&lt;</span><span class="n">repository</span> <span class="n">name</span><span class="o">&gt;.</span><span class="n">git</span>
+</pre></div>
+</div>
+<p>This makes a new directory with the name of the repository, already connected to GitHub.</p>
+<p><strong>If the repository only exists on chopin</strong> (you made it with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code>):</p>
 <ul>
 <li><p>Create a new repository on GitHub</p></li>
 <li><p>Follow the instructions and run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">add</span> <span class="pre">origin</span> <span class="pre">&lt;repo</span> <span class="pre">url&gt;</span></code> on your local repo</p>
@@ -615,7 +638,13 @@ make sure you click the SSH box. The repo URL should look something like <code c
 </li>
 <li><p>make your changes and stage them with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code>,</p></li>
 <li><p>commit your changes with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-m</span></code>, and</p></li>
-<li><p>upload the changes to GitHub with<code class="docutils literal notranslate"> <span class="pre">git</span> <span class="pre">push</span> <span class="pre">origin</span> <span class="pre">main</span></code></p></li>
+<li><p>upload the changes to GitHub with<code class="docutils literal notranslate"> <span class="pre">git</span> <span class="pre">push</span> <span class="pre">origin</span> <span class="pre">main</span></code></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">main</span></code> is the name of the branch. Older versions of git call the first branch <code class="docutils literal notranslate"><span class="pre">master</span></code> instead, and then <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">origin</span> <span class="pre">main</span></code> fails with “src refspec main does not match any”.
+Rename the branch once with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span> <span class="pre">-M</span> <span class="pre">main</span></code> and push again.</p>
+</div>
+</li>
 <li><p>update your local repo with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">origin</span> <span class="pre">main</span></code></p></li>
 </ul>
 <p>All of the above commands are available from our course’s cloud-based JupyterHub.
@@ -664,11 +693,11 @@ This is an excellent way to move code in and out of your cloud-based environment
       </div>
     </a>
     <a class="right-next"
-       href="../../assignments/files_markdown_git.html"
+       href="intro_to_markdown.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Assignment: Files, Git, and Github</p>
+        <p class="prev-next-title">Intro to Markdown</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

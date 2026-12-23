@@ -11,10 +11,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://dmw2166.github.io/lectures/data.html" />
 <meta property="og:site_name" content="Project name not set" />
-<meta property="og:description" content="So far in this course you have worked with files you made yourself. From here on, almost everything you do will start with data that somebody else produced: a weather service, a space agency, a mod..." />
+<meta property="og:description" content="Up to now you have only worked with files you made yourself. Real climate work starts with data that somebody else produced (a weather service, a space agency, a modeling center), and the first job..." />
 <meta property="og:image" content="https://dmw2166.github.io/_images/f05747565b5304ccc0f3e0057e5e2d2348108c600977d5204cda9bac03c21885.png" />
 <meta property="og:image:alt" content="Project name not set" />
-<meta name="description" content="So far in this course you have worked with files you made yourself. From here on, almost everything you do will start with data that somebody else produced: a weather service, a space agency, a mod..." />
+<meta name="description" content="Up to now you have only worked with files you made yourself. Real climate work starts with data that somebody else produced (a weather service, a space agency, a modeling center), and the first job..." />
 
     <title>All About Data &#8212; Computing and Research Methods for Climate Data Science</title>
   
@@ -242,8 +242,10 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="environment/intro_to_jupyterlab.html">Intro to JupyterLab</a></li>
 <li class="toctree-l1"><a class="reference internal" href="environment/intro_to_unix.html">Intro to Unix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment/unix_data_files.html">Unix for Data Files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../assignments/intro_unix.html">Assignment: Intro to Unix</a></li>
 <li class="toctree-l1"><a class="reference internal" href="environment/intro_to_git.html">Intro to Git for Version Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment/intro_to_markdown.html">Intro to Markdown</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../assignments/files_markdown_git.html">Assignment: Files, Git, and Github</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">All About Data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../assignments/data_problems.html">Assignment: Data Formats and Access</a></li>
@@ -554,12 +556,10 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="all-about-data">
 <h1>All About Data<a class="headerlink" href="#all-about-data" title="Link to this heading">#</a></h1>
-<p>So far in this course you have worked with files you made yourself.
-From here on, almost everything you do will start with data that somebody else produced: a weather service, a space agency, a modeling center.
-Before you can analyze those data you have to find them, get them onto your computer, and work out what is inside the files.
-That is what this lecture is about.</p>
-<p>We will do it with one event. On the evening of October 29, 2012, Hurricane Sandy came ashore in New Jersey and pushed a record storm surge into New York Harbor.
-We will look at that storm through five datasets, each of which is a different <em>kind</em> of data:</p>
+<p>Up to now you have only worked with files you made yourself.
+Real climate work starts with data that somebody else produced (a weather service, a space agency, a modeling center), and the first job is always to find the data, get it onto your computer, and figure out what is in the files.</p>
+<p>We will practice on one event. On the evening of October 29, 2012, Hurricane Sandy came ashore in New Jersey and pushed a record storm surge into New York Harbor.
+Here are five datasets about that storm. Each one is a different <em>kind</em> of data:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p></p></th>
@@ -603,8 +603,7 @@ We will look at that storm through five datasets, each of which is a different <
 </tbody>
 </table>
 </div>
-<p>By the end you should be able to pick up an unfamiliar data file and answer four questions about it:
-what kind of data is it, what format is it in, where is the description of what the numbers mean, and how did it get here.</p>
+<p>For each one we will ask the same four questions. What kind of data is it? What format is it in? Where is the description of what the numbers mean? And how do you get it?</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Every command in this lecture is a shell command of the kind you learned in the Unix lecture.
@@ -612,7 +611,7 @@ In this notebook they start with <code class="docutils literal notranslate"><spa
 In a terminal, type the same thing without the <code class="docutils literal notranslate"><span class="pre">!</span></code>.</p>
 <p>You have not learned Python yet, and you do not need it today.
 The figures are made with Python code that is tucked away behind a “Show code” button.
-You can look, but you are not expected to follow it until later in the course.</p>
+Feel free to look, but we will not get to that code until later in the course.</p>
 </div>
 <p>First, a folder to keep today’s files in.
 (<code class="docutils literal notranslate"><span class="pre">%cd</span></code> is the notebook’s version of <code class="docutils literal notranslate"><span class="pre">cd</span></code>.)</p>
@@ -647,7 +646,7 @@ We can ask NOAA for its measurements with a single command, <code class="docutil
 </div>
 <p>This is <strong>tabular data</strong>: every row is one observation and every column is one variable.
 The file is plain text with commas between the columns, which is why the format is called CSV, for comma-separated values.
-It is the simplest data format there is, and you can read it with the tools you already know.</p>
+You can read it with the Unix tools you already know.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>wc<span class="w"> </span>-l<span class="w"> </span>battery_sandy.csv
@@ -996,7 +995,7 @@ variables:
 </div>
 </div>
 </div>
-<p>This header is worth reading slowly, because every NetCDF file you ever open will have one like it.</p>
+<p>Take a minute to read this header. Every NetCDF file has one like it.</p>
 <p><strong>Dimensions</strong> are the axes of the grid: 73 latitudes, 144 longitudes and 366 times (2012 was a leap year).</p>
 <p><strong>Variables</strong> are the arrays of numbers. Three of them, <code class="docutils literal notranslate"><span class="pre">lat</span></code>, <code class="docutils literal notranslate"><span class="pre">lon</span></code> and <code class="docutils literal notranslate"><span class="pre">time</span></code>, have the same name as a dimension.
 These are <em>coordinate variables</em>, and they say where each grid line is.
@@ -1005,8 +1004,8 @@ The real content is <code class="docutils literal notranslate"><span class="pre"
 <code class="docutils literal notranslate"><span class="pre">slp:units</span> <span class="pre">=</span> <span class="pre">&quot;Pascals&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">slp:long_name</span> <span class="pre">=</span> <span class="pre">&quot;mean</span> <span class="pre">Daily</span> <span class="pre">Sea</span> <span class="pre">Level</span> <span class="pre">Pressure&quot;</span></code>, and a <code class="docutils literal notranslate"><span class="pre">missing_value</span></code> that marks grid points with no data.
 The time axis says it counts <code class="docutils literal notranslate"><span class="pre">hours</span> <span class="pre">since</span> <span class="pre">1800-01-01</span></code>.</p>
 <p><strong>Global attributes</strong>, at the bottom, describe the file as a whole: its title, where it came from, and its history.</p>
-<p>Compare this with the tide gauge table, where the units were nowhere in the file.
-A NetCDF file carries its own description with it. It is <strong>self-describing</strong>.</p>
+<p>Remember that the tide gauge table had no units anywhere in the file.
+A NetCDF file carries its own description with it, which is called being <strong>self-describing</strong>.</p>
 <p>This kind of data is called <strong>gridded</strong> or <strong>array</strong> data: numbers arranged along several dimensions at once.
 We can check the size of the file with arithmetic:</p>
 <div class="math notranslate nohighlight">
@@ -1058,7 +1057,7 @@ We can check the size of the file with arithmetic:</p>
 <p>Look at the number under the figure, though. The lowest pressure in this dataset on October 29 is 972 hPa.
 Aircraft flying through the storm that day measured about 940 hPa.
 The file is not wrong. It is a <em>daily average</em> on a grid whose boxes are 2.5° across, about 250 km, and a hurricane’s core is much smaller than one box.
-The header told us both of those things. Knowing what a dataset can and cannot show is as much a part of using it as reading the numbers.</p>
+The header told us both of those things, if we had read it carefully. Always check the resolution of a dataset before you trust its extremes.</p>
 <p>This dataset is a <strong>reanalysis</strong>: a weather model that has been run over the past and corrected with observations as it goes, to give a complete, gap-free picture of the atmosphere.
 Reanalyses are among the most used datasets in climate science.</p>
 <div class="tip admonition">
@@ -1168,7 +1167,7 @@ track/al182012_pts.dbf: FoxBase+/dBase III DBF, 45 records * 182, update-date 95
 </div>
 </div>
 <p>It says the positions are latitudes and longitudes in degrees on a sphere of radius 6,371,200 m.
-That may sound too obvious to need saying, but map data comes in thousands of coordinate systems, and if you guess the wrong one your shapes land in the wrong place.</p>
+That seems obvious, but map data comes in thousands of coordinate systems, and if you assume the wrong one your shapes land in the wrong place.</p>
 <p>This is <strong>vector data</strong>. Where a grid has a value everywhere, vector data describes separate objects: <em>points</em>, <em>lines</em> and <em>polygons</em> (closed areas), each with a row of attributes attached.
 Here the points are the storm’s position every six hours, the line joins them up, and the wind swath polygons outline everywhere that felt winds above a given speed.</p>
 <div class="cell tag_hide-input docutils container">
@@ -1360,7 +1359,7 @@ The same API will return the image as a <strong>GeoTIFF</strong>, an image forma
 </div>
 <p>The GeoTIFF is sixteen times bigger. It stores every pixel exactly: 1050 × 780 pixels × 4 bytes each (red, green, blue and transparency) is 3,276,000 bytes, which is nearly the whole file.
 The JPEG is small because it uses <em>lossy</em> compression. It throws away detail that the eye will not miss.
-That is fine for a picture, and unacceptable for measurements, which is why scientific data formats only ever use <em>lossless</em> compression like the “deflate” in the NetCDF file.</p>
+That is fine for a picture and not fine for measurements. Scientific data formats only use <em>lossless</em> compression, like the “deflate” in the NetCDF file.</p>
 <div class="tip admonition">
 <p class="admonition-title">Raster data</p>
 <ul class="simple">
@@ -1428,10 +1427,9 @@ That is fine for a picture, and unacceptable for measurements, which is why scie
 </table>
 </div>
 <p>The last column is about <strong>metadata</strong>, which means data about data: what was measured, in what units, where, when, how, by whom, and what you are allowed to do with it.
-Numbers without metadata are useless. A water level of 4.284 means nothing until you know it is in meters above mean lower low water at The Battery.</p>
-<p>When you get a new dataset, find the metadata before you do anything else.
-It may be in the file, in a README beside it, or on a web page.
-If it is nowhere, be suspicious of the data.</p>
+A water level of 4.284 means nothing until you know it is in meters above mean lower low water at The Battery.</p>
+<p>With any new dataset, look for the metadata first: in the file, in a README next to it, or on the provider’s web page.
+If you cannot find any, be suspicious of the data.</p>
 </section>
 <section id="four-ways-to-get-data">
 <h2>8. Four ways to get data<a class="headerlink" href="#four-ways-to-get-data" title="Link to this heading">#</a></h2>
@@ -1508,7 +1506,7 @@ slp.lon[1]
 </div>
 </div>
 <p>The server opened the 6 MB file for us and sent back one value: 99,182 pascals at 40°N, 285°E.
-For a file of 6 MB this hardly matters. For a 500 GB climate model run it is the difference between possible and impossible.
+That hardly matters for a 6 MB file. It matters a lot when the file is 500 GB of climate model output.
 In class 10 you will open datasets this way from Python, where it takes one line.</p>
 </section>
 <section id="read-from-cloud-storage">
@@ -1544,8 +1542,8 @@ So Central Park had 17 mm of rain and a gust of 27.7 m/s (62 mph). Sandy’s dam
 </section>
 <section id="write-it-down-as-a-script">
 <h3>Write it down as a script<a class="headerlink" href="#write-it-down-as-a-script" title="Link to this heading">#</a></h3>
-<p>Every dataset in this lecture was fetched with a command, not by clicking through a web site.
-That matters, because commands can be saved. If you put them in a shell script, anyone can repeat exactly what you did, including you, six months from now:</p>
+<p>We fetched every dataset today with a command, not by clicking through a web site.
+Put those commands in a shell script and anyone can repeat exactly what you did, including you six months from now:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
 <span class="c1"># get_data.sh: download the data for the Sandy lecture</span>
 curl<span class="w"> </span>-s<span class="w"> </span>-O<span class="w"> </span>https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.dailyavgs/surface/slp.2012.nc
@@ -1661,7 +1659,7 @@ The DOI system will even write the citation. The dataset in the table above is t
 </div>
 <p>Look closely at the result. The authors are listed by their first names: the lead author of this dataset is Kenneth Knapp, not “R. Kenneth”.
 Somebody typed the names into the wrong boxes when the DOI was registered.
-Metadata is only as good as the person who entered it, so read what a machine gives you before you paste it into your paper.</p>
+So check an automatic citation before you paste it into a paper.</p>
 </section>
 <section id="sharing-your-own-data-and-code">
 <h3>Sharing your own data and code<a class="headerlink" href="#sharing-your-own-data-and-code" title="Link to this heading">#</a></h3>
@@ -1678,9 +1676,9 @@ Metadata is only as good as the person who entered it, so read what a machine gi
 </section>
 <section id="a-look-ahead">
 <h2>11. A look ahead<a class="headerlink" href="#a-look-ahead" title="Link to this heading">#</a></h2>
-<p>Everything in this lecture was done with shell commands, and that is as far as the shell can take us.
-To do arithmetic with these files, or to draw them, you need a programming language, which is where the course goes next.</p>
-<p>As a preview, here is how each of today’s files is opened in Python. Each one takes a single line, and each uses a library that we will spend at least a week on.</p>
+<p>We did everything today with shell commands, but the shell cannot do arithmetic on these files or plot them.
+For that we need Python, which starts next week.</p>
+<p>As a preview, here is how each of today’s files is opened in Python. Each takes one line, and each uses a library that we will spend at least a week on.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -2501,17 +2499,17 @@ Attributes:
     platform:       Model
     history:        created 2011/12 by Hoop (netCDF2.3)\nConverted to chunked...
     dataset_title:  NCEP-NCAR Reanalysis 1
-    References:     http://www.psl.noaa.gov/data/gridded/data.ncep.reanalysis...</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-a903bcbb-0f42-42e3-b5af-be6666a9682d' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-a903bcbb-0f42-42e3-b5af-be6666a9682d' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 366</li><li><span class='xr-has-index'>lat</span>: 73</li><li><span class='xr-has-index'>lon</span>: 144</li><li><span>nbnds</span>: 2</li></ul></div></li><li class='xr-section-item'><input id='section-dd9b5428-eab5-479d-af93-2e736316868b' class='xr-section-summary-in' type='checkbox' checked /><label for='section-dd9b5428-eab5-479d-af93-2e736316868b' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(3)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-66ae6f5c-3627-4f8b-9130-f67fa18f0c15' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-66ae6f5c-3627-4f8b-9130-f67fa18f0c15' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-bb9a1071-36ea-4d2e-ab47-18fa15bb0645' class='xr-all-data-in' type='checkbox'><label for='data-all-bb9a1071-36ea-4d2e-ab47-18fa15bb0645' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>datetime64[ns]</div><div class='xr-var-preview xr-preview'>2012-01-01 ... 2012-12-31</div><input id='attrs-2ce715c9-8bc7-4de0-ae1b-d530e2f775bc' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-2ce715c9-8bc7-4de0-ae1b-d530e2f775bc' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-50347ac4-17f9-4697-93f2-f299579b2269' class='xr-var-data-in' type='checkbox'><label for='data-50347ac4-17f9-4697-93f2-f299579b2269' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Time</dd><dt><span>delta_t</span></dt><dd>0000-00-01 00:00:00</dd><dt><span>standard_name</span></dt><dd>time</dd><dt><span>axis</span></dt><dd>T</dd><dt><span>avg_period</span></dt><dd>0000-00-01 00:00:00</dd><dt><span>actual_range</span></dt><dd>[1858344. 1867104.]</dd><dt><span>coordinate_defines</span></dt><dd>start</dd></dl></div><div class='xr-var-data'><pre>array([&#x27;2012-01-01T00:00:00.000000000&#x27;, &#x27;2012-01-02T00:00:00.000000000&#x27;,
+    References:     http://www.psl.noaa.gov/data/gridded/data.ncep.reanalysis...</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-d510e474-9207-4f2e-aa41-e453848cc952' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-d510e474-9207-4f2e-aa41-e453848cc952' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 366</li><li><span class='xr-has-index'>lat</span>: 73</li><li><span class='xr-has-index'>lon</span>: 144</li><li><span>nbnds</span>: 2</li></ul></div></li><li class='xr-section-item'><input id='section-c4a35549-8614-4121-bc19-7701a6582a5c' class='xr-section-summary-in' type='checkbox' checked /><label for='section-c4a35549-8614-4121-bc19-7701a6582a5c' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(3)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-22d9e52c-5a23-488c-9591-84ce6433565d' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-22d9e52c-5a23-488c-9591-84ce6433565d' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-02d6bcbb-9cf3-4565-a55b-db1dc5098021' class='xr-all-data-in' type='checkbox'><label for='data-all-02d6bcbb-9cf3-4565-a55b-db1dc5098021' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>datetime64[ns]</div><div class='xr-var-preview xr-preview'>2012-01-01 ... 2012-12-31</div><input id='attrs-1f9056bd-f6b8-470a-b634-78ab3c864f10' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-1f9056bd-f6b8-470a-b634-78ab3c864f10' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-26f76dd1-8c11-40cd-ae55-cf9a7a87b7f2' class='xr-var-data-in' type='checkbox'><label for='data-26f76dd1-8c11-40cd-ae55-cf9a7a87b7f2' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Time</dd><dt><span>delta_t</span></dt><dd>0000-00-01 00:00:00</dd><dt><span>standard_name</span></dt><dd>time</dd><dt><span>axis</span></dt><dd>T</dd><dt><span>avg_period</span></dt><dd>0000-00-01 00:00:00</dd><dt><span>actual_range</span></dt><dd>[1858344. 1867104.]</dd><dt><span>coordinate_defines</span></dt><dd>start</dd></dl></div><div class='xr-var-data'><pre>array([&#x27;2012-01-01T00:00:00.000000000&#x27;, &#x27;2012-01-02T00:00:00.000000000&#x27;,
        &#x27;2012-01-03T00:00:00.000000000&#x27;, ..., &#x27;2012-12-29T00:00:00.000000000&#x27;,
        &#x27;2012-12-30T00:00:00.000000000&#x27;, &#x27;2012-12-31T00:00:00.000000000&#x27;],
-      shape=(366,), dtype=&#x27;datetime64[ns]&#x27;)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>lat</span></div><div class='xr-var-dims'>(lat)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>90.0 87.5 85.0 ... -87.5 -90.0</div><input id='attrs-69be128d-4689-4935-8078-bc7559b70f0c' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-69be128d-4689-4935-8078-bc7559b70f0c' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-0ad4ca63-4e8e-439b-aca3-5cc031a50342' class='xr-var-data-in' type='checkbox'><label for='data-0ad4ca63-4e8e-439b-aca3-5cc031a50342' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>units</span></dt><dd>degrees_north</dd><dt><span>actual_range</span></dt><dd>[ 90. -90.]</dd><dt><span>long_name</span></dt><dd>Latitude</dd><dt><span>standard_name</span></dt><dd>latitude</dd><dt><span>axis</span></dt><dd>Y</dd></dl></div><div class='xr-var-data'><pre>array([ 90. ,  87.5,  85. ,  82.5,  80. ,  77.5,  75. ,  72.5,  70. ,  67.5,
+      shape=(366,), dtype=&#x27;datetime64[ns]&#x27;)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>lat</span></div><div class='xr-var-dims'>(lat)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>90.0 87.5 85.0 ... -87.5 -90.0</div><input id='attrs-47bc2957-0af4-46ca-977d-7d44f0005812' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-47bc2957-0af4-46ca-977d-7d44f0005812' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-bbb0c7c2-b833-4f8e-8bc4-8566755786fd' class='xr-var-data-in' type='checkbox'><label for='data-bbb0c7c2-b833-4f8e-8bc4-8566755786fd' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>units</span></dt><dd>degrees_north</dd><dt><span>actual_range</span></dt><dd>[ 90. -90.]</dd><dt><span>long_name</span></dt><dd>Latitude</dd><dt><span>standard_name</span></dt><dd>latitude</dd><dt><span>axis</span></dt><dd>Y</dd></dl></div><div class='xr-var-data'><pre>array([ 90. ,  87.5,  85. ,  82.5,  80. ,  77.5,  75. ,  72.5,  70. ,  67.5,
         65. ,  62.5,  60. ,  57.5,  55. ,  52.5,  50. ,  47.5,  45. ,  42.5,
         40. ,  37.5,  35. ,  32.5,  30. ,  27.5,  25. ,  22.5,  20. ,  17.5,
         15. ,  12.5,  10. ,   7.5,   5. ,   2.5,   0. ,  -2.5,  -5. ,  -7.5,
        -10. , -12.5, -15. , -17.5, -20. , -22.5, -25. , -27.5, -30. , -32.5,
        -35. , -37.5, -40. , -42.5, -45. , -47.5, -50. , -52.5, -55. , -57.5,
        -60. , -62.5, -65. , -67.5, -70. , -72.5, -75. , -77.5, -80. , -82.5,
-       -85. , -87.5, -90. ], dtype=float32)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>lon</span></div><div class='xr-var-dims'>(lon)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>0.0 2.5 5.0 ... 352.5 355.0 357.5</div><input id='attrs-15652679-9ccc-408d-942d-b64e5ba402ad' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-15652679-9ccc-408d-942d-b64e5ba402ad' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-84523d21-9ecb-4db7-a557-e15a534f48a5' class='xr-var-data-in' type='checkbox'><label for='data-84523d21-9ecb-4db7-a557-e15a534f48a5' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>units</span></dt><dd>degrees_east</dd><dt><span>long_name</span></dt><dd>Longitude</dd><dt><span>actual_range</span></dt><dd>[  0.  357.5]</dd><dt><span>standard_name</span></dt><dd>longitude</dd><dt><span>axis</span></dt><dd>X</dd></dl></div><div class='xr-var-data'><pre>array([  0. ,   2.5,   5. ,   7.5,  10. ,  12.5,  15. ,  17.5,  20. ,  22.5,
+       -85. , -87.5, -90. ], dtype=float32)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>lon</span></div><div class='xr-var-dims'>(lon)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>0.0 2.5 5.0 ... 352.5 355.0 357.5</div><input id='attrs-04335658-48b1-4eaa-9879-04402f5b1675' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-04335658-48b1-4eaa-9879-04402f5b1675' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-a7be7ed8-d044-4c11-a568-10460ef3c916' class='xr-var-data-in' type='checkbox'><label for='data-a7be7ed8-d044-4c11-a568-10460ef3c916' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>units</span></dt><dd>degrees_east</dd><dt><span>long_name</span></dt><dd>Longitude</dd><dt><span>actual_range</span></dt><dd>[  0.  357.5]</dd><dt><span>standard_name</span></dt><dd>longitude</dd><dt><span>axis</span></dt><dd>X</dd></dl></div><div class='xr-var-data'><pre>array([  0. ,   2.5,   5. ,   7.5,  10. ,  12.5,  15. ,  17.5,  20. ,  22.5,
         25. ,  27.5,  30. ,  32.5,  35. ,  37.5,  40. ,  42.5,  45. ,  47.5,
         50. ,  52.5,  55. ,  57.5,  60. ,  62.5,  65. ,  67.5,  70. ,  72.5,
         75. ,  77.5,  80. ,  82.5,  85. ,  87.5,  90. ,  92.5,  95. ,  97.5,
@@ -2525,7 +2523,7 @@ Attributes:
        275. , 277.5, 280. , 282.5, 285. , 287.5, 290. , 292.5, 295. , 297.5,
        300. , 302.5, 305. , 307.5, 310. , 312.5, 315. , 317.5, 320. , 322.5,
        325. , 327.5, 330. , 332.5, 335. , 337.5, 340. , 342.5, 345. , 347.5,
-       350. , 352.5, 355. , 357.5], dtype=float32)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-b842ee60-063c-43b7-aeb2-f57a3619752a' class='xr-section-summary-in' type='checkbox' checked /><label for='section-b842ee60-063c-43b7-aeb2-f57a3619752a' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(2)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-9d80f421-f50e-4b79-b35c-42d397706d67' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-9d80f421-f50e-4b79-b35c-42d397706d67' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-ccc47e1e-d3e5-44ac-b27a-61c2bb0e454d' class='xr-all-data-in' type='checkbox'><label for='data-all-ccc47e1e-d3e5-44ac-b27a-61c2bb0e454d' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>slp</span></div><div class='xr-var-dims'>(time, lat, lon)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-609e562c-dc41-4711-85a6-3885e613dec2' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-609e562c-dc41-4711-85a6-3885e613dec2' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-a984fdea-bb19-4391-a62e-0e0a48c09792' class='xr-var-data-in' type='checkbox'><label for='data-a984fdea-bb19-4391-a62e-0e0a48c09792' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>mean Daily Sea Level Pressure</dd><dt><span>units</span></dt><dd>Pascals</dd><dt><span>precision</span></dt><dd>0</dd><dt><span>GRIB_id</span></dt><dd>2</dd><dt><span>GRIB_name</span></dt><dd>PRMSL</dd><dt><span>var_desc</span></dt><dd>Sea Level Pressure</dd><dt><span>dataset</span></dt><dd>NCEP Reanalysis Daily Averages</dd><dt><span>level_desc</span></dt><dd>Sea Level</dd><dt><span>actual_range</span></dt><dd>[ 93400. 110628.]</dd><dt><span>valid_range</span></dt><dd>[ 87000. 115000.]</dd><dt><span>statistic</span></dt><dd>Mean</dd><dt><span>parent_stat</span></dt><dd>Individual Obs</dd></dl></div><div class='xr-var-data'><pre>[3847392 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>time_bnds</span></div><div class='xr-var-dims'>(time, nbnds)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-b54e5537-9824-40b7-9ca6-444d8e155d2f' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-b54e5537-9824-40b7-9ca6-444d8e155d2f' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-689187b8-e63f-4a28-a4aa-9932401be8ef' class='xr-var-data-in' type='checkbox'><label for='data-689187b8-e63f-4a28-a4aa-9932401be8ef' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>[732 values with dtype=float64]</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-e33b021a-5e06-4151-950c-e704cb1a1795' class='xr-section-summary-in' type='checkbox' checked /><label for='section-e33b021a-5e06-4151-950c-e704cb1a1795' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(7)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>Conventions</span></dt><dd>COARDS</dd><dt><span>title</span></dt><dd>mean daily NMC reanalysis (2012)</dd><dt><span>description</span></dt><dd>Data is from NMC initialized reanalysis
+       350. , 352.5, 355. , 357.5], dtype=float32)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-533d8034-e8e5-4e84-abed-876dd5f34228' class='xr-section-summary-in' type='checkbox' checked /><label for='section-533d8034-e8e5-4e84-abed-876dd5f34228' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(2)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-d6cbc955-d2ac-4078-9cf1-c99dc94ee45a' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-d6cbc955-d2ac-4078-9cf1-c99dc94ee45a' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-baf7c69a-19f7-4887-80db-361561cc59f4' class='xr-all-data-in' type='checkbox'><label for='data-all-baf7c69a-19f7-4887-80db-361561cc59f4' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>slp</span></div><div class='xr-var-dims'>(time, lat, lon)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-23b070ec-812a-4967-b9d4-eff1d0665d3e' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-23b070ec-812a-4967-b9d4-eff1d0665d3e' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-b957380e-722c-4d7c-9861-bc17a7895d60' class='xr-var-data-in' type='checkbox'><label for='data-b957380e-722c-4d7c-9861-bc17a7895d60' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>mean Daily Sea Level Pressure</dd><dt><span>units</span></dt><dd>Pascals</dd><dt><span>precision</span></dt><dd>0</dd><dt><span>GRIB_id</span></dt><dd>2</dd><dt><span>GRIB_name</span></dt><dd>PRMSL</dd><dt><span>var_desc</span></dt><dd>Sea Level Pressure</dd><dt><span>dataset</span></dt><dd>NCEP Reanalysis Daily Averages</dd><dt><span>level_desc</span></dt><dd>Sea Level</dd><dt><span>actual_range</span></dt><dd>[ 93400. 110628.]</dd><dt><span>valid_range</span></dt><dd>[ 87000. 115000.]</dd><dt><span>statistic</span></dt><dd>Mean</dd><dt><span>parent_stat</span></dt><dd>Individual Obs</dd></dl></div><div class='xr-var-data'><pre>[3847392 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>time_bnds</span></div><div class='xr-var-dims'>(time, nbnds)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-e4aeef8c-6e44-466a-ab5f-3004a2bffe74' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-e4aeef8c-6e44-466a-ab5f-3004a2bffe74' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-b84d5bca-96bc-47f8-b94b-98eb66ae431f' class='xr-var-data-in' type='checkbox'><label for='data-b84d5bca-96bc-47f8-b94b-98eb66ae431f' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>[732 values with dtype=float64]</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-a3b41446-8368-4ab4-96b6-c86a7a1f6de4' class='xr-section-summary-in' type='checkbox' checked /><label for='section-a3b41446-8368-4ab4-96b6-c86a7a1f6de4' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(7)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>Conventions</span></dt><dd>COARDS</dd><dt><span>title</span></dt><dd>mean daily NMC reanalysis (2012)</dd><dt><span>description</span></dt><dd>Data is from NMC initialized reanalysis
 (4x/day).  It consists of most variables interpolated to
 pressure surfaces from model (sigma) surfaces.</dd><dt><span>platform</span></dt><dd>Model</dd><dt><span>history</span></dt><dd>created 2011/12 by Hoop (netCDF2.3)
 Converted to chunked, deflated non-packed NetCDF4 2014/09</dd><dt><span>dataset_title</span></dt><dd>NCEP-NCAR Reanalysis 1</dd><dt><span>References</span></dt><dd>http://www.psl.noaa.gov/data/gridded/data.ncep.reanalysis.html</dd></dl></div></li></ul></div></div></div></div>

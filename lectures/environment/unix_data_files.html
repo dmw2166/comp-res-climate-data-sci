@@ -1,0 +1,1534 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Unix for Data Files" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://dmw2166.github.io/lectures/environment/unix_data_files.html" />
+<meta property="og:site_name" content="Project name not set" />
+<meta property="og:description" content="The first part of the Unix lecture was about getting around: directories, paths, and copying, moving and deleting files. This part is about looking inside files. We will take one real data file and..." />
+<meta property="og:image" content="https://dmw2166.github.io/comp-res-climate-data-sci/_static/eeds-logo.png" />
+<meta property="og:image:alt" content="Project name not set" />
+<meta name="description" content="The first part of the Unix lecture was about getting around: directories, paths, and copying, moving and deleting files. This part is about looking inside files. We will take one real data file and..." />
+
+    <title>Unix for Data Files &#8212; Computing and Research Methods for Climate Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'lectures/environment/unix_data_files';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://dmw2166.github.io/comp-res-climate-data-sci/lectures/environment/unix_data_files.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Assignment: Intro to Unix" href="../../assignments/intro_unix.html" />
+    <link rel="prev" title="Intro to Unix" href="intro_to_unix.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/eeds-logo.png" class="logo__image only-light" alt="Computing and Research Methods for Climate Data Science - Home"/>
+    <img src="../../_static/eeds-logo.png" class="logo__image only-dark pst-js-only" alt="Computing and Research Methods for Climate Data Science - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Computing and Research Methods for Climate Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">About this Book</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../schedule.html">Course Schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../jupyterhub.html">Course JupyterHub</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ai_policy.html">AI Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../projects.html">Final Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">License for this book</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">The Interactive Computing Environment</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="intro_to_jupyterlab.html">Intro to JupyterLab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro_to_unix.html">Intro to Unix</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Unix for Data Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../assignments/intro_unix.html">Assignment: Intro to Unix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro_to_git.html">Intro to Git for Version Control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro_to_markdown.html">Intro to Markdown</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../assignments/files_markdown_git.html">Assignment: Files, Git, and Github</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data.html">All About Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../assignments/data_problems.html">Assignment: Data Formats and Access</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">The Core Python Language</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../core_python/python_fundamentals.html">Python Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../core_python/functions_classes.html">Python Functions and Classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../core_python/organization_and_packaging.html">Organization and Packaging of Python Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../assignments/python_basics_and_functions.html">Assignment: Basic Python</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Scientific Python Fundamentals</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../basic_scipy/numpy_and_matplotlib.html">Numpy and Matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../assignments/numpy_matplotlib.html">Assignment: Numpy and Matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basic_scipy/more_matplotlib.html">More Matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../assignments/more_matplotlib.html">Assignment: More Matplotlib</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">High Level Data Analysis Frameworks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../pandas/pandas_intro.html">Pandas</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../pandas/basic_pandas.html">Pandas Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../assignments/basic_pandas.html">Assignment: Pandas Fundamentals with Earthquake Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pandas/pandas_groupby.html">Pandas: Groupby</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../assignments/pandas_groupby.html">Assignment: Pandas Groupby with Hurricane Data</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../xarray/xarray_intro.html">Xarray for multidimensional gridded data</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../xarray/xarray.html">Xarray Fundamentals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../assignments/basic_xarray.html">Assignment: Xarray Fundamentals with Atmospheric Radiation Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../xarray/xarray-part2.html">Xarray Interpolation, Groupby, Resample, Rolling, and Coarsen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../assignments/more_xarray.html">Assignment: More Xarray with El Niño-Southern Oscillation (ENSO) Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../xarray/xarray_tips_and_tricks.html">Xarray Tips and Tricks</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Maps</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../mapping_cartopy.html">Maps in Scientific Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../assignments/cartopy.html">Assignment: Making Maps with Cartopy</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Climate Model Data</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../models/intro_models.html">Working With Earth Science Model Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../models/cmip.html">Analyzing CMIP6 Climate Model Data with xMIP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../assignments/cmip.html">Assignment: Calculate wet bulb temperature for CMIP6 models</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Climate Libraries, Geospatial Data, and Timeseries</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../climate_libraries.html">Climate-Specific Python Libraries: xclim, xesmf, and MetPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../geopandas_timeseries.html">GeoPandas and Climate Timeseries Analysis</a></li>
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../../assignments/climate_libraries_geopandas.html">Assignment: Climate Libraries, GeoPandas, and Timeseries</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Additional Topics (Not Covered in Class)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../models/regridding.html">Model validation: Comparing a state estimate to observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../models/xgcm.html">Calculating properties in the native model grid using xgcm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dask/intro.html">Dask for Parallel Computing in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dask/dask_arrays.html">Computing with Dask</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/dmw2166/comp-res-climate-data-sci" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/dmw2166/comp-res-climate-data-sci/edit/master/src/lectures/environment/unix_data_files.ipynb" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/dmw2166/comp-res-climate-data-sci/issues/new?title=Issue%20on%20page%20%2Flectures/environment/unix_data_files.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/lectures/environment/unix_data_files.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Unix for Data Files</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#get-the-data">Get the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#look-before-you-do-anything">1. Look before you do anything</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-big-is-it-wc">2. How big is it? <code class="docutils literal notranslate"><span class="pre">wc</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-output-and">3. Saving output: <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-lines-grep">4. Finding lines: <code class="docutils literal notranslate"><span class="pre">grep</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#joining-commands-together-the-pipe">5. Joining commands together: the pipe <code class="docutils literal notranslate"><span class="pre">|</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#picking-out-columns-cut">6. Picking out columns: <code class="docutils literal notranslate"><span class="pre">cut</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#putting-lines-in-order-sort">7. Putting lines in order: <code class="docutils literal notranslate"><span class="pre">sort</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counting-things-sort-uniq">8. Counting things: <code class="docutils literal notranslate"><span class="pre">sort</span> <span class="pre">|</span> <span class="pre">uniq</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#files-separated-by-tabs">9. Files separated by tabs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shell-scripts">10. Shell scripts</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#giving-a-script-an-argument-1">Giving a script an argument: <code class="docutils literal notranslate"><span class="pre">$1</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#doing-the-same-thing-many-times-for-loops">11. Doing the same thing many times: <code class="docutils literal notranslate"><span class="pre">for</span></code> loops</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-more-tools-for-later">12. Two more tools, for later</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="unix-for-data-files">
+<h1>Unix for Data Files<a class="headerlink" href="#unix-for-data-files" title="Link to this heading">#</a></h1>
+<p>The <a class="reference internal" href="intro_to_unix.html"><span class="doc">first part of the Unix lecture</span></a> was about getting around: directories, paths, and copying, moving and deleting files.
+This part is about looking <em>inside</em> files. We will take one real data file and pull answers out of it with a handful of small commands joined together.</p>
+<p>The file is NASA’s global temperature record, the <a class="reference external" href="https://data.giss.nasa.gov/gistemp/">GISS Surface Temperature Analysis</a>: how much warmer or colder the whole planet was, month by month, since 1880.</p>
+<p>Everything here is used in the <a class="reference internal" href="../../assignments/intro_unix.html"><span class="doc">Unix assignment</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is a notebook, so that the commands and their output are saved together.
+A cell that starts with <code class="docutils literal notranslate"><span class="pre">%%bash</span></code> is run by the shell instead of by Python.
+To follow along in a terminal, type the same commands without the <code class="docutils literal notranslate"><span class="pre">%%bash</span></code> line.</p>
+</div>
+<section id="get-the-data">
+<h2>Get the data<a class="headerlink" href="#get-the-data" title="Link to this heading">#</a></h2>
+<p>Make a folder to work in and move into it.
+(In a notebook, <code class="docutils literal notranslate"><span class="pre">%cd</span></code> changes directory for all the cells that follow. In a terminal you would type <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">unix_lesson</span></code>.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>mkdir<span class="w"> </span>-p<span class="w"> </span>unix_lesson
+<span class="o">%</span><span class="k">cd</span> -q unix_lesson
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">curl</span></code> downloads a file from a web address. <code class="docutils literal notranslate"><span class="pre">-o</span></code> gives the name to save it under.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+curl -s -o GLB_Ts_dSST.csv https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv
+ls
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>GLB_Ts_dSST.csv
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="look-before-you-do-anything">
+<h2>1. Look before you do anything<a class="headerlink" href="#look-before-you-do-anything" title="Link to this heading">#</a></h2>
+<p>Never open a data file you do not know with <code class="docutils literal notranslate"><span class="pre">cat</span></code>. It might be a million lines long. Look at the top instead.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+head -5 GLB_Ts_dSST.csv
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Land-Ocean: Global Means
+Year,Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec,J-D,D-N,DJF,MAM,JJA,SON
+1880,-.19,-.25,-.09,-.16,-.10,-.21,-.18,-.10,-.14,-.23,-.22,-.18,-.17,***,***,-.12,-.16,-.20
+1881,-.20,-.15,.03,.05,.06,-.19,.00,-.03,-.15,-.22,-.19,-.07,-.09,-.10,-.17,.05,-.07,-.18
+1882,.16,.14,.04,-.17,-.15,-.23,-.17,-.07,-.14,-.24,-.17,-.36,-.11,-.09,.07,-.09,-.16,-.18
+</pre></div>
+</div>
+</div>
+</div>
+<p>What we can see already:</p>
+<ul class="simple">
+<li><p>Line 1 is a title. Line 2 is the header, with the names of the columns. The data start on line 3.</p></li>
+<li><p>The columns are separated by commas, so this is a CSV (comma-separated values) file.</p></li>
+<li><p>Each row is a year. After the year come twelve monthly values, then <code class="docutils literal notranslate"><span class="pre">J-D</span></code> (the January to December average, which is the annual mean), then some seasonal averages.</p></li>
+<li><p>The numbers are temperature <em>anomalies</em> in °C: the difference from the 1951–1980 average. <code class="docutils literal notranslate"><span class="pre">-.19</span></code> means 0.19 °C colder than that average.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">***</span></code> marks a missing value.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">tail</span></code> shows the end of the file:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+tail -3 GLB_Ts_dSST.csv
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2024,1.25,1.43,1.39,1.32,1.16,1.23,1.20,1.30,1.21,1.34,1.29,1.26,1.28,1.29,1.35,1.29,1.24,1.28
+2025,1.37,1.25,1.36,1.24,1.07,1.06,1.02,1.17,1.24,1.19,1.21,1.05,1.19,1.20,1.29,1.22,1.08,1.21
+2026,1.08,1.23,1.30,1.16,1.13,1.17,1.24,1.44,1.39,1.54,1.72,***,***,1.29,1.12,1.20,1.29,1.55
+</pre></div>
+</div>
+</div>
+</div>
+<p>The last row is the current year. It is not finished, so it has no annual mean yet, only <code class="docutils literal notranslate"><span class="pre">***</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">-5</span> <span class="pre">file</span></code></p></td>
+<td><p>first 5 lines</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tail</span> <span class="pre">-3</span> <span class="pre">file</span></code></p></td>
+<td><p>last 3 lines</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">file</span></code></p></td>
+<td><p>the whole file</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">less</span> <span class="pre">file</span></code></p></td>
+<td><p>scroll through the file a page at a time (terminal only; press <code class="docutils literal notranslate"><span class="pre">q</span></code> to quit)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="how-big-is-it-wc">
+<h2>2. How big is it? <code class="docutils literal notranslate"><span class="pre">wc</span></code><a class="headerlink" href="#how-big-is-it-wc" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">wc</span></code> (word count) counts lines, words and bytes. <code class="docutils literal notranslate"><span class="pre">wc</span> <span class="pre">-l</span></code> counts only lines, and it is the one you will use most.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+wc GLB_Ts_dSST.csv
+wc -l GLB_Ts_dSST.csv
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     149     151   12890 GLB_Ts_dSST.csv
+     149 GLB_Ts_dSST.csv
+</pre></div>
+</div>
+</div>
+</div>
+<p>149 lines: a title, a header and 147 years.</p>
+</section>
+<section id="saving-output-and">
+<h2>3. Saving output: <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code><a class="headerlink" href="#saving-output-and" title="Link to this heading">#</a></h2>
+<p>Normally a command prints its output on the screen. <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> sends it to a file instead. <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code> adds it to the end of a file that already exists.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+echo "This file holds my notes" &gt; notes.txt
+echo "GISTEMP has 149 lines" &gt;&gt; notes.txt
+cat notes.txt
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>This file holds my notes
+GISTEMP has 149 lines
+</pre></div>
+</div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">&gt;</span></code> replaces whatever was in the file, without asking. If you mean to add to a file, use <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code>.</p>
+</div>
+</section>
+<section id="finding-lines-grep">
+<h2>4. Finding lines: <code class="docutils literal notranslate"><span class="pre">grep</span></code><a class="headerlink" href="#finding-lines-grep" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">grep</span></code> prints every line of a file that contains a pattern.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+grep "1998" GLB_Ts_dSST.csv
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1998,.58,.88,.63,.63,.68,.77,.66,.65,.42,.42,.43,.55,.61,.61,.69,.65,.69,.42
+</pre></div>
+</div>
+</div>
+</div>
+<p>That found the row for 1998. But be careful: <code class="docutils literal notranslate"><span class="pre">grep</span></code> matches the pattern <em>anywhere</em> on the line.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+grep "1.28" GLB_Ts_dSST.csv
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1928,-.02,-.10,-.25,-.28,-.30,-.39,-.20,-.22,-.21,-.19,-.10,-.16,-.20,-.22,-.15,-.28,-.27,-.16
+2024,1.25,1.43,1.39,1.32,1.16,1.23,1.20,1.30,1.21,1.34,1.29,1.26,1.28,1.29,1.35,1.29,1.24,1.28
+</pre></div>
+</div>
+</div>
+</div>
+<p>To say “the line must <em>start</em> with this”, put <code class="docutils literal notranslate"><span class="pre">^</span></code> at the front of the pattern. So <code class="docutils literal notranslate"><span class="pre">&quot;^2024,&quot;</span></code> means the year 2024 and nothing else.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+grep "^2024," GLB_Ts_dSST.csv
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2024,1.25,1.43,1.39,1.32,1.16,1.23,1.20,1.30,1.21,1.34,1.29,1.26,1.28,1.29,1.35,1.29,1.24,1.28
+</pre></div>
+</div>
+</div>
+</div>
+<p>Some options you will use all the time:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-c</span> <span class="pre">pattern</span> <span class="pre">file</span></code></p></td>
+<td><p><strong>c</strong>ount the matching lines instead of printing them</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-v</span> <span class="pre">pattern</span> <span class="pre">file</span></code></p></td>
+<td><p>in<strong>v</strong>ert: print the lines that do <em>not</em> match</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-i</span> <span class="pre">pattern</span> <span class="pre">file</span></code></p></td>
+<td><p><strong>i</strong>gnore upper and lower case</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-n</span> <span class="pre">pattern</span> <span class="pre">file</span></code></p></td>
+<td><p>show line <strong>n</strong>umbers</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+grep -i "global" GLB_Ts_dSST.csv
+grep -n "^1900," GLB_Ts_dSST.csv
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Land-Ocean: Global Means
+23:1900,-.37,-.06,.00,-.09,-.09,-.10,-.13,-.09,-.05,.09,-.07,-.07,-.09,-.10,-.23,-.06,-.11,-.01
+</pre></div>
+</div>
+</div>
+</div>
+<p>The pattern <code class="docutils literal notranslate"><span class="pre">[0-9]</span></code> means “any digit”. Every data row starts with a year, so <code class="docutils literal notranslate"><span class="pre">&quot;^[0-9]&quot;</span></code> matches the data rows and skips the title and the header.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+grep -c "^[0-9]" GLB_Ts_dSST.csv
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>147
+</pre></div>
+</div>
+</div>
+</div>
+<p>147 years of data.</p>
+<p>Which rows have missing values? The <code class="docutils literal notranslate"><span class="pre">*</span></code> has a special meaning in patterns, so we put a backslash in front of each one to say “I mean an actual star”.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+grep -c "\*\*\*" GLB_Ts_dSST.csv
+grep "\*\*\*" GLB_Ts_dSST.csv
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2
+1880,-.19,-.25,-.09,-.16,-.10,-.21,-.18,-.10,-.14,-.23,-.22,-.18,-.17,***,***,-.12,-.16,-.20
+2026,1.08,1.23,1.30,1.16,1.13,1.17,1.24,1.44,1.39,1.54,1.72,***,***,1.29,1.12,1.20,1.29,1.55
+</pre></div>
+</div>
+</div>
+</div>
+<p>Two rows: the first year and the current one.
+And <code class="docutils literal notranslate"><span class="pre">-v</span></code> gives us everything <em>except</em> those:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+grep -v "\*\*\*" GLB_Ts_dSST.csv | head -4
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Land-Ocean: Global Means
+Year,Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec,J-D,D-N,DJF,MAM,JJA,SON
+1881,-.20,-.15,.03,.05,.06,-.19,.00,-.03,-.15,-.22,-.19,-.07,-.09,-.10,-.17,.05,-.07,-.18
+1882,.16,.14,.04,-.17,-.15,-.23,-.17,-.07,-.14,-.24,-.17,-.36,-.11,-.09,.07,-.09,-.16,-.18
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="joining-commands-together-the-pipe">
+<h2>5. Joining commands together: the pipe <code class="docutils literal notranslate"><span class="pre">|</span></code><a class="headerlink" href="#joining-commands-together-the-pipe" title="Link to this heading">#</a></h2>
+<p>That last command used the most important idea in the Unix shell. The <strong>pipe</strong>, <code class="docutils literal notranslate"><span class="pre">|</span></code>, takes the output of the command on its left and gives it to the command on its right as input.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">command</span> <span class="mi">1</span>  <span class="o">|</span>  <span class="n">command</span> <span class="mi">2</span>  <span class="o">|</span>  <span class="n">command</span> <span class="mi">3</span>
+</pre></div>
+</div>
+<p>Each command does one small job. Piped together they do big ones.</p>
+<p>For example, there is no command to print line 100 of a file. But the first 100 lines, followed by the last one of those, is line 100:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+head -100 GLB_Ts_dSST.csv | tail -1
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1977,.19,.23,.25,.26,.33,.27,.20,.18,.02,.03,.16,.03,.18,.18,.17,.28,.22,.07
+</pre></div>
+</div>
+</div>
+</div>
+<p>Let’s use a pipe and <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> to make a clean copy of the data: only the rows for years (<code class="docutils literal notranslate"><span class="pre">^[0-9]</span></code>), and of those only the ones with nothing missing (<code class="docutils literal notranslate"><span class="pre">-v</span></code>).
+We will use this file for the rest of the lesson.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+grep "^[0-9]" GLB_Ts_dSST.csv | grep -v "\*\*\*" &gt; years.csv
+wc -l years.csv
+head -2 years.csv
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     145 years.csv
+1881,-.20,-.15,.03,.05,.06,-.19,.00,-.03,-.15,-.22,-.19,-.07,-.09,-.10,-.17,.05,-.07,-.18
+1882,.16,.14,.04,-.17,-.15,-.23,-.17,-.07,-.14,-.24,-.17,-.36,-.11,-.09,.07,-.09,-.16,-.18
+</pre></div>
+</div>
+</div>
+</div>
+<p>145 complete years.</p>
+</section>
+<section id="picking-out-columns-cut">
+<h2>6. Picking out columns: <code class="docutils literal notranslate"><span class="pre">cut</span></code><a class="headerlink" href="#picking-out-columns-cut" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">cut</span></code> keeps only the columns you ask for. <code class="docutils literal notranslate"><span class="pre">-d','</span></code> says the columns are divided by commas, and <code class="docutils literal notranslate"><span class="pre">-f</span></code> says which fields (columns) to keep.</p>
+<p>Count along the header to find the column numbers:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>1</p></th>
+<th class="head"><p>2</p></th>
+<th class="head"><p>3</p></th>
+<th class="head"><p>…</p></th>
+<th class="head"><p>13</p></th>
+<th class="head"><p>14</p></th>
+<th class="head"><p>15</p></th>
+<th class="head"><p>…</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Year</p></td>
+<td><p>Jan</p></td>
+<td><p>Feb</p></td>
+<td><p>…</p></td>
+<td><p>Dec</p></td>
+<td><p>J-D</p></td>
+<td><p>D-N</p></td>
+<td><p>…</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>So the year and the annual mean are fields 1 and 14.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+cut -d',' -f1,14 years.csv | tail -5
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2021,.85
+2022,.89
+2023,1.17
+2024,1.28
+2025,1.19
+</pre></div>
+</div>
+</div>
+</div>
+<p>A range works too: <code class="docutils literal notranslate"><span class="pre">-f1-4</span></code> is fields 1 to 4.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+cut -d',' -f1-4 years.csv | head -3
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1881,-.20,-.15,.03
+1882,.16,.14,.04
+1883,-.29,-.37,-.12
+</pre></div>
+</div>
+</div>
+</div>
+<p>Counting columns by eye gets old quickly. Here is a pipe that does it for you.
+<code class="docutils literal notranslate"><span class="pre">tr</span></code> (translate) swaps one character for another. If we turn every comma in the header into a new line (written <code class="docutils literal notranslate"><span class="pre">'\n'</span></code>), each column name lands on its own line, and <code class="docutils literal notranslate"><span class="pre">wc</span> <span class="pre">-l</span></code> can count them.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+head -2 GLB_Ts_dSST.csv | tail -1 | tr ',' '\n' | wc -l
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>      19
+</pre></div>
+</div>
+</div>
+</div>
+<p>19 columns. And <code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-n</span></code>, which numbers the lines, will tell you which column is which:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+head -2 GLB_Ts_dSST.csv | tail -1 | tr ',' '\n' | grep -n "J-D"
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>14:J-D
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">J-D</span></code> is column 14.</p>
+</section>
+<section id="putting-lines-in-order-sort">
+<h2>7. Putting lines in order: <code class="docutils literal notranslate"><span class="pre">sort</span></code><a class="headerlink" href="#putting-lines-in-order-sort" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">sort</span></code> sorts the lines of a file. On its own it sorts alphabetically, from the start of the line. To sort a table by one of its columns you need three options:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-t','</span></code></p></td>
+<td><p>the columns are separated by commas</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-k14</span></code></p></td>
+<td><p>sort on column 14 (the <strong>k</strong>ey)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-n</span></code></p></td>
+<td><p>sort as <strong>n</strong>umbers, not as text</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-r</span></code></p></td>
+<td><p><strong>r</strong>everse: biggest first</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The five coldest years on record (smallest annual mean first):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+sort -t',' -k14 -n years.csv | head -5 | cut -d',' -f1,14
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1909,-.48
+1904,-.47
+1917,-.46
+1911,-.44
+1910,-.43
+</pre></div>
+</div>
+</div>
+</div>
+<p>And the five warmest:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+sort -t',' -k14 -n -r years.csv | head -5 | cut -d',' -f1,14
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2024,1.28
+2025,1.19
+2023,1.17
+2020,1.01
+2016,1.01
+</pre></div>
+</div>
+</div>
+</div>
+<p>Read that pipeline from left to right: sort the years by annual mean, biggest first; keep the top five; show only the year and the annual mean.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do not forget <code class="docutils literal notranslate"><span class="pre">-n</span></code>. Without it, <code class="docutils literal notranslate"><span class="pre">sort</span></code> compares the values as text, one character at a time, so that <code class="docutils literal notranslate"><span class="pre">10</span></code> comes before <code class="docutils literal notranslate"><span class="pre">9</span></code>.</p>
+</div>
+<p>The coldest three Januaries (January is column 2):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+sort -t',' -k2 -n years.csv | head -3 | cut -d',' -f1,2
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1893,-.81
+1887,-.72
+1909,-.72
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="counting-things-sort-uniq">
+<h2>8. Counting things: <code class="docutils literal notranslate"><span class="pre">sort</span> <span class="pre">|</span> <span class="pre">uniq</span></code><a class="headerlink" href="#counting-things-sort-uniq" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">uniq</span></code> removes repeated lines, but only when the repeats are next to each other. So it is nearly always used straight after <code class="docutils literal notranslate"><span class="pre">sort</span></code>.</p>
+<p>How many <em>different</em> values of the annual mean are there in 145 years?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+cut -d',' -f14 years.csv | sort | uniq | wc -l
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>      83
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">uniq</span> <span class="pre">-c</span></code> does something more useful: it counts how many times each line appeared.</p>
+<p>Here is a question with a real answer. Take the 20 warmest years on record. Which decades are they in?</p>
+<p><code class="docutils literal notranslate"><span class="pre">cut</span> <span class="pre">-c1-3</span></code> keeps the first three <strong>c</strong>haracters of each line, so <code class="docutils literal notranslate"><span class="pre">2016</span></code> becomes <code class="docutils literal notranslate"><span class="pre">201</span></code>, which stands for the 2010s.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+sort -t',' -k14 -n -r years.csv | head -20 | cut -c1-3 | sort | uniq -c
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   5 200
+   9 201
+   6 202
+</pre></div>
+</div>
+</div>
+</div>
+<p>Every one of the 20 warmest years since 1880 has come since 2000.</p>
+<p>This pattern, <strong>cut a column, sort it, count it with <code class="docutils literal notranslate"><span class="pre">uniq</span> <span class="pre">-c</span></code></strong>, is how you answer “how many of each?” for any table.
+Add <code class="docutils literal notranslate"><span class="pre">sort</span> <span class="pre">-n</span> <span class="pre">-r</span></code> on the end to put the biggest counts first. Which annual-mean values turn up most often?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+cut -d',' -f14 years.csv | sort | uniq -c | sort -n -r | head -3
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   8 -.11
+   4 -.36
+   4 -.29
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="files-separated-by-tabs">
+<h2>9. Files separated by tabs<a class="headerlink" href="#files-separated-by-tabs" title="Link to this heading">#</a></h2>
+<p>Not every table uses commas. Many use the tab character, and their names usually end in <code class="docutils literal notranslate"><span class="pre">.tsv</span></code> or <code class="docutils literal notranslate"><span class="pre">.txt</span></code>. The file in your assignment is one of these.</p>
+<p>We can make a tab-separated copy of our file with <code class="docutils literal notranslate"><span class="pre">tr</span></code> (a tab is written <code class="docutils literal notranslate"><span class="pre">'\t'</span></code>):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+tr ',' '\t' &lt; years.csv &gt; years.tsv
+head -3 years.tsv | cut -f1-6
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1881	-.20	-.15	.03	.05	.06
+1882	.16	.14	.04	-.17	-.15
+1883	-.29	-.37	-.12	-.18	-.17
+</pre></div>
+</div>
+</div>
+</div>
+<p>(The <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> is the mirror image of <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>: it feeds a file to a command as its input.)</p>
+<p>Two things change with tabs:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cut</span></code> assumes tabs unless told otherwise, so you can leave out <code class="docutils literal notranslate"><span class="pre">-d</span></code>. The command above used plain <code class="docutils literal notranslate"><span class="pre">cut</span> <span class="pre">-f1-6</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sort</span></code> splits columns on blank space unless told otherwise, so for a simple table like this one you can leave out <code class="docutils literal notranslate"><span class="pre">-t</span></code> as well. (If some of the values contain spaces, tell <code class="docutils literal notranslate"><span class="pre">sort</span></code> to use tabs only, with <code class="docutils literal notranslate"><span class="pre">-t$'\t'</span></code>.)</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+sort -k14 -n -r years.tsv | head -3 | cut -f1,14
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2024	1.28
+2025	1.19
+2023	1.17
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="shell-scripts">
+<h2>10. Shell scripts<a class="headerlink" href="#shell-scripts" title="Link to this heading">#</a></h2>
+<p>Once you have a set of commands that works, save it in a file so you can run it again. A file of shell commands is called a <strong>shell script</strong>, and by custom its name ends in <code class="docutils literal notranslate"><span class="pre">.sh</span></code>.</p>
+<p>Create a file called <code class="docutils literal notranslate"><span class="pre">summary.sh</span></code> in the JupyterLab text editor (File → New → Text File, then rename it) and type this in.
+The cell below does the same thing from the notebook: <code class="docutils literal notranslate"><span class="pre">%%writefile</span></code> saves the contents of a cell to a file.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> summary.sh
+<span class="ch">#!/bin/bash</span>
+<span class="c1"># summary.sh: a few facts about the temperature record</span>
+
+<span class="n">echo</span> <span class="s2">"Number of complete years:"</span>
+<span class="n">wc</span> <span class="o">-</span><span class="n">l</span> <span class="o">&lt;</span> <span class="n">years</span><span class="o">.</span><span class="n">csv</span>
+
+<span class="n">echo</span> <span class="s2">"The five warmest years:"</span>
+<span class="n">sort</span> <span class="o">-</span><span class="sa">t</span><span class="s1">','</span> <span class="o">-</span><span class="n">k14</span> <span class="o">-</span><span class="n">n</span> <span class="o">-</span><span class="n">r</span> <span class="n">years</span><span class="o">.</span><span class="n">csv</span> <span class="o">|</span> <span class="n">head</span> <span class="o">-</span><span class="mi">5</span> <span class="o">|</span> <span class="n">cut</span> <span class="o">-</span><span class="n">d</span><span class="s1">','</span> <span class="o">-</span><span class="n">f1</span><span class="p">,</span><span class="mi">14</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Writing summary.sh
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>The first line, <code class="docutils literal notranslate"><span class="pre">#!/bin/bash</span></code>, says which program should run the script.</p></li>
+<li><p>Lines that start with <code class="docutils literal notranslate"><span class="pre">#</span></code> are comments, for people to read. The shell skips them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">echo</span></code> prints a label, so that you can tell which output is which.</p></li>
+</ul>
+<p>Run the script with <code class="docutils literal notranslate"><span class="pre">bash</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+bash summary.sh
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Number of complete years:
+     145
+The five warmest years:
+2024,1.28
+2025,1.19
+2023,1.17
+2020,1.01
+2016,1.01
+</pre></div>
+</div>
+</div>
+</div>
+<section id="giving-a-script-an-argument-1">
+<h3>Giving a script an argument: <code class="docutils literal notranslate"><span class="pre">$1</span></code><a class="headerlink" href="#giving-a-script-an-argument-1" title="Link to this heading">#</a></h3>
+<p>That script does the same thing every time. Scripts are much more useful when you can tell them what to work on.</p>
+<p>Whatever you type after the name of the script is available inside it as <code class="docutils literal notranslate"><span class="pre">$1</span></code>. (A second word would be <code class="docutils literal notranslate"><span class="pre">$2</span></code>, and so on.)
+This script takes the first three digits of a decade:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> decade.sh
+<span class="ch">#!/bin/bash</span>
+<span class="c1"># decade.sh: facts about one decade of the temperature record</span>
+<span class="c1"># usage: bash decade.sh 199      (for the 1990s)</span>
+
+<span class="n">echo</span> <span class="s2">"Complete years on record in the $1""0s:"</span>
+<span class="n">grep</span> <span class="o">-</span><span class="n">c</span> <span class="s2">"^$1"</span> <span class="n">years</span><span class="o">.</span><span class="n">csv</span>
+
+<span class="n">echo</span> <span class="s2">"Warmest year of that decade:"</span>
+<span class="n">grep</span> <span class="s2">"^$1"</span> <span class="n">years</span><span class="o">.</span><span class="n">csv</span> <span class="o">|</span> <span class="n">sort</span> <span class="o">-</span><span class="sa">t</span><span class="s1">','</span> <span class="o">-</span><span class="n">k14</span> <span class="o">-</span><span class="n">n</span> <span class="o">-</span><span class="n">r</span> <span class="o">|</span> <span class="n">head</span> <span class="o">-</span><span class="mi">1</span> <span class="o">|</span> <span class="n">cut</span> <span class="o">-</span><span class="n">d</span><span class="s1">','</span> <span class="o">-</span><span class="n">f1</span><span class="p">,</span><span class="mi">14</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Writing decade.sh
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+bash decade.sh 199
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Complete years on record in the 1990s:
+10
+Warmest year of that decade:
+1998,.61
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+bash decade.sh 188
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Complete years on record in the 1880s:
+9
+Warmest year of that decade:
+1881,-.09
+</pre></div>
+</div>
+</div>
+</div>
+<p>When the script runs, the shell replaces every <code class="docutils literal notranslate"><span class="pre">$1</span></code> with what you typed, so <code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">&quot;^$1&quot;</span></code> becomes <code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">&quot;^199&quot;</span></code>: all the lines that start with 199.</p>
+<p>The 1880s have only nine complete years, because we threw away 1880 for its missing values.</p>
+</section>
+</section>
+<section id="doing-the-same-thing-many-times-for-loops">
+<h2>11. Doing the same thing many times: <code class="docutils literal notranslate"><span class="pre">for</span></code> loops<a class="headerlink" href="#doing-the-same-thing-many-times-for-loops" title="Link to this heading">#</a></h2>
+<p>A loop runs the same commands once for each item in a list.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+for decade in 188 192 196 200 202
+do
+    bash decade.sh $decade
+    echo "---"
+done
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Complete years on record in the 1880s:
+9
+Warmest year of that decade:
+1881,-.09
+---
+Complete years on record in the 1920s:
+10
+Warmest year of that decade:
+1926,-.11
+---
+Complete years on record in the 1960s:
+10
+Warmest year of that decade:
+1961,.06
+---
+Complete years on record in the 2000s:
+10
+Warmest year of that decade:
+2005,.68
+---
+Complete years on record in the 2020s:
+6
+Warmest year of that decade:
+2024,1.28
+---
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">decade</span></code> is a variable. Each time round the loop it holds the next item in the list, and <code class="docutils literal notranslate"><span class="pre">$decade</span></code> gives its value. The commands between <code class="docutils literal notranslate"><span class="pre">do</span></code> and <code class="docutils literal notranslate"><span class="pre">done</span></code> are run each time.</p>
+</section>
+<section id="two-more-tools-for-later">
+<h2>12. Two more tools, for later<a class="headerlink" href="#two-more-tools-for-later" title="Link to this heading">#</a></h2>
+<p>You will not need these for the assignment, but you will see them in other people’s scripts.</p>
+<p><code class="docutils literal notranslate"><span class="pre">sed</span></code> edits text as it goes past. <code class="docutils literal notranslate"><span class="pre">s/old/new/g</span></code> substitutes <code class="docutils literal notranslate"><span class="pre">new</span></code> for every <code class="docutils literal notranslate"><span class="pre">old</span></code>. Here it replaces the <code class="docutils literal notranslate"><span class="pre">***</span></code> markers with <code class="docutils literal notranslate"><span class="pre">NA</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+sed 's/\*\*\*/NA/g' GLB_Ts_dSST.csv | tail -1
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2026,1.08,1.23,1.30,1.16,1.13,1.17,1.24,1.44,1.39,1.54,1.72,NA,NA,1.29,1.12,1.20,1.29,1.55
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">awk</span></code> can do arithmetic and comparisons on columns, which none of the other commands can. <code class="docutils literal notranslate"><span class="pre">-F','</span></code> says the columns are separated by commas, and <code class="docutils literal notranslate"><span class="pre">$14</span></code> here means column 14. This prints the years whose annual mean was more than 1.1 °C above the 1951–1980 average:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="k">bash</span>
+awk -F',' '$14 &gt; 1.1 {print $1, $14}' years.csv
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023 1.17
+2024 1.28
+2025 1.19
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">head</span></code>, <code class="docutils literal notranslate"><span class="pre">tail</span></code></p></td>
+<td><p>first or last lines of a file</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wc</span> <span class="pre">-l</span></code></p></td>
+<td><p>count lines</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">pattern</span> <span class="pre">file</span></code></p></td>
+<td><p>lines that contain a pattern (<code class="docutils literal notranslate"><span class="pre">-c</span></code> count, <code class="docutils literal notranslate"><span class="pre">-v</span></code> invert, <code class="docutils literal notranslate"><span class="pre">-i</span></code> ignore case)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cut</span> <span class="pre">-d','</span> <span class="pre">-f1,3</span></code></p></td>
+<td><p>keep columns 1 and 3 (leave out <code class="docutils literal notranslate"><span class="pre">-d</span></code> for tab-separated files)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sort</span> <span class="pre">-t','</span> <span class="pre">-k2</span> <span class="pre">-n</span> <span class="pre">-r</span></code></p></td>
+<td><p>sort by column 2, as numbers, biggest first</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uniq</span></code>, <code class="docutils literal notranslate"><span class="pre">uniq</span> <span class="pre">-c</span></code></p></td>
+<td><p>drop repeated lines, or count them (after <code class="docutils literal notranslate"><span class="pre">sort</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tr</span> <span class="pre">'a'</span> <span class="pre">'b'</span></code></p></td>
+<td><p>swap one character for another</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmd1</span> <span class="pre">|</span> <span class="pre">cmd2</span></code></p></td>
+<td><p>pipe: use the output of one command as the input of the next</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmd</span> <span class="pre">&gt;</span> <span class="pre">file</span></code>, <code class="docutils literal notranslate"><span class="pre">cmd</span> <span class="pre">&gt;&gt;</span> <span class="pre">file</span></code></p></td>
+<td><p>save output to a file, or add it to the end</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">text</span></code></p></td>
+<td><p>print text</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">script.sh</span> <span class="pre">word</span></code></p></td>
+<td><p>run a script; inside it, <code class="docutils literal notranslate"><span class="pre">$1</span></code> is <code class="docutils literal notranslate"><span class="pre">word</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">x</span> <span class="pre">in</span> <span class="pre">a</span> <span class="pre">b</span> <span class="pre">c;</span> <span class="pre">do</span> <span class="pre">...;</span> <span class="pre">done</span></code></p></td>
+<td><p>repeat commands for each item</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Patterns worth remembering:</p>
+<ul class="simple">
+<li><p><strong>How many of each?</strong> <code class="docutils literal notranslate"><span class="pre">cut</span></code> the column, <code class="docutils literal notranslate"><span class="pre">sort</span></code>, <code class="docutils literal notranslate"><span class="pre">uniq</span> <span class="pre">-c</span></code>.</p></li>
+<li><p><strong>Top ten?</strong> <code class="docutils literal notranslate"><span class="pre">sort</span> <span class="pre">-n</span> <span class="pre">-r</span></code> on the column, then <code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">-10</span></code>.</p></li>
+<li><p><strong>How many different?</strong> <code class="docutils literal notranslate"><span class="pre">cut</span></code> the column, <code class="docutils literal notranslate"><span class="pre">sort</span></code>, <code class="docutils literal notranslate"><span class="pre">uniq</span></code>, <code class="docutils literal notranslate"><span class="pre">wc</span> <span class="pre">-l</span></code>.</p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./lectures/environment"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="intro_to_unix.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Intro to Unix</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../assignments/intro_unix.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Assignment: Intro to Unix</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#get-the-data">Get the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#look-before-you-do-anything">1. Look before you do anything</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-big-is-it-wc">2. How big is it? <code class="docutils literal notranslate"><span class="pre">wc</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-output-and">3. Saving output: <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-lines-grep">4. Finding lines: <code class="docutils literal notranslate"><span class="pre">grep</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#joining-commands-together-the-pipe">5. Joining commands together: the pipe <code class="docutils literal notranslate"><span class="pre">|</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#picking-out-columns-cut">6. Picking out columns: <code class="docutils literal notranslate"><span class="pre">cut</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#putting-lines-in-order-sort">7. Putting lines in order: <code class="docutils literal notranslate"><span class="pre">sort</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counting-things-sort-uniq">8. Counting things: <code class="docutils literal notranslate"><span class="pre">sort</span> <span class="pre">|</span> <span class="pre">uniq</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#files-separated-by-tabs">9. Files separated by tabs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shell-scripts">10. Shell scripts</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#giving-a-script-an-argument-1">Giving a script an argument: <code class="docutils literal notranslate"><span class="pre">$1</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#doing-the-same-thing-many-times-for-loops">11. Doing the same thing many times: <code class="docutils literal notranslate"><span class="pre">for</span></code> loops</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-more-tools-for-later">12. Two more tools, for later</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dan Westervelt
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

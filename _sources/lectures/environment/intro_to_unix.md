@@ -642,11 +642,15 @@ but it does find the copy in `thesis` that we didn't delete.
 - The shell does not have a trash bin: once something is deleted, it's really gone.
 - Depending on the type of work you do, you may need a more powerful text editor than Nano.
 
+## What comes next
+
+This lesson covered getting around: directories, paths, and copying, moving and deleting files.
+The second half of the Unix lecture, {doc}`unix_data_files`, is about looking inside files: searching them, pulling out columns, sorting, counting, joining commands with pipes, and saving commands in shell scripts.
+You will need both halves for the {doc}`Unix assignment <../../assignments/intro_unix>`.
+
 ## Learning More
 
-The goal of this lesson was to familiarize you with the basics of working
-with files and directories.
-There is a **lot more** to the unix shell and filexsystem than what we have  covered here!
-To ge deeper with self study, we recommend the excellent
+There is a **lot more** to the unix shell and filesystem than what we have covered here!
+To go deeper with self study, we recommend the excellent
 [Software Carpentry Unix Shell Lesson](https://swcarpentry.github.io/shell-novice/),
 on which the above material was based.
