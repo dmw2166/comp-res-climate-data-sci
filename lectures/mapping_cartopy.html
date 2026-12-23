@@ -7150,8 +7150,9 @@ Miriam.A2012270.205 100%[===================&gt;] 250.21K  --.-KB/s    in 0.1s
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
-<span class="n">url</span> <span class="o">=</span> <span class="s1">'https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.ersst.v5/sst.mnmean.nc'</span>
-<span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">drop_variables</span><span class="o">=</span><span class="p">[</span><span class="s1">'time_bnds'</span><span class="p">])</span>
+<span class="c1"># the NOAA ERSST v5 file we used in the Xarray lecture (a copy on chopin)</span>
+<span class="n">path</span> <span class="o">=</span> <span class="s1">'/data9/G5053Spring2026/data/danielmw/sst.mnmean.nc'</span>
+<span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">drop_variables</span><span class="o">=</span><span class="p">[</span><span class="s1">'time_bnds'</span><span class="p">])</span>
 <span class="n">ds</span>
 </pre></div>
 </div>
