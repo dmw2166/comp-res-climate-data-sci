@@ -67,6 +67,7 @@ parts:
   chapters:
   - file: lectures/climate_libraries
   - file: lectures/geopandas_timeseries
+  - file: assignments/climate_libraries_geopandas
 
 # Not taught in class. Kept for students who want to go further.
 - caption: Additional Topics (Not Covered in Class)
