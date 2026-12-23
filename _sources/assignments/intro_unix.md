@@ -46,7 +46,7 @@
                         <p>Compute the total number of earthquakes<span>&nbsp;</span><em>each year</em><span>&nbsp;</span>and then output a sorted list of the top ten years with the most earthquakes. Paste your command and the top ten list below.</p>
                     </li>
                     <li>
-                        <p>Turn in your homework by sharing it with us on a GitHub repository. Share this repository with us. Clone the repository to your laptop. Save your answers to the exercises above in a text file called<span>&nbsp;</span><code>answers.txt</code>. Use git to<span>&nbsp;</span><code>commit</code><span>&nbsp;</span><code>answers.txt</code><span>&nbsp;</span>to your repository on your laptop, and then<span>&nbsp;</span><code>push</code><span>&nbsp;</span>the changes to the remote repository on GitHub.</p>
+                        <p>Turn in your homework by uploading<span>&nbsp;</span><code>answers.txt</code><span>&nbsp;</span>to CourseWorks. To copy the file from chopin to your laptop, right-click it in the JupyterLab file browser and choose "Download". Keep the file on chopin as well: next week you will learn Git, and this file will be one of the first things you commit to your assignments repository.</p>
                     </li>
                 </ol>
             </div>

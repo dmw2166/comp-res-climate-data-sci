@@ -41,11 +41,13 @@ To "hand in" this part of the assignment, put a link to your assignments reposit
 
 Now that you know how to create a git repository, you should create your assignments repository.
 
-- Clone the assignments directory that you created last week (Assignment 0) onto chopin
+- Clone the assignments repository that you created in Assignment 0 onto chopin
 - Create a `Readme.md` markdown file that contains your name and a link to your "resume" repo.
 - Add the file and make your first commit
+- Make a folder called `unix` inside the repository and copy your `answers.txt` from the Unix assignment into it. Add it and commit it.
 - Push your repository to GitHub
 - On GitHub, go to "settings" -> "collaborators" and add the instructor and both teaching assistants, if you haven't already done so:
     - Prof. Westervelt: `dmw2166`
-    - Teaching assistants Emily Han and Milind Kudapa: their GitHub usernames are posted on CourseWorks
+    - Emily Han (teaching assistant): `enh2134`
+    - Milind Kudapa (teaching assistant): `milindkudapa`
 - Push new commits to this repository whenever you are ready to hand in your assignments
