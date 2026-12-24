@@ -45,8 +45,9 @@ After completing all of the material, students should have the ability to:
 
 This course is designed for one weekly meeting, with at least half of the time in lecture in which the instructor presents the week's lecture, with students typing along. The remaining time is used as "collaborative time," during which the students work on their assignments, ask questions, and interact with their peers.
 A final project is an important capstone experience for a semester-long course.
+There are also three short quizzes, taken on paper in class.
 
-The chapters appear in the order they are taught. The {doc}`schedule` shows which chapters and which assignment go with each class meeting.
+The chapters appear in the order they are taught. The {doc}`schedule` shows which chapters and which assignment go with each class meeting, and when the quizzes are.
 The final part of the book, _Additional Topics_, is not covered in class.
 
 ## Course JupyterHub
