@@ -16,8 +16,8 @@ Review the chapters listed for a class alongside that week's lecture.
 | 6 | NumPy and a first look at Matplotlib | {doc}`NumPy and Matplotlib <lectures/basic_scipy/numpy_and_matplotlib>` | {doc}`NumPy and Matplotlib <assignments/numpy_matplotlib>` |
 | 7 | More Matplotlib: subplots, labels, customization | {doc}`More Matplotlib <lectures/basic_scipy/more_matplotlib>` | {doc}`More Matplotlib <assignments/more_matplotlib>` |
 | 8 | Pandas, part 1: DataFrames, reading files, resampling | {doc}`Pandas <lectures/pandas/pandas_intro>`, {doc}`Pandas Fundamentals <lectures/pandas/basic_pandas>` | {doc}`Pandas fundamentals <assignments/basic_pandas>` |
-| 9 | Pandas, part 2: groupby, merging, plotting | {doc}`Pandas Groupby <lectures/pandas/pandas_groupby>` | {doc}`Pandas groupby <assignments/pandas_groupby>` |
-| 10 | **Quiz 2** at the start of class. Gridded data: Xarray fundamentals | {doc}`Xarray <lectures/xarray/xarray_intro>`, {doc}`Xarray Fundamentals <lectures/xarray/xarray>` | {doc}`Xarray fundamentals <assignments/basic_xarray>`; final project description (see {doc}`Final Projects <projects>`) |
+| 9 | **Quiz 2** at the start of class. Pandas, part 2: groupby, merging, plotting | {doc}`Pandas Groupby <lectures/pandas/pandas_groupby>` | {doc}`Pandas groupby <assignments/pandas_groupby>` |
+| 10 | Gridded data: Xarray fundamentals | {doc}`Xarray <lectures/xarray/xarray_intro>`, {doc}`Xarray Fundamentals <lectures/xarray/xarray>` | {doc}`Xarray fundamentals <assignments/basic_xarray>`; final project description (see {doc}`Final Projects <projects>`) |
 | 11 | More Xarray and maps: interpolation, groupby, map projections | {doc}`Xarray, part 2 <lectures/xarray/xarray-part2>`, {doc}`Maps with Cartopy <lectures/mapping_cartopy>`, {doc}`Xarray Tips and Tricks <lectures/xarray/xarray_tips_and_tricks>` | {doc}`More Xarray <assignments/more_xarray>`; practice: {doc}`Maps <assignments/cartopy>` |
 | 12 | **Quiz 3** at the start of class. Climate model data: CMIP6 | {doc}`Model Output <lectures/models/intro_models>`, {doc}`CMIP6 <lectures/models/cmip>` | Practice: {doc}`CMIP6 <assignments/cmip>` |
 | 13 | Climate-specific libraries, vector geospatial data, and timeseries analysis | {doc}`xclim, xesmf, and MetPy <lectures/climate_libraries>`, {doc}`GeoPandas and Timeseries <lectures/geopandas_timeseries>` | Practice: {doc}`Climate Libraries, GeoPandas, and Timeseries <assignments/climate_libraries_geopandas>`; final project work time |
@@ -30,7 +30,7 @@ There are three short quizzes, taken on paper at the start of class. Each takes 
 | Quiz | Class | Covers |
 |:----:|:-----:|--------|
 | 1 | 5 | Unix and Git |
-| 2 | 10 | Python, NumPy and Pandas |
+| 2 | 9 | Python, NumPy and Pandas |
 | 3 | 12 | Pandas groupby and Xarray |
 
 Each question shows a command or a few lines of code that do not do what they should, and you choose the fix from a list of options.
