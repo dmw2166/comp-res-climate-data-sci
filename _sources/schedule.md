@@ -39,6 +39,16 @@ No laptops, phones or other devices are allowed during a quiz.
 
 The quizzes follow the assignments closely, so doing the assignments yourself is the best preparation.
 
+## Late assignments
+
+Each student has 5 days of "no questions asked" extensions to use on any assignments during the semester.
+Extensions are counted in whole days, so an assignment turned in one minute late uses one day. Weekends do not count.
+When you use extension days, email the instructor and the TAs with "Late Assignment Submission" in the subject line.
+
+Once the 5 days are used up, a late assignment loses 15% for each 24 hours it is late, not including weekends.
+
+Medical or family emergencies and extended professional obligations are handled separately from the 5 days. Contact the instructor and the TAs as soon as you can.
+
 ## Chapters not covered in class
 
 The last part of the book, *Additional Topics*, is not taught in class and nothing in the assignments depends on it.
